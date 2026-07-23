@@ -1,4 +1,4 @@
-var CACHE = 'zhuifen-v6';
+var CACHE = 'zhuifen-v7';
 var ASSETS = [
   './',
   './index.html',

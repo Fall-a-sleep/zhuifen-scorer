@@ -165,6 +165,10 @@ button{font-family:inherit;border:none;cursor:pointer;color:inherit}
 .pay-row .amt{color:var(--accent);font-weight:900}
 .mbtns{display:flex;gap:10px;margin-top:18px}
 .mbtns .cta,.mbtns .ghost{flex:1;margin:0}
+.tbtns{display:flex;flex-direction:column;gap:10px;margin:6px 0 4px}
+.tbtn{padding:15px;font-size:18px;font-weight:800;border-radius:12px;background:var(--card);border:1px solid var(--line);color:var(--text)}
+.tbtn small{color:var(--accent);font-size:14px;font-weight:800;margin-left:6px}
+.tbtn:active{border-color:var(--accent)}
 </style>
 </head>
 <body data-theme="berry">
@@ -242,6 +246,16 @@ button{font-family:inherit;border:none;cursor:pointer;color:inherit}
     <div class="mbtns">
       <button class="ghost" id="close-settle">继续记分</button>
       <button class="cta" id="finish-btn">结束本局</button>
+    </div>
+  </div>
+</div>
+<!-- ============ 犯规赔付对象弹层 ============ -->
+<div class="mask" id="target-mask" hidden>
+  <div class="modal">
+    <h2 id="target-title">犯规赔给谁？</h2>
+    <div class="tbtns" id="target-btns"></div>
+    <div class="mbtns">
+      <button class="ghost" id="cancel-target">取消</button>
     </div>
   </div>
 </div>
@@ -548,7 +562,8 @@ function render(){
     if(!ev) continue;
     var txt;
     if(ev.transfer){
-      txt = '<b>'+esc(state.players[e.p].name)+'</b> '+esc(ev.name)+'，对方 +'+Math.abs(ev.value);
+      var tn = (e.tgt != null) ? esc(state.players[e.tgt].name) : '对方';
+      txt = '<b>'+esc(state.players[e.p].name)+'</b> '+esc(ev.name)+' → '+tn+' +'+Math.abs(ev.value);
     }else{
       txt = '<b>'+esc(state.players[e.p].name)+'</b> '+esc(ev.name)+' '+fmt(ev.value);
     }
@@ -560,7 +575,13 @@ function render(){
 $('#cards').addEventListener('click', function(ev){
   var btn = ev.target.closest('button.sbtn');
   if(btn){
-    addScore(parseInt(btn.dataset.p,10), btn.dataset.ev);
+    var pi = parseInt(btn.dataset.p,10);
+    var bev = findEv(btn.dataset.ev);
+    if(bev && bev.transfer && state.players.length > 2){
+      openTargetPicker(pi, bev);
+    }else{
+      addScore(pi, btn.dataset.ev);
+    }
     return;
   }
   var nameEl = ev.target.closest('.name');
@@ -572,23 +593,31 @@ $('#cards').addEventListener('click', function(ev){
   }
 });
 
-function addScore(i, evId){
+function addScore(i, evId, tgt){
   var ev = findEv(evId);
   if(!ev) return;
   var p = state.players[i];
   p.stats[evId] = (p.stats[evId]||0) + 1;
   var affected = [];
+  var entry = {p:i, ev:evId, time:now()};
   if(ev.transfer){
     var v = Math.abs(ev.value);
-    state.players.forEach(function(op, j){
-      if(j !== i){ op.score += v; affected.push(j); }
-    });
+    if(tgt == null && state.players.length === 2) tgt = (i === 0 ? 1 : 0);
+    if(tgt == null){
+      state.players.forEach(function(op, j){
+        if(j !== i){ op.score += v; affected.push(j); }
+      });
+    }else{
+      state.players[tgt].score += v;
+      affected.push(tgt);
+      entry.tgt = tgt;
+    }
   }else{
     p.score += ev.value;
     affected.push(i);
     if(ev.value > 0) state.round++;
   }
-  state.log.push({p:i, ev:evId, time:now()});
+  state.log.push(entry);
   save();
   buzz();
   render();
@@ -609,6 +638,38 @@ function addScore(i, evId){
   });
 }
 
+/* ---------- 3人局犯规：选择赔付对象 ---------- */
+var pendingFoul = null;
+function openTargetPicker(i, ev){
+  pendingFoul = {p:i, ev:ev};
+  $('#target-title').textContent = state.players[i].name + ' ' + ev.name + '，赔给谁？';
+  var html = '';
+  state.players.forEach(function(op, j){
+    if(j === i) return;
+    html += '<button class="tbtn" data-tgt="'+j+'">'+esc(op.name)
+      + ' <small>+'+Math.abs(ev.value)+'</small></button>';
+  });
+  $('#target-btns').innerHTML = html;
+  $('#target-mask').hidden = false;
+}
+$('#target-btns').addEventListener('click', function(ev2){
+  var b = ev2.target.closest('[data-tgt]');
+  if(!b) return;
+  var tgt = parseInt(b.dataset.tgt, 10);
+  $('#target-mask').hidden = true;
+  if(pendingFoul){
+    addScore(pendingFoul.p, pendingFoul.ev.id, tgt);
+    pendingFoul = null;
+  }
+});
+$('#cancel-target').addEventListener('click', function(){
+  pendingFoul = null;
+  $('#target-mask').hidden = true;
+});
+$('#target-mask').addEventListener('click', function(e){
+  if(e.target === this){ pendingFoul = null; this.hidden = true; }
+});
+
 $('#undo-btn').addEventListener('click', function(){
   if(!state.log.length) return;
   var e = state.log.pop();
@@ -617,9 +678,13 @@ $('#undo-btn').addEventListener('click', function(){
   if(p.stats[e.ev]) p.stats[e.ev]--;
   if(ev && ev.transfer){
     var v = Math.abs(ev.value);
-    state.players.forEach(function(op, j){
-      if(j !== e.p) op.score -= v;
-    });
+    if(e.tgt != null){
+      state.players[e.tgt].score -= v;
+    }else{
+      state.players.forEach(function(op, j){
+        if(j !== e.p) op.score -= v;
+      });
+    }
   }else if(ev){
     p.score -= ev.value;
     if(ev.value > 0) state.round--;
