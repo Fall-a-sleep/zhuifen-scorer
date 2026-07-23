@@ -91,8 +91,8 @@ button{font-family:inherit;border:none;cursor:pointer;color:inherit}
 .names input,.ev-row input{padding:13px 14px;font-size:16px;border-radius:12px;border:1px solid var(--line);background:var(--input-bg);color:var(--text);text-align:center;outline:none}
 .names input{width:100%;font-size:18px}
 .names input:focus,.ev-row input:focus{border-color:var(--accent)}
-#friend-chips{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;max-width:420px;margin:0 auto}
-#friend-chips:empty{display:none}
+#friend-chips,#z8-friend-chips{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;max-width:420px;margin:0 auto}
+#friend-chips:empty,#z8-friend-chips:empty{display:none}
 .fchip{display:inline-flex;align-items:center;gap:6px;background:var(--card);border:1px solid var(--line);border-radius:999px;padding:7px 8px 7px 14px;font-size:14px;font-weight:700;color:var(--text)}
 .fchip:active{border-color:var(--accent)}
 .fdel{background:transparent;color:var(--dim);font-size:15px;padding:0 4px;line-height:1}
@@ -109,7 +109,7 @@ button{font-family:inherit;border:none;cursor:pointer;color:inherit}
 .ghost{background:transparent;border:1px solid var(--line);color:var(--dim);padding:13px;font-size:16px;border-radius:14px;max-width:420px;width:100%;margin:0 auto}
 
 /* ---------- 记分页 ---------- */
-#game header,#history header{display:flex;align-items:center;justify-content:space-between;gap:8px;padding-bottom:12px}
+#game header,#history header,#z8-game header{display:flex;align-items:center;justify-content:space-between;gap:8px;padding-bottom:12px}
 #round-label{font-size:16px;color:var(--dim);font-weight:700;white-space:nowrap}
 .hbtns{display:flex;gap:8px}
 .hbtn{padding:9px 14px;border-radius:10px;background:var(--card);border:1px solid var(--line);font-size:15px;font-weight:700;color:var(--text)}
@@ -169,12 +169,55 @@ button{font-family:inherit;border:none;cursor:pointer;color:inherit}
 .tbtn{padding:15px;font-size:18px;font-weight:800;border-radius:12px;background:var(--card);border:1px solid var(--line);color:var(--text)}
 .tbtn small{color:var(--accent);font-size:14px;font-weight:800;margin-left:6px}
 .tbtn:active{border-color:var(--accent)}
+
+/* ---------- 玩法选择主页 ---------- */
+#home{justify-content:center;gap:22px}
+.mode-list{display:flex;flex-direction:column;gap:14px;max-width:420px;margin:0 auto;width:100%}
+.mode-card{display:flex;flex-direction:column;gap:6px;padding:22px 18px;border-radius:16px;background:var(--card);border:1px solid var(--line);text-align:center;color:var(--text)}
+.mode-card:active{border-color:var(--accent)}
+.mode-name{font-size:26px;font-weight:900;letter-spacing:6px}
+.mode-sub{font-size:13px;color:var(--dim);font-weight:400}
+.mode-card.disabled{opacity:.4}
+
+/* ---------- 中八 ---------- */
+#z8-setup{justify-content:center;gap:14px}
+.race-row{display:flex;gap:8px;justify-content:center;max-width:420px;margin:0 auto;width:100%}
+.race-chip{flex:1;padding:13px 4px;font-size:16px;font-weight:800;border-radius:12px;background:var(--card);border:2px solid var(--line);color:var(--dim)}
+.race-chip.active{background:var(--accent);color:var(--on-accent);border-color:var(--accent)}
+.z8-need{text-align:center;color:var(--dim);font-size:13px;font-weight:700}
 </style>
 </head>
 <body data-theme="berry">
 
-<!-- ============ 主页（设置） ============ -->
-<div id="setup" class="screen">
+<!-- ============ 玩法选择主页 ============ -->
+<div id="home" class="screen">
+  <div class="tsrow"><div class="tswitch">
+    <button class="tdot" data-theme="blue" title="浅蓝色"></button>
+    <button class="tdot" data-theme="berry" title="冰莓粉"></button>
+    <button class="tdot" data-theme="blackgold" title="黑金色"></button>
+    <button class="tdot" data-theme="red" title="美式红桌布"></button>
+    <button class="tdot" data-theme="green" title="绿台尼"></button>
+  </div></div>
+  <div class="title">🎱 台球计分器</div>
+  <div class="mode-list">
+    <button class="mode-card" id="mode-z8">
+      <span class="mode-name">中 八</span>
+      <span class="mode-sub">抢局制 · 炸清 / 接清 / 普胜 / 犯规统计</span>
+    </button>
+    <button class="mode-card" id="mode-zf">
+      <span class="mode-name">追 分</span>
+      <span class="mode-sub">大金 / 小金 / 自定义事件记分</span>
+    </button>
+    <button class="mode-card disabled" id="mode-snooker">
+      <span class="mode-name">斯诺克</span>
+      <span class="mode-sub">敬请期待</span>
+    </button>
+  </div>
+  <button class="menu-btn" id="history-btn">历史记录</button>
+</div>
+
+<!-- ============ 追分设置 ============ -->
+<div id="setup" class="screen" hidden>
   <div class="tsrow"><div class="tswitch">
     <button class="tdot" data-theme="blue" title="浅蓝色"></button>
     <button class="tdot" data-theme="berry" title="冰莓粉"></button>
@@ -195,7 +238,7 @@ button{font-family:inherit;border:none;cursor:pointer;color:inherit}
   <div id="event-rows"></div>
   <button class="menu-btn primary" id="start-btn">开始记分</button>
   <button class="menu-btn" id="resume-btn" hidden>继续上次对局</button>
-  <button class="menu-btn" id="history-btn">历史记录</button>
+  <button class="menu-btn" id="setup-back">← 返回首页</button>
 </div>
 
 <!-- ============ 记分页 ============ -->
@@ -217,6 +260,51 @@ button{font-family:inherit;border:none;cursor:pointer;color:inherit}
   </header>
   <main id="cards"></main>
   <div class="log" id="log"></div>
+</div>
+
+<!-- ============ 中八设置 ============ -->
+<div id="z8-setup" class="screen" hidden>
+  <div class="tsrow"><div class="tswitch">
+    <button class="tdot" data-theme="blue" title="浅蓝色"></button>
+    <button class="tdot" data-theme="berry" title="冰莓粉"></button>
+    <button class="tdot" data-theme="blackgold" title="黑金色"></button>
+    <button class="tdot" data-theme="red" title="美式红桌布"></button>
+    <button class="tdot" data-theme="green" title="绿台尼"></button>
+  </div></div>
+  <div class="title">🎱 中八 · 抢局制</div>
+  <div class="names" id="z8-name-inputs"></div>
+  <div class="section-label" id="z8-friend-label" hidden>好友（点按填入 / 再点移除）</div>
+  <div id="z8-friend-chips"></div>
+  <div class="section-label">抢几局获胜？</div>
+  <div class="race-row" id="race-chips">
+    <button class="race-chip" data-race="5">抢 5</button>
+    <button class="race-chip active" data-race="7">抢 7</button>
+    <button class="race-chip" data-race="9">抢 9</button>
+    <button class="race-chip" data-race="11">抢 11</button>
+  </div>
+  <button class="menu-btn primary" id="z8-start-btn">开始记分</button>
+  <button class="menu-btn" id="z8-resume-btn" hidden>继续上次对局</button>
+  <button class="menu-btn" id="z8-back">← 返回首页</button>
+</div>
+
+<!-- ============ 中八记分页 ============ -->
+<div id="z8-game" class="screen" hidden>
+  <div class="tsrow"><div class="tswitch">
+    <button class="tdot" data-theme="blue" title="浅蓝色"></button>
+    <button class="tdot" data-theme="berry" title="冰莓粉"></button>
+    <button class="tdot" data-theme="blackgold" title="黑金色"></button>
+    <button class="tdot" data-theme="red" title="美式红桌布"></button>
+    <button class="tdot" data-theme="green" title="绿台尼"></button>
+  </div></div>
+  <header>
+    <span id="z8-round-label">抢 7 · 已打 0 局</span>
+    <div class="hbtns">
+      <button class="hbtn disabled" id="z8-undo-btn">撤销</button>
+      <button class="hbtn warn" id="z8-end-btn">结束</button>
+    </div>
+  </header>
+  <main id="z8-cards"></main>
+  <div class="log" id="z8-log"></div>
 </div>
 
 <!-- ============ 历史记录页 ============ -->
@@ -256,6 +344,17 @@ button{font-family:inherit;border:none;cursor:pointer;color:inherit}
     <div class="tbtns" id="target-btns"></div>
     <div class="mbtns">
       <button class="ghost" id="cancel-target">取消</button>
+    </div>
+  </div>
+</div>
+<!-- ============ 中八获胜弹层 ============ -->
+<div class="mask" id="z8-win-mask" hidden>
+  <div class="modal">
+    <h2 id="z8-win-title">🏆 获胜</h2>
+    <div id="z8-win-detail"></div>
+    <div class="mbtns">
+      <button class="ghost" id="z8-win-undo">撤销上一局</button>
+      <button class="cta" id="z8-win-finish">结束本局</button>
     </div>
   </div>
 </div>
@@ -384,17 +483,18 @@ function addFriends(names){
 }
 function renderFriends(){
   var f = loadFriends();
-  var box = $('#friend-chips');
-  $('#friend-label').hidden = (f.length === 0);
   var html = '';
   f.forEach(function(n){
     html += '<span class="fchip" data-fname="'+esc(n)+'">'+esc(n)
       + '<button class="fdel" data-fdel="'+esc(n)+'">×</button></span>';
   });
-  box.innerHTML = html;
+  $('#friend-chips').innerHTML = html;
+  $('#z8-friend-chips').innerHTML = html;
+  $('#friend-label').hidden = (f.length === 0);
+  $('#z8-friend-label').hidden = (f.length === 0);
 }
-function fillFriend(name){
-  var inputs = document.querySelectorAll('#name-inputs input');
+function fillFriend(name, sel){
+  var inputs = document.querySelectorAll(sel || '#name-inputs input');
   var i;
   for(i=0;i<inputs.length;i++){
     if(inputs[i].value.trim() === name){ inputs[i].value = ''; return; }
@@ -414,6 +514,17 @@ $('#friend-chips').addEventListener('click', function(ev){
   }
   var chip = ev.target.closest('[data-fname]');
   if(chip) fillFriend(chip.dataset.fname);
+});
+$('#z8-friend-chips').addEventListener('click', function(ev){
+  var del = ev.target.closest('[data-fdel]');
+  if(del){
+    var dn = del.dataset.fdel;
+    saveFriends(loadFriends().filter(function(x){ return x !== dn; }));
+    renderFriends();
+    return;
+  }
+  var chip = ev.target.closest('[data-fname]');
+  if(chip) fillFriend(chip.dataset.fname, '#z8-name-inputs input');
 });
 
 /* ---------- 主页 ---------- */
@@ -522,7 +633,7 @@ $('#resume-btn').addEventListener('click', function(){
 
 $('#history-btn').addEventListener('click', function(){
   renderHist();
-  $('#setup').hidden = true;
+  $('#home').hidden = true;
   $('#history').hidden = false;
 });
 
@@ -702,7 +813,7 @@ function endGame(){
   $('#game').hidden = true;
   $('#settle-mask').hidden = true;
   $('#history').hidden = true;
-  $('#setup').hidden = false;
+  $('#home').hidden = false;
   $('#resume-btn').hidden = true;
 }
 $('#end-btn').addEventListener('click', endGame);
@@ -714,6 +825,7 @@ function pushHistory(){
     id: Date.now(),
     start: state.start || Date.now(),
     end: Date.now(),
+    mode:'追分', unit:'分',
     rounds: state.round,
     players: state.players.map(function(p){
       return {name:p.name, score:p.score, stats:p.stats};
@@ -736,7 +848,7 @@ function renderHist(){
   var html = '';
   h.forEach(function(rec){
     html += '<div class="hrec"><div class="hrec-head"><span>'
-      + fmtDate(rec.start) + ' – ' + fmtTime(rec.end)
+      + '【'+(rec.mode||'追分')+'】' + fmtDate(rec.start) + ' – ' + fmtTime(rec.end)
       + ' · ' + rec.players.length + '人 · 共' + rec.rounds + '局 · 时长约' + durStr(rec)
       + '</span><button class="hrec-del" data-del="'+rec.id+'">删除</button></div>';
     var idx = rec.players.map(function(p,i){ return i; });
@@ -750,7 +862,7 @@ function renderHist(){
       });
       html += '<div class="hrec-p"><span>'+(medals[r]||(r+1)+'.')+' '+esc(p.name)
         + '<span class="hrec-stats">'+(parts.join(' · ') || '—')+'</span></span>'
-        + '<span class="hrec-score">'+p.score+' 分</span></div>';
+        + '<span class="hrec-score">'+p.score+' '+(rec.unit||'分')+'</span></div>';
     });
     html += '</div>';
   });
@@ -758,7 +870,7 @@ function renderHist(){
 }
 $('#hist-back').addEventListener('click', function(){
   $('#history').hidden = true;
-  $('#setup').hidden = false;
+  $('#home').hidden = false;
 });
 $('#hist-clear').addEventListener('click', function(){
   if(!loadHist().length) return;
@@ -776,6 +888,215 @@ $('#hist-list').addEventListener('click', function(ev){
   saveHist(h);
   renderHist();
 });
+
+/* ---------- 玩法导航 ---------- */
+$('#mode-zf').addEventListener('click', function(){
+  renderNameInputs();
+  renderEventRows();
+  renderFriends();
+  $('#home').hidden = true;
+  $('#setup').hidden = false;
+});
+$('#setup-back').addEventListener('click', function(){
+  $('#setup').hidden = true;
+  $('#home').hidden = false;
+});
+
+/* ================= 中八 · 抢局制 ================= */
+var Z8_KEY = 'zhuifen-state-z8-v1';
+var Z8_EVENTS = [
+  {id:'zc', name:'炸清'},
+  {id:'jq', name:'接清'},
+  {id:'ps', name:'普胜'},
+  {id:'fg', name:'犯规'}
+];
+var z8 = null;      // {players:[{name,score,stats{}}], race, log:[{p,ev,time}], start, over}
+var z8Race = 7;
+
+function saveZ8(){ try{ localStorage.setItem(Z8_KEY, JSON.stringify(z8)); }catch(e){} }
+function loadZ8(){
+  try{
+    var s = JSON.parse(localStorage.getItem(Z8_KEY));
+    if(s && s.players && s.players.length===2 && s.race) return s;
+  }catch(e){}
+  return null;
+}
+function z8EventName(id){
+  for(var i=0;i<Z8_EVENTS.length;i++) if(Z8_EVENTS[i].id===id) return Z8_EVENTS[i].name;
+  return id;
+}
+function z8IsWin(id){ return id !== 'fg'; }
+function z8Stats(p){
+  return Z8_EVENTS.map(function(e){ return e.name+'×'+(p.stats[e.id]||0); }).join(' · ');
+}
+
+$('#mode-z8').addEventListener('click', function(){
+  renderZ8Names();
+  renderFriends();
+  $('#home').hidden = true;
+  $('#z8-setup').hidden = false;
+});
+$('#z8-back').addEventListener('click', function(){
+  $('#z8-setup').hidden = true;
+  $('#home').hidden = false;
+});
+
+function renderZ8Names(){
+  var box = $('#z8-name-inputs');
+  var old = box.querySelectorAll('input');
+  var vals = [];
+  for(var i=0;i<old.length;i++) vals.push(old[i].value);
+  box.innerHTML = '';
+  for(var j=0;j<2;j++){
+    var inp = document.createElement('input');
+    inp.maxLength = 8;
+    inp.placeholder = '玩家 ' + (j+1) + ' 的名字';
+    inp.value = vals[j] || '';
+    box.appendChild(inp);
+  }
+}
+$('#race-chips').addEventListener('click', function(ev){
+  var c = ev.target.closest('[data-race]');
+  if(!c) return;
+  z8Race = parseInt(c.dataset.race, 10);
+  var chips = document.querySelectorAll('.race-chip');
+  for(var i=0;i<chips.length;i++) chips[i].classList.toggle('active', chips[i]===c);
+});
+$('#z8-start-btn').addEventListener('click', function(){
+  var inputs = document.querySelectorAll('#z8-name-inputs input');
+  var players = [], names = [];
+  for(var i=0;i<inputs.length;i++){
+    var n = inputs[i].value.trim() || ('玩家'+(i+1));
+    names.push(n);
+    players.push({name:n, score:0, stats:{}});
+  }
+  addFriends(names);
+  renderFriends();
+  z8 = {players:players, race:z8Race, log:[], start:Date.now(), over:false};
+  saveZ8();
+  showZ8Game();
+});
+$('#z8-resume-btn').addEventListener('click', function(){
+  z8 = loadZ8();
+  if(!z8) return;
+  showZ8Game();
+  if(z8.over) showZ8Win();
+});
+
+function showZ8Game(){
+  $('#home').hidden = true;
+  $('#z8-setup').hidden = true;
+  $('#history').hidden = true;
+  $('#z8-game').hidden = false;
+  keepAwake();
+  renderZ8();
+}
+function renderZ8(){
+  var html = '';
+  z8.players.forEach(function(p, i){
+    html += '<section class="card">'
+      + '<div class="name">'+esc(p.name)+'</div>'
+      + '<div class="score" data-z8score="'+i+'">'+p.score+'</div>'
+      + '<div class="z8-need">还需 '+Math.max(0, z8.race-p.score)+' 局获胜</div>'
+      + '<div class="btns">'
+      + '<button class="sbtn" data-p="'+i+'" data-ev="zc">炸清<small>+1 局</small></button>'
+      + '<button class="sbtn" data-p="'+i+'" data-ev="jq">接清<small>+1 局</small></button>'
+      + '<button class="sbtn" data-p="'+i+'" data-ev="ps">普胜<small>+1 局</small></button>'
+      + '<button class="sbtn" data-p="'+i+'" data-ev="fg">犯规<small>仅计数</small></button>'
+      + '</div></section>';
+  });
+  $('#z8-cards').innerHTML = html;
+  var played = z8.players[0].score + z8.players[1].score;
+  $('#z8-round-label').textContent = '抢 '+z8.race+' · 已打 '+played+' 局';
+  $('#z8-undo-btn').classList.toggle('disabled', z8.log.length===0);
+  var logHtml = '';
+  for(var i=z8.log.length-1; i>=0 && i>=z8.log.length-30; i--){
+    var e = z8.log[i];
+    logHtml += '<div><b>'+esc(z8.players[e.p].name)+'</b> '+z8EventName(e.ev)
+      + (z8IsWin(e.ev) ? ' +1局' : '') + ' · '+e.time+'</div>';
+  }
+  $('#z8-log').innerHTML = logHtml;
+}
+$('#z8-cards').addEventListener('click', function(ev){
+  var btn = ev.target.closest('button.sbtn');
+  if(!btn || z8.over) return;
+  z8Add(parseInt(btn.dataset.p,10), btn.dataset.ev);
+});
+function z8Add(i, evId){
+  var p = z8.players[i];
+  p.stats[evId] = (p.stats[evId]||0) + 1;
+  var win = z8IsWin(evId);
+  if(win) p.score++;
+  z8.log.push({p:i, ev:evId, time:now()});
+  saveZ8();
+  buzz();
+  renderZ8();
+  var el = document.querySelector('[data-z8score="'+i+'"]');
+  if(el) el.classList.add('flash');
+  if(win && p.score >= z8.race){
+    z8.over = true;
+    saveZ8();
+    showZ8Win();
+  }
+}
+function z8Undo(){
+  if(!z8.log.length) return;
+  var e = z8.log.pop();
+  var p = z8.players[e.p];
+  if(p.stats[e.ev]) p.stats[e.ev]--;
+  if(z8IsWin(e.ev)) p.score--;
+  z8.over = false;
+  saveZ8();
+  buzz();
+  renderZ8();
+}
+$('#z8-undo-btn').addEventListener('click', z8Undo);
+function showZ8Win(){
+  var a = z8.players[0], b = z8.players[1];
+  var w = a.score >= z8.race ? a : b;
+  $('#z8-win-title').textContent = '🏆 ' + w.name + ' 获胜';
+  $('#z8-win-detail').innerHTML =
+    '<div class="rank-row"><span>'+esc(a.name)+'<div class="stats">'+z8Stats(a)+'</div></span><span class="rs">'+a.score+'</span></div>'
+    + '<div class="rank-row"><span>'+esc(b.name)+'<div class="stats">'+z8Stats(b)+'</div></span><span class="rs">'+b.score+'</span></div>';
+  $('#z8-win-mask').hidden = false;
+}
+$('#z8-win-undo').addEventListener('click', function(){
+  $('#z8-win-mask').hidden = true;
+  z8Undo();
+});
+$('#z8-win-finish').addEventListener('click', function(){
+  $('#z8-win-mask').hidden = true;
+  z8Finish();
+});
+$('#z8-end-btn').addEventListener('click', function(){
+  if(!confirm('结束当前对局？将保存到历史记录。')) return;
+  z8Finish();
+});
+function z8Finish(){
+  pushZ8History();
+  z8 = null;
+  try{ localStorage.removeItem(Z8_KEY); }catch(e){}
+  $('#z8-game').hidden = true;
+  $('#z8-win-mask').hidden = true;
+  $('#z8-resume-btn').hidden = true;
+  $('#home').hidden = false;
+}
+function pushZ8History(){
+  var h = loadHist();
+  h.unshift({
+    id: Date.now(),
+    start: z8.start || Date.now(),
+    end: Date.now(),
+    mode: '中八', unit: '局',
+    rounds: z8.players[0].score + z8.players[1].score,
+    players: z8.players.map(function(p){
+      return {name:p.name, score:p.score, stats:p.stats};
+    }),
+    events: Z8_EVENTS.map(function(e){ return {id:e.id, name:e.name}; })
+  });
+  if(h.length > 200) h.length = 200;
+  saveHist(h);
+}
 
 /* ---------- 结算 ---------- */
 $('#settle-btn').addEventListener('click', function(){
@@ -827,6 +1148,8 @@ renderEventRows();
 renderFriends();
 var saved = load();
 if(saved) $('#resume-btn').hidden = false;
+var savedZ8 = loadZ8();
+if(savedZ8) $('#z8-resume-btn').hidden = false;
 
 /* ---------- Service Worker（离线可用，通过 http(s) 访问时生效） ---------- */
 if('serviceWorker' in navigator && location.protocol.indexOf('http') === 0){
