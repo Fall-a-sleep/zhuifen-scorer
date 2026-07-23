@@ -1,0 +1,15 @@
+{
+  "name": "台球追分记分",
+  "short_name": "追分记分",
+  "description": "线下台球追分记分工具：大金+10 小金+7 普胜+4 犯规-1",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#fbe9f1",
+  "theme_color": "#fbe9f1",
+  "icons": [
+    { "src": "icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "icon-512.png", "sizes": "512x512", "type": "image/png" }
+  ]
+}
