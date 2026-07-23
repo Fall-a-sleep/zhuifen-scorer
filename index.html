@@ -184,6 +184,9 @@ button{font-family:inherit;border:none;cursor:pointer;color:inherit}
 .race-row{display:flex;gap:8px;justify-content:center;max-width:420px;margin:0 auto;width:100%}
 .race-chip{flex:1;padding:13px 4px;font-size:16px;font-weight:800;border-radius:12px;background:var(--card);border:2px solid var(--line);color:var(--dim)}
 .race-chip.active{background:var(--accent);color:var(--on-accent);border-color:var(--accent)}
+.race-custom{display:flex;gap:10px;align-items:center;justify-content:center;color:var(--dim);font-size:14px;font-weight:700;max-width:420px;margin:0 auto}
+.race-custom input{width:88px;padding:10px;border-radius:12px;border:1px solid var(--line);background:var(--input-bg);color:var(--text);text-align:center;font-size:16px;outline:none}
+.race-custom input:focus{border-color:var(--accent)}
 .z8-need{text-align:center;color:var(--dim);font-size:13px;font-weight:700}
 </style>
 </head>
@@ -282,6 +285,7 @@ button{font-family:inherit;border:none;cursor:pointer;color:inherit}
     <button class="race-chip" data-race="9">抢 9</button>
     <button class="race-chip" data-race="11">抢 11</button>
   </div>
+  <div class="race-custom"><span>自定义局数（1-99）</span><input type="number" id="race-input" inputmode="numeric" value="7" min="1" max="99"></div>
   <button class="menu-btn primary" id="z8-start-btn">开始记分</button>
   <button class="menu-btn" id="z8-resume-btn" hidden>继续上次对局</button>
   <button class="menu-btn" id="z8-back">← 返回首页</button>
@@ -959,8 +963,13 @@ $('#race-chips').addEventListener('click', function(ev){
   var c = ev.target.closest('[data-race]');
   if(!c) return;
   z8Race = parseInt(c.dataset.race, 10);
+  $('#race-input').value = z8Race;
   var chips = document.querySelectorAll('.race-chip');
   for(var i=0;i<chips.length;i++) chips[i].classList.toggle('active', chips[i]===c);
+});
+$('#race-input').addEventListener('input', function(){
+  var v = parseInt($('#race-input').value, 10);
+  if(!isNaN(v) && v > 0 && v <= 99) z8Race = v;
 });
 $('#z8-start-btn').addEventListener('click', function(){
   var inputs = document.querySelectorAll('#z8-name-inputs input');
@@ -972,6 +981,8 @@ $('#z8-start-btn').addEventListener('click', function(){
   }
   addFriends(names);
   renderFriends();
+  var rv = parseInt($('#race-input').value, 10);
+  if(!isNaN(rv) && rv > 0 && rv <= 99) z8Race = rv;
   z8 = {players:players, race:z8Race, log:[], start:Date.now(), over:false};
   saveZ8();
   showZ8Game();
@@ -1002,7 +1013,7 @@ function renderZ8(){
       + '<button class="sbtn" data-p="'+i+'" data-ev="zc">炸清<small>+1 局</small></button>'
       + '<button class="sbtn" data-p="'+i+'" data-ev="jq">接清<small>+1 局</small></button>'
       + '<button class="sbtn" data-p="'+i+'" data-ev="ps">普胜<small>+1 局</small></button>'
-      + '<button class="sbtn" data-p="'+i+'" data-ev="fg">犯规<small>仅计数</small></button>'
+      + '<button class="sbtn" data-p="'+i+'" data-ev="fg">犯规<small>×'+(p.stats.fg||0)+'</small></button>'
       + '</div></section>';
   });
   $('#z8-cards').innerHTML = html;
