@@ -193,7 +193,9 @@ button{font-family:inherit;border:none;cursor:pointer;color:inherit}
 .add-row{display:flex;gap:8px;max-width:560px;margin:0 auto 12px;width:100%}
 .add-row input{flex:1;padding:12px 14px;border-radius:12px;border:1px solid var(--line);background:var(--input-bg);color:var(--text);font-size:16px;text-align:center;outline:none}
 .add-row input:focus{border-color:var(--accent)}
-.plist-card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:13px 16px;margin-bottom:10px}
+.plist-card{display:flex;align-items:center;justify-content:space-between;gap:8px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:13px 16px;margin-bottom:10px}
+.plist-info{flex:1;min-width:0}
+.pdel{background:transparent;color:var(--danger);font-size:12px;border:1px solid var(--line);border-radius:8px;padding:5px 10px;flex:none}
 .plist-card:active{border-color:var(--accent)}
 .plist-name{font-size:18px;font-weight:800}
 .plist-sum{font-size:12px;color:var(--dim);margin-top:3px;font-weight:400}
@@ -550,8 +552,7 @@ function renderFriends(){
   var f = loadFriends();
   var html = '';
   f.forEach(function(n){
-    html += '<span class="fchip" data-fname="'+esc(n)+'">'+esc(n)
-      + '<button class="fdel" data-fdel="'+esc(n)+'">×</button></span>';
+    html += '<span class="fchip" data-fname="'+esc(n)+'">'+esc(n)+'</span>';
   });
   $('#friend-chips').innerHTML = html;
   $('#z8-friend-chips').innerHTML = html;
@@ -570,24 +571,10 @@ function fillFriend(name, sel){
   if(inputs.length) inputs[inputs.length-1].value = name;
 }
 $('#friend-chips').addEventListener('click', function(ev){
-  var del = ev.target.closest('[data-fdel]');
-  if(del){
-    var dn = del.dataset.fdel;
-    saveFriends(loadFriends().filter(function(x){ return x !== dn; }));
-    renderFriends();
-    return;
-  }
   var chip = ev.target.closest('[data-fname]');
   if(chip) fillFriend(chip.dataset.fname);
 });
 $('#z8-friend-chips').addEventListener('click', function(ev){
-  var del = ev.target.closest('[data-fdel]');
-  if(del){
-    var dn = del.dataset.fdel;
-    saveFriends(loadFriends().filter(function(x){ return x !== dn; }));
-    renderFriends();
-    return;
-  }
   var chip = ev.target.closest('[data-fname]');
   if(chip) fillFriend(chip.dataset.fname, '#z8-name-inputs input');
 });
@@ -1341,7 +1328,9 @@ function renderPlayers(){
       if(p.zf.games) parts.push('追分 '+p.zf.games+'场 · 场均净胜'+fmt1(p.zf.net/p.zf.games));
       if(parts.length) sum = parts.join(' ｜ ');
     }
-    html += '<div class="plist-card" data-pname="'+esc(n)+'"><div class="plist-name">'+esc(n)+'</div><div class="plist-sum">'+sum+'</div></div>';
+    html += '<div class="plist-card" data-pname="'+esc(n)+'">'
+      + '<div class="plist-info"><div class="plist-name">'+esc(n)+'</div><div class="plist-sum">'+sum+'</div></div>'
+      + '<button class="pdel" data-pdel="'+esc(n)+'">删除</button></div>';
   });
   box.innerHTML = html;
 }
@@ -1397,6 +1386,15 @@ $('#player-detail-back').addEventListener('click', function(){
   $('#players').hidden = false;
 });
 $('#player-list').addEventListener('click', function(ev){
+  var del = ev.target.closest('[data-pdel]');
+  if(del){
+    var dn = del.dataset.pdel;
+    if(!confirm('删除玩家「'+dn+'」的档案？（历史记录仍会保留）')) return;
+    saveFriends(loadFriends().filter(function(x){ return x !== dn; }));
+    renderFriends();
+    renderPlayers();
+    return;
+  }
   var c = ev.target.closest('[data-pname]');
   if(!c) return;
   renderPlayerDetail(c.dataset.pname);
