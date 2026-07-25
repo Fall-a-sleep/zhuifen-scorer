@@ -18,6 +18,9 @@
   --accent:#d6336c; --accent2:#b82b5c; --on-accent:#ffffff; --danger:#e03131;
   --input-bg:#ffffff; --log-bg:#fdf3f8; --log-line:#f3d3e1;
   --flash:#f7428f; --flash-glow:rgba(247,66,143,.85);
+  --accent-glow:rgba(214,51,108,.5);
+  --ball-red:#c0392b; --ball-yellow:#b89600; --ball-green:#1a8c33;
+  --ball-brown:#7a4a20; --ball-blue:#1a5fb0; --ball-pink:#c01e6e; --ball-black:#333;
 }
 body[data-theme="blue"]{
   --bg:#e3f0f9; --bg2:#eef6fc; --card:#f7fbfe; --card2:#ffffff;
@@ -25,6 +28,9 @@ body[data-theme="blue"]{
   --accent:#1f8ac0; --accent2:#1773a1; --on-accent:#ffffff; --danger:#e03131;
   --input-bg:#ffffff; --log-bg:#f2f9fd; --log-line:#d3e6f2;
   --flash:#2f9fd8; --flash-glow:rgba(71,171,227,.85);
+  --accent-glow:rgba(31,138,192,.5);
+  --ball-red:#c0392b; --ball-yellow:#b89600; --ball-green:#1a8c33;
+  --ball-brown:#7a4a20; --ball-blue:#1a5fb0; --ball-pink:#c01e6e; --ball-black:#333;
 }
 body[data-theme="berry"]{
   --bg:#fbe9f1; --bg2:#fdf2f6; --card:#fff7fa; --card2:#ffffff;
@@ -32,6 +38,9 @@ body[data-theme="berry"]{
   --accent:#d6336c; --accent2:#b82b5c; --on-accent:#ffffff; --danger:#e03131;
   --input-bg:#ffffff; --log-bg:#fdf3f8; --log-line:#f3d3e1;
   --flash:#f7428f; --flash-glow:rgba(247,66,143,.85);
+  --accent-glow:rgba(214,51,108,.5);
+  --ball-red:#c0392b; --ball-yellow:#b89600; --ball-green:#1a8c33;
+  --ball-brown:#7a4a20; --ball-blue:#1a5fb0; --ball-pink:#c01e6e; --ball-black:#333;
 }
 body[data-theme="blackgold"]{
   --bg:#0f0f0f; --bg2:#191713; --card:#1e1b15; --card2:#252118;
@@ -39,6 +48,9 @@ body[data-theme="blackgold"]{
   --accent:#d4af37; --accent2:#b8962a; --on-accent:#1a1508; --danger:#ef5f6b;
   --input-bg:#171410; --log-bg:#14120e; --log-line:#2e2718;
   --flash:#ffd45e; --flash-glow:rgba(255,212,94,.9);
+  --accent-glow:rgba(212,175,55,.5);
+  --ball-red:#ff5252; --ball-yellow:#ffd54f; --ball-green:#4caf50;
+  --ball-brown:#d4a574; --ball-blue:#5b9bd5; --ball-pink:#ff69b4; --ball-black:#c0c0c0;
 }
 body[data-theme="red"]{
   --bg:#2a0e12; --bg2:#3a1319; --card:#40161d; --card2:#4a1a23;
@@ -46,6 +58,9 @@ body[data-theme="red"]{
   --accent:#ff5f6e; --accent2:#d94155; --on-accent:#2a060a; --danger:#ffb3ba;
   --input-bg:#341017; --log-bg:#2f1015; --log-line:#57202a;
   --flash:#ff6b78; --flash-glow:rgba(255,107,120,.9);
+  --accent-glow:rgba(255,95,110,.5);
+  --ball-red:#ff5252; --ball-yellow:#ffd54f; --ball-green:#4caf50;
+  --ball-brown:#d4a574; --ball-blue:#5b9bd5; --ball-pink:#ff69b4; --ball-black:#c0c0c0;
 }
 body[data-theme="green"]{
   --bg:#07271d; --bg2:#0a3527; --card:#0f4231; --card2:#12513b;
@@ -53,6 +68,9 @@ body[data-theme="green"]{
   --accent:#3ecf8e; --accent2:#25a86f; --on-accent:#052b1c; --danger:#ef5f6b;
   --input-bg:#0a3527; --log-bg:#062019; --log-line:#0d3a2a;
   --flash:#5ce8a5; --flash-glow:rgba(92,232,165,.9);
+  --accent-glow:rgba(62,207,142,.5);
+  --ball-red:#ff5252; --ball-yellow:#ffd54f; --ball-green:#4caf50;
+  --ball-brown:#d4a574; --ball-blue:#5b9bd5; --ball-pink:#ff69b4; --ball-black:#c0c0c0;
 }
 *{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
 html,body{height:100%;overscroll-behavior:none;-webkit-text-size-adjust:100%}
@@ -91,8 +109,8 @@ button{font-family:inherit;border:none;cursor:pointer;color:inherit}
 .names input,.ev-row input{padding:13px 14px;font-size:16px;border-radius:12px;border:1px solid var(--line);background:var(--input-bg);color:var(--text);text-align:center;outline:none}
 .names input{width:100%;font-size:18px}
 .names input:focus,.ev-row input:focus{border-color:var(--accent)}
-#friend-chips,#z8-friend-chips{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;max-width:420px;margin:0 auto}
-#friend-chips:empty,#z8-friend-chips:empty{display:none}
+#friend-chips,#z8-friend-chips,#sn-friend-chips{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;max-width:420px;margin:0 auto}
+#friend-chips:empty,#z8-friend-chips:empty,#sn-friend-chips:empty{display:none}
 .fchip{display:inline-flex;align-items:center;gap:6px;background:var(--card);border:1px solid var(--line);border-radius:999px;padding:7px 8px 7px 14px;font-size:14px;font-weight:700;color:var(--text)}
 .fchip:active{border-color:var(--accent)}
 .fdel{background:transparent;color:var(--dim);font-size:15px;padding:0 4px;line-height:1}
@@ -129,6 +147,14 @@ button{font-family:inherit;border:none;cursor:pointer;color:inherit}
 }
 .float{position:absolute;left:50%;top:34%;transform:translateX(-50%);font-size:30px;font-weight:900;pointer-events:none;animation:rise .7s ease-out forwards;z-index:2}
 @keyframes rise{from{opacity:1}to{opacity:0;margin-top:-52px}}
+/* ---------- 拖动排序 ---------- */
+.card{cursor:grab;user-select:none;-webkit-user-select:none}
+.card.dragging{opacity:.5;transform:scale(.95)}
+.card.drag-over{border-color:var(--accent);border-style:dashed;box-shadow:0 0 0 2px var(--accent-glow)}
+.card .drag-handle{position:absolute;left:6px;top:50%;transform:translateY(-50%);font-size:18px;color:var(--dim);opacity:.4;padding:8px 4px;cursor:grab;line-height:1;z-index:1}
+.card .drag-handle:active{cursor:grabbing}
+.card .drag-handle::before{content:"☰"}
+
 .btns{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:4px;flex:1;grid-auto-rows:1fr}
 .sbtn{padding:12px 8px;border-radius:12px;font-size:19px;font-weight:800;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;min-height:56px;
   color:var(--text);background:var(--card);border:1px solid var(--line);opacity:.7}
@@ -184,6 +210,46 @@ button{font-family:inherit;border:none;cursor:pointer;color:inherit}
 .race-row{display:flex;gap:8px;justify-content:center;max-width:420px;margin:0 auto;width:100%}
 .race-chip{flex:1;padding:13px 4px;font-size:16px;font-weight:800;border-radius:12px;background:var(--card);border:2px solid var(--line);color:var(--dim)}
 .race-chip.active{background:var(--accent);color:var(--on-accent);border-color:var(--accent)}
+/* ---------- 斯诺克 ---------- */
+#sn-setup{justify-content:center;gap:14px}
+#sn-game header,#sn-game .hbtns,#sn-game .hbtn,#sn-game #sn-round-label{}
+#sn-cards{display:grid;gap:10px;grid-template-columns:1fr 1fr;grid-auto-rows:minmax(100px,auto);margin-bottom:8px}
+.sn-card{position:relative;background:linear-gradient(180deg,var(--card2),var(--card));border:2px solid var(--line);border-radius:16px;padding:10px 12px;display:flex;flex-direction:column;align-items:center;gap:2px;overflow:hidden;transition:border-color .2s}
+.sn-card.active{border-color:var(--accent);box-shadow:0 0 0 2px var(--accent-glow)}
+.sn-card .sname{font-size:15px;font-weight:800;color:var(--dim);cursor:pointer;padding:2px 8px;border-radius:8px}
+.sn-card .sname:active{background:var(--bg)}
+.sn-card.active .sname{color:var(--text)}
+.sn-card .sscore{font-size:clamp(36px,6vh,56px);font-weight:900;line-height:1.05;font-variant-numeric:tabular-nums}
+.sn-card .sscore.neg{color:var(--danger)}
+.sn-card .sscore.flash{animation:scoreflash .65s ease-out}
+.sn-info{display:flex;gap:8px;justify-content:center;margin-bottom:8px}
+.sn-info span{font-size:13px;font-weight:700;color:var(--dim);background:var(--card);border:1px solid var(--line);border-radius:10px;padding:4px 12px}
+.sn-info span.diff{color:var(--accent);font-weight:900}
+.sn-balls{display:flex;flex-direction:column;gap:10px;margin-bottom:8px}
+.sn-ball-row{display:grid;gap:10px}
+.sn-ball-row.r3{grid-template-columns:repeat(3,1fr)}
+.sn-ball-row.r1{grid-template-columns:1fr;max-width:280px;margin:0 auto;width:100%}
+.sn-ball{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;padding:14px 8px;border-radius:14px;font-size:17px;font-weight:800;cursor:pointer;transition:transform .12s,opacity .2s;background:var(--card);border:1px solid var(--line);opacity:.72}
+.sn-ball.big{padding:22px 12px;font-size:22px}
+.sn-ball:active:not(.disabled){opacity:1;transform:scale(.95);border-color:var(--accent)}
+.sn-ball .bv{font-size:13px;font-weight:700;opacity:.8}
+.sn-ball.disabled{opacity:.18;cursor:default;transform:scale(.92)}
+.sn-ball.red{color:var(--ball-red)}
+.sn-ball.yellow{color:var(--ball-yellow)}
+.sn-ball.green{color:var(--ball-green)}
+.sn-ball.brown{color:var(--ball-brown)}
+.sn-ball.blue{color:var(--ball-blue)}
+.sn-ball.pink{color:var(--ball-pink)}
+.sn-ball.black{color:var(--ball-black)}
+.sn-ball .bcount{font-size:15px;font-weight:800;margin-left:4px}
+.sn-foul-row{display:flex;gap:8px;margin-bottom:8px}
+.sn-foul-btn{flex:1;padding:11px;font-size:16px;font-weight:800;border-radius:12px;background:var(--card);border:1px solid var(--line);color:var(--danger);opacity:.75;cursor:pointer}
+.sn-foul-btn:active{opacity:1;transform:scale(.96)}
+.sn-foul-btn.on{background:var(--danger);color:#fff;opacity:1}
+.sn-foul-picker{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-bottom:8px}
+.sn-foul-picker .sn-ball{max-width:none;padding:10px 4px;font-size:14px}
+.sn-foul-picker .cancel{grid-column:span 4;padding:10px;border-radius:10px;font-size:14px;font-weight:800;background:var(--card);color:var(--text);border:1px solid var(--line);cursor:pointer}
+
 .race-custom{display:flex;gap:10px;align-items:center;justify-content:center;color:var(--dim);font-size:14px;font-weight:700;max-width:420px;margin:0 auto}
 .race-custom input{width:88px;padding:10px;border-radius:12px;border:1px solid var(--line);background:var(--input-bg);color:var(--text);text-align:center;font-size:16px;outline:none}
 .race-custom input:focus{border-color:var(--accent)}
@@ -235,9 +301,9 @@ button{font-family:inherit;border:none;cursor:pointer;color:inherit}
       <span class="mode-name">追 分</span>
       <span class="mode-sub">大金 / 小金 / 自定义事件记分</span>
     </button>
-    <button class="mode-card disabled" id="mode-snooker">
+    <button class="mode-card" id="mode-snooker">
       <span class="mode-name">斯诺克</span>
-      <span class="mode-sub">敬请期待</span>
+      <span class="mode-sub">红球彩球交替 · 罚分制 · 最高分/分差实时显示</span>
     </button>
   </div>
   <button class="menu-btn" id="players-btn">玩家档案</button>
@@ -284,6 +350,7 @@ button{font-family:inherit;border:none;cursor:pointer;color:inherit}
       <button class="hbtn disabled" id="undo-btn">撤销</button>
       <button class="hbtn" id="settle-btn">结算</button>
       <button class="hbtn warn" id="end-btn">结束</button>
+      <button class="hbtn" id="game-home-btn">← 首页</button>
     </div>
   </header>
   <main id="cards"></main>
@@ -330,10 +397,59 @@ button{font-family:inherit;border:none;cursor:pointer;color:inherit}
     <div class="hbtns">
       <button class="hbtn disabled" id="z8-undo-btn">撤销</button>
       <button class="hbtn warn" id="z8-end-btn">结束</button>
+      <button class="hbtn" id="z8-home-btn">← 首页</button>
     </div>
   </header>
   <main id="z8-cards"></main>
   <div class="log" id="z8-log"></div>
+</div>
+
+
+<!-- ============ 斯诺克设置 ============ -->
+<div id="sn-setup" class="screen" hidden>
+  <div class="tsrow"><div class="tswitch">
+    <button class="tdot" data-theme="blue" title="浅蓝色"></button>
+    <button class="tdot" data-theme="berry" title="冰莓粉"></button>
+    <button class="tdot" data-theme="blackgold" title="黑金色"></button>
+    <button class="tdot" data-theme="red" title="美式红桌布"></button>
+    <button class="tdot" data-theme="green" title="绿台尼"></button>
+  </div></div>
+  <div class="title">🎱 斯诺克</div>
+  <div class="names" id="sn-name-inputs"></div>
+  <div class="section-label" id="sn-friend-label" hidden>好友（点按填入 / 再点移除）</div>
+  <div id="sn-friend-chips"></div>
+  <button class="menu-btn primary" id="sn-start-btn">开始记分</button>
+  <button class="menu-btn" id="sn-resume-btn" hidden>继续上次对局</button>
+  <button class="menu-btn" id="sn-back">← 返回首页</button>
+</div>
+
+<!-- ============ 斯诺克记分页 ============ -->
+<div id="sn-game" class="screen" hidden>
+  <div class="tsrow"><div class="tswitch">
+    <button class="tdot" data-theme="blue" title="浅蓝色"></button>
+    <button class="tdot" data-theme="berry" title="冰莓粉"></button>
+    <button class="tdot" data-theme="blackgold" title="黑金色"></button>
+    <button class="tdot" data-theme="red" title="美式红桌布"></button>
+    <button class="tdot" data-theme="green" title="绿台尼"></button>
+  </div></div>
+  <header>
+    <span id="sn-round-label">红球阶段 · 剩余 15 红</span>
+    <div class="hbtns">
+      <button class="hbtn disabled" id="sn-undo-btn">撤销</button>
+      <button class="hbtn warn" id="sn-end-btn">结束</button>
+      <button class="hbtn" id="sn-home-btn">← 首页</button>
+    </div>
+  </header>
+  <div id="sn-cards"></div>
+  <div class="sn-info">
+    <span id="sn-max-label">台面最高 147</span>
+    <span class="diff" id="sn-diff-label">分差 0</span>
+  </div>
+  <div class="sn-balls" id="sn-balls"></div>
+  <div class="sn-foul-row">
+    <button class="sn-foul-btn" id="sn-foul-btn">犯规罚分</button>
+  </div>
+  <div class="log" id="sn-log"></div>
 </div>
 
 <!-- ============ 玩家档案页 ============ -->
@@ -556,8 +672,10 @@ function renderFriends(){
   });
   $('#friend-chips').innerHTML = html;
   $('#z8-friend-chips').innerHTML = html;
+  $('#sn-friend-chips').innerHTML = html;
   $('#friend-label').hidden = (f.length === 0);
   $('#z8-friend-label').hidden = (f.length === 0);
+  $('#sn-friend-label').hidden = (f.length === 0);
 }
 function fillFriend(name, sel){
   var inputs = document.querySelectorAll(sel || '#name-inputs input');
@@ -574,6 +692,11 @@ $('#friend-chips').addEventListener('click', function(ev){
   var chip = ev.target.closest('[data-fname]');
   if(chip) fillFriend(chip.dataset.fname);
 });
+$('#sn-friend-chips').addEventListener('click', function(ev){
+  var chip = ev.target.closest('[data-fname]');
+  if(chip) fillFriend(chip.dataset.fname, '#sn-name-inputs input');
+});
+
 $('#z8-friend-chips').addEventListener('click', function(ev){
   var chip = ev.target.closest('[data-fname]');
   if(chip) fillFriend(chip.dataset.fname, '#z8-name-inputs input');
@@ -671,8 +794,6 @@ $('#start-btn').addEventListener('click', function(){
   var events = collectEvents();
   config.names = names;
   saveConfig();
-  addFriends(names);
-  renderFriends();
   state = {players:players, events:events, log:[], round:0, start:Date.now()};
   save();
   showGame();
@@ -708,7 +829,8 @@ function render(){
       btns += '<button class="sbtn" data-p="'+i+'" data-ev="'+ev.id+'">'
         + esc(ev.name) + '<small>' + fmt(ev.value) + '</small></button>';
     });
-    html += '<section class="card">'
+    html += '<section class="card" draggable="true" data-cardidx="'+i+'">'
+      + '<div class="drag-handle"></div>'
       + '<div class="name" data-name="'+i+'" title="点我改名">'+esc(p.name)+'</div>'
       + '<div class="score'+(p.score<0?' neg':'')+'" data-score="'+i+'">'+p.score+'</div>'
       + '<div class="btns">'+btns+'</div></section>';
@@ -726,14 +848,72 @@ function render(){
     var txt;
     if(ev.transfer){
       var tn = (e.tgt != null) ? esc(state.players[e.tgt].name) : '对方';
-      txt = '<b>'+esc(state.players[e.p].name)+'</b> '+esc(ev.name)+' → '+tn+' +'+Math.abs(ev.value);
+      if(state.players.length > 2 && e.tgt != null){
+        txt = '<b>'+esc(state.players[e.p].name)+'</b> '+esc(ev.name)+' -1 · '+tn+' +'+Math.abs(ev.value);
+      }else{
+        txt = '<b>'+esc(state.players[e.p].name)+'</b> '+esc(ev.name)+' → '+tn+' +'+Math.abs(ev.value);
+      }
     }else{
-      txt = '<b>'+esc(state.players[e.p].name)+'</b> '+esc(ev.name)+' '+fmt(ev.value);
+      if(e.oldOrder && e.oldOrder.length > 2){
+        var wn = esc(e.oldOrder[e.p].name), un = esc(e.oldOrder[e.up].name), dn = esc(e.oldOrder[e.down].name);
+        if(e.ev === 'dj'){
+          txt = '<b>'+wn+'</b> '+esc(ev.name)+' +20（'+un+' -10 · '+dn+' -10）';
+        }else{
+          txt = '<b>'+wn+'</b> '+esc(ev.name)+' '+fmt(ev.value)+'（'+un+' -'+Math.abs(ev.value)+'）';
+        }
+      }else{
+        txt = '<b>'+esc(state.players[e.p].name)+'</b> '+esc(ev.name)+' '+fmt(ev.value);
+      }
     }
     logHtml += '<div>'+txt+' · '+e.time+'</div>';
   }
   $('#log').innerHTML = logHtml;
 }
+
+
+/* ---------- 拖动排序 ---------- */
+var dragSrcIdx = null;
+$('#cards').addEventListener('dragstart', function(ev){
+  var card = ev.target.closest('.card');
+  if(!card) return;
+  dragSrcIdx = parseInt(card.dataset.cardidx, 10);
+  card.classList.add('dragging');
+  ev.dataTransfer.effectAllowed = 'move';
+  ev.dataTransfer.setData('text/plain', '');
+});
+$('#cards').addEventListener('dragend', function(ev){
+  var card = ev.target.closest('.card');
+  if(card) card.classList.remove('dragging');
+  document.querySelectorAll('.card.drag-over').forEach(function(c){ c.classList.remove('drag-over'); });
+  dragSrcIdx = null;
+});
+$('#cards').addEventListener('dragover', function(ev){
+  ev.preventDefault();
+  ev.dataTransfer.dropEffect = 'move';
+  var card = ev.target.closest('.card');
+  if(!card || parseInt(card.dataset.cardidx, 10) === dragSrcIdx) return;
+  document.querySelectorAll('.card.drag-over').forEach(function(c){
+    if(c !== card) c.classList.remove('drag-over');
+  });
+  card.classList.add('drag-over');
+});
+$('#cards').addEventListener('dragleave', function(ev){
+  var card = ev.target.closest('.card');
+  if(card) card.classList.remove('drag-over');
+});
+$('#cards').addEventListener('drop', function(ev){
+  ev.preventDefault();
+  document.querySelectorAll('.card.drag-over').forEach(function(c){ c.classList.remove('drag-over'); });
+  if(dragSrcIdx == null) return;
+  var target = ev.target.closest('.card');
+  if(!target) return;
+  var tgtIdx = parseInt(target.dataset.cardidx, 10);
+  if(tgtIdx === dragSrcIdx) return;
+  var player = state.players.splice(dragSrcIdx, 1)[0];
+  state.players.splice(tgtIdx, 0, player);
+  save();
+  render();
+});
 
 $('#cards').addEventListener('click', function(ev){
   var btn = ev.target.closest('button.sbtn');
@@ -771,14 +951,39 @@ function addScore(i, evId, tgt){
         if(j !== i){ op.score += v; affected.push(j); }
       });
     }else{
-      state.players[tgt].score += v;
-      affected.push(tgt);
+      if(state.players.length > 2){
+        state.players[i].score -= v;
+        state.players[tgt].score += v;
+        affected.push(i, tgt);
+      }else{
+        state.players[tgt].score += v;
+        affected.push(tgt);
+      }
       entry.tgt = tgt;
     }
   }else{
-    p.score += ev.value;
-    affected.push(i);
-    if(ev.value > 0) state.round++;
+    if(state.players.length > 2){
+      var up = (i - 1 + 3) % 3;
+      var down = (i + 1) % 3;
+      entry.oldOrder = state.players.map(function(p){ return {name:p.name, score:p.score, stats:JSON.parse(JSON.stringify(p.stats))}; });
+      entry.up = up; entry.down = down;
+      if(ev.id === 'dj'){
+        state.players[i].score += ev.value * 2;
+        state.players[up].score -= ev.value;
+        state.players[down].score -= ev.value;
+        affected.push(i, up, down);
+      }else{
+        state.players[i].score += ev.value;
+        state.players[up].score -= ev.value;
+        affected.push(i, up);
+      }
+      state.players = [state.players[i], state.players[up], state.players[down]];
+      if(ev.value > 0) state.round++;
+    }else{
+      p.score += ev.value;
+      affected.push(i);
+      if(ev.value > 0) state.round++;
+    }
   }
   state.log.push(entry);
   save();
@@ -842,15 +1047,25 @@ $('#undo-btn').addEventListener('click', function(){
   if(ev && ev.transfer){
     var v = Math.abs(ev.value);
     if(e.tgt != null){
-      state.players[e.tgt].score -= v;
+      if(state.players.length > 2){
+        state.players[e.p].score += v;
+        state.players[e.tgt].score -= v;
+      }else{
+        state.players[e.tgt].score -= v;
+      }
     }else{
       state.players.forEach(function(op, j){
         if(j !== e.p) op.score -= v;
       });
     }
   }else if(ev){
-    p.score -= ev.value;
-    if(ev.value > 0) state.round--;
+    if(state.players.length > 2 && e.oldOrder){
+      state.players = e.oldOrder;
+      if(ev.value > 0) state.round--;
+    }else{
+      p.score -= ev.value;
+      if(ev.value > 0) state.round--;
+    }
   }
   save();
   buzz();
@@ -858,17 +1073,40 @@ $('#undo-btn').addEventListener('click', function(){
 });
 
 function endGame(){
-  if(!confirm('结束当前对局？将保存到历史记录并清零。')) return;
   pushHistory();
   state = null;
   try{ localStorage.removeItem(KEY); }catch(e){}
   $('#game').hidden = true;
   $('#settle-mask').hidden = true;
   $('#history').hidden = true;
-  $('#home').hidden = false;
   $('#resume-btn').hidden = true;
+  // Back to setup (keep names, events config)
+  renderNameInputs();
+  renderEventRows();
+  renderFriends();
+  $('#setup').hidden = false;
+  $('#home').hidden = true;
 }
-$('#end-btn').addEventListener('click', endGame);
+
+function resetGame(){
+  // Reset scores but keep players and events
+  pushHistory();
+  var players = state.players.map(function(p){ return {name:p.name, score:0, stats:{}}; });
+  var events = state.events;
+  state = {players:players, events:events, log:[], round:0, start:Date.now()};
+  save();
+  render();
+}
+$('#game-home-btn').addEventListener('click', function(){
+  if(!confirm('返回首页？当前对局将保存到历史记录。')) return;
+  pushHistory();
+  state = null;
+  try{ localStorage.removeItem(KEY); }catch(e){}
+  $('#game').hidden = true;
+  $('#settle-mask').hidden = true;
+  $('#home').hidden = false;
+});
+$('#end-btn').addEventListener('click', resetGame);
 
 /* ---------- 历史记录 ---------- */
 function pushHistory(){
@@ -1027,8 +1265,6 @@ $('#z8-start-btn').addEventListener('click', function(){
     names.push(n);
     players.push({name:n, score:0, stats:{}});
   }
-  addFriends(names);
-  renderFriends();
   var rv = parseInt($('#race-input').value, 10);
   if(!isNaN(rv) && rv > 0 && rv <= 99) z8Race = rv;
   z8 = {players:players, race:z8Race, log:[], start:Date.now(), over:false};
@@ -1133,13 +1369,24 @@ $('#z8-end-btn').addEventListener('click', function(){
 });
 function z8Finish(){
   pushZ8History();
+  // Reset scores, keep names and race
+  var names = z8.players.map(function(p){ return p.name; });
+  z8 = {players:names.map(function(n){ return {name:n, score:0, stats:{}}; }), race:z8.race, log:[], start:Date.now(), over:false};
+  saveZ8();
+  $('#z8-win-mask').hidden = true;
+  renderZ8();
+}
+$('#z8-home-btn').addEventListener('click', function(){
+  if(!confirm('返回首页？当前对局将保存到历史记录。')) return;
+  pushZ8History();
   z8 = null;
   try{ localStorage.removeItem(Z8_KEY); }catch(e){}
   $('#z8-game').hidden = true;
   $('#z8-win-mask').hidden = true;
   $('#z8-resume-btn').hidden = true;
+  $('#z8-setup').hidden = true;
   $('#home').hidden = false;
-}
+});
 function pushZ8History(){
   var h = loadHist();
   h.unshift({
@@ -1195,7 +1442,7 @@ $('#close-settle').addEventListener('click', function(){ $('#settle-mask').hidde
 $('#settle-mask').addEventListener('click', function(ev){ if(ev.target === this) this.hidden = true; });
 $('#finish-btn').addEventListener('click', function(){
   $('#settle-mask').hidden = true;
-  endGame();
+  resetGame();
 });
 
 /* ================= 玩家档案 ================= */
@@ -1229,7 +1476,8 @@ function computeProfiles(){
   function get(n){
     if(!P[n]) P[n] = {
       z8:{games:0,wins:0,losses:0,ties:0,zc:0,jq:0,ps:0,fg:0,vs:{},seq:[]},
-      zf:{games:0,wins:0,ties:0,total:0,net:0,max:null,stats:{},vs:{},seq:[]}
+      zf:{games:0,wins:0,ties:0,total:0,net:0,max:null,stats:{},vs:{},seq:[]},
+      sn:{games:0,wins:0,losses:0,ties:0,total:0,net:0,max:null,reds:0,yellow:0,green:0,brown:0,blue:0,pink:0,black:0,foul:0,vs:{},seq:[]}
     };
     return P[n];
   }
@@ -1252,7 +1500,7 @@ function computeProfiles(){
         z.vs[op.name].g++;
         if(res==='W') z.vs[op.name].w++;
       });
-    }else{
+    }else if((rec.mode||'追分') === '追分'){
       var max = -1e9, top = 0;
       ps.forEach(function(p){ if(p.score > max) max = p.score; });
       ps.forEach(function(p){ if(p.score === max) top++; });
@@ -1278,6 +1526,35 @@ function computeProfiles(){
           if(!z.vs[op.name]) z.vs[op.name] = {g:0, net:0};
           z.vs[op.name].g++;
           z.vs[op.name].net += (p.score - op.score);
+        });
+        if(opps.length) z.net += gameNet / opps.length;
+      });
+    }else if(rec.mode === '斯诺克'){
+      var snMax = -1e9, snTop = 0;
+      ps.forEach(function(p){ if(p.score > snMax) snMax = p.score; });
+      ps.forEach(function(p){ if(p.score === snMax) snTop++; });
+      ps.forEach(function(p){
+        var z = get(p.name).sn;
+        z.games++;
+        z.total += p.score;
+        if(z.max===null || p.score>z.max) z.max = p.score;
+        var res;
+        if(p.score===snMax && snTop===1){ z.wins++; res='W'; }
+        else if(p.score===snMax){ z.ties++; res='T'; }
+        else { z.losses++; res='L'; }
+        z.seq.push(res);
+        ['red','yellow','green','brown','blue','pink','black','foul'].forEach(function(k){
+          z[k] += (p.stats && p.stats[k]) || 0;
+        });
+        var opps = [], gameNet = 0;
+        ps.forEach(function(op){
+          if(op === p) return;
+          opps.push(op);
+          gameNet += (p.score - op.score);
+          if(!z.vs[op.name]) z.vs[op.name] = {g:0, net:0, w:0};
+          z.vs[op.name].g++;
+          z.vs[op.name].net += (p.score - op.score);
+          if(res==='W') z.vs[op.name].w++;
         });
         if(opps.length) z.net += gameNet / opps.length;
       });
@@ -1311,9 +1588,29 @@ function zfVsRows(z){
   });
   return html;
 }
+
+function snVsRows(z){
+  var keys = Object.keys(z.vs);
+  if(!keys.length) return '<div class="plist-sum">-</div>';
+  keys.sort(function(a,b){ return (z.vs[b].net/z.vs[b].g) - (z.vs[a].net/z.vs[a].g); });
+  var html = '';
+  keys.forEach(function(k){
+    var v = z.vs[k], avg = v.g ? v.net/v.g : 0, pc = v.g ? Math.round(v.w/v.g*100) : 0;
+    html += '<div class="vs-row"><span class="vs-name">'+esc(k)+'</span>'
+      + '<span class="vs-bar"><span class="vs-fill" style="width:'+pc+'%"></span></span>'
+      + '<span class="vs-txt">'+pc+'% · 场均 '+fmt1(avg)+' · '+v.g+'场</span></div>';
+  });
+  return html;
+}
+
 function renderPlayers(){
+  // Roster = manually added friends + all players found in history
   var roster = loadFriends();
   var prof = computeProfiles();
+  // Add any players from history that aren't already in roster
+  Object.keys(prof).forEach(function(n){
+    if(roster.indexOf(n) < 0) roster.push(n);
+  });
   var box = $('#player-list');
   if(!roster.length){
     box.innerHTML = '<div class="hist-empty">暂无玩家档案<br>在上方添加玩家，或开局打一场自动建档</div>';
@@ -1326,6 +1623,7 @@ function renderPlayers(){
       var parts = [];
       if(p.z8.games) parts.push('中八 '+p.z8.games+'场 · 胜率'+pct(p.z8.wins,p.z8.games));
       if(p.zf.games) parts.push('追分 '+p.zf.games+'场 · 场均净胜'+fmt1(p.zf.net/p.zf.games));
+      if(p.sn.games) parts.push('斯诺克 '+p.sn.games+'场 · 胜率'+pct(p.sn.wins,p.sn.games));
       if(parts.length) sum = parts.join(' ｜ ');
     }
     html += '<div class="plist-card" data-pname="'+esc(n)+'">'
@@ -1367,6 +1665,31 @@ function renderPlayerDetail(name){
       + '<div class="vs-title">对不同对手净胜分期望（场均）</div>' + zfVsRows(zf);
   }else{
     html += '<div class="plist-sum">暂无追分战绩</div>';
+  }
+  // 斯诺克
+  var sn = p ? p.sn : null;
+  html += '</div><div class="psec"><div class="psec-t">斯诺克<small>积分制</small></div>';
+  if(sn && sn.games){
+    var snStreak = streakOf(sn.seq);
+    var ballParts = [];
+    if(sn.reds) ballParts.push('红球×'+sn.reds);
+    if(sn.yellow) ballParts.push('黄球×'+sn.yellow);
+    if(sn.green) ballParts.push('绿球×'+sn.green);
+    if(sn.brown) ballParts.push('咖啡×'+sn.brown);
+    if(sn.blue) ballParts.push('蓝球×'+sn.blue);
+    if(sn.pink) ballParts.push('粉球×'+sn.pink);
+    if(sn.black) ballParts.push('黑球×'+sn.black);
+    if(sn.foul) ballParts.push('犯规×'+sn.foul);
+    html += '<div class="stat-grid">'
+      + statBox(sn.games, '场次')
+      + statBox(pct(sn.wins, sn.games), '胜率')
+      + statBox(fmt1(sn.net/sn.games), '场均净胜')
+      + statBox(sn.max===null?'-':sn.max, '单场最高')
+      + '</div>'
+      + '<div class="plist-sum">'+(ballParts.join(' · ') || '-')+' ｜ 最佳连胜 '+bestStreak(sn.seq)+'</div>'
+      + '<div class="vs-title">对不同对手胜率 / 净胜分</div>' + snVsRows(sn);
+  }else{
+    html += '<div class="plist-sum">暂无斯诺克战绩</div>';
   }
   html += '</div>';
   $('#player-detail-body').innerHTML = html;
@@ -1426,6 +1749,519 @@ var saved = load();
 if(saved) $('#resume-btn').hidden = false;
 var savedZ8 = loadZ8();
 if(savedZ8) $('#z8-resume-btn').hidden = false;
+
+
+/* ================= 斯诺克 ================= */
+var SN_KEY = 'zhuifen-state-sn-v1';
+var SN_BALLS = [
+  {id:'red',    name:'红球',   value:1},
+  {id:'yellow', name:'黄球',   value:2},
+  {id:'green',  name:'绿球',   value:3},
+  {id:'brown',  name:'咖啡球', value:4},
+  {id:'blue',   name:'蓝球',   value:5},
+  {id:'pink',   name:'粉球',   value:6},
+  {id:'black',  name:'黑球',   value:7}
+];
+var SN_COLOR_ORDER = ['yellow','green','brown','blue','pink','black'];
+// Display order: red on top, then black/pink/blue, then brown/green/yellow
+var SN_DISPLAY_ROWS = [
+  ['red'],
+  ['black','pink','blue'],
+  ['brown','green','yellow']
+];
+var sn = null;
+var snFoulMode = false;
+
+function saveSN(){ try{ localStorage.setItem(SN_KEY, JSON.stringify(sn)); }catch(e){} }
+function loadSN(){
+  try{
+    var s = JSON.parse(localStorage.getItem(SN_KEY));
+    if(s && s.players && s.players.length===2 && typeof s.reds==='number') return s;
+  }catch(e){}
+  return null;
+}
+function snBallById(id){
+  for(var i=0;i<SN_BALLS.length;i++) if(SN_BALLS[i].id===id) return SN_BALLS[i];
+  return null;
+}
+function snBallByName(name){
+  for(var i=0;i<SN_BALLS.length;i++) if(SN_BALLS[i].name===name) return SN_BALLS[i];
+  return null;
+}
+
+function calcMaxBreak(){
+  if(!sn) return 0;
+  var CLEAR_TOTAL = 27; // 2+3+4+5+6+7
+  if(sn.phase === 'clear'){
+    // Sum remaining clear colors from current index
+    var total = 0;
+    for(var i=sn.clearIndex;i<SN_COLOR_ORDER.length;i++){
+      total += snBallById(SN_COLOR_ORDER[i]).value;
+    }
+    return total;
+  }
+  if(sn.phase === 'color'){
+    // A color can still be potted (respots): max = black(7)
+    // Then remaining reds (each + black) + clear
+    return 7 + sn.reds * 8 + CLEAR_TOTAL;
+  }
+  // Red phase: remaining reds (each + black) + clear
+  return sn.reds * 8 + CLEAR_TOTAL;
+}
+
+function snPhaseLabel(){
+  if(sn.over) return '比赛结束';
+  if(sn.phase === 'red') return '红球阶段 · 剩余 ' + sn.reds + ' 红';
+  if(sn.phase === 'color'){
+    if(sn.reds > 0) return '彩球阶段 · 选择彩球（复位）';
+    return '最后一颗彩球 · 打完进入清彩';
+  }
+  if(sn.phase === 'clear'){
+    if(sn.clearIndex >= SN_COLOR_ORDER.length) return '比赛结束';
+    var cid = SN_COLOR_ORDER[sn.clearIndex];
+    return '清彩阶段 · 待打 ' + snBallById(cid).name;
+  }
+  return '局中';
+}
+
+function renderSN(){
+  if(!sn) return;
+
+  // Player cards
+  var ch = '';
+  for(var i=0;i<sn.players.length;i++){
+    var p = sn.players[i];
+    var cls = 'sn-card' + (sn.turn === i ? ' active' : '');
+    ch += '<div class="'+cls+'" data-snplayer="'+i+'">'
+      + '<div class="sname" data-snplayer="'+i+'">'+esc(p.name)+'</div>'
+      + '<div class="sscore'+(p.score<0?' neg':'')+'" data-snscore="'+i+'">'+p.score+'</div>'
+      + '</div>';
+  }
+  $('#sn-cards').innerHTML = ch;
+
+  // Info
+  $('#sn-round-label').textContent = snPhaseLabel();
+  $('#sn-max-label').textContent = '台面最高 ' + calcMaxBreak();
+  var diff = Math.abs(sn.players[0].score - sn.players[1].score);
+  $('#sn-diff-label').textContent = '分差 ' + diff;
+
+  // Balls (1-3-3 layout) - text style, no 3D
+  var bh = '';
+  for(var r=0;r<SN_DISPLAY_ROWS.length;r++){
+    var row = SN_DISPLAY_ROWS[r];
+    var cols = row.length;
+    bh += '<div class="sn-ball-row r'+cols+'">';
+    for(var c=0;c<row.length;c++){
+      var b = snBallById(row[c]);
+      var canUse = snCanPot(b.id);
+      var cls2 = 'sn-ball '+b.id + (canUse ? '' : ' disabled') + (cols===1 ? ' big' : '');
+      var label = b.name;
+      if(b.id === 'red'){
+        label = b.name + ' <span class="bcount">×'+sn.reds+'</span>';
+      }
+      bh += '<button class="'+cls2+'" data-ball="'+b.id+'"'+(canUse?'':' disabled')+'>'
+        + '<span>'+label+'</span>'
+        + '<span class="bv">+'+b.value+'</span></button>';
+    }
+    bh += '</div>';
+  }
+  $('#sn-balls').innerHTML = bh;
+
+  // Foul picker
+  var picker = document.getElementById('sn-foul-picker');
+  if(snFoulMode){
+    $('#sn-foul-btn').textContent = '选择罚分球...';
+    $('#sn-foul-btn').classList.add('on');
+    var fh = '<div class="sn-foul-picker" id="sn-foul-picker">';
+    for(var i=0;i<SN_BALLS.length;i++){
+      var b = SN_BALLS[i];
+      var val = Math.max(4, b.value);
+      fh += '<button class="sn-ball '+b.id+'" data-foul="'+b.id+'"><span>'+b.name+'</span><span class="bv">+'+val+'</span></button>';
+    }
+    fh += '<button class="sn-ball" data-foul="miss" style="color:var(--danger)"><span>空杆</span><span class="bv">+4</span></button>';
+    fh += '<button class="cancel" id="sn-foul-cancel">取消</button></div>';
+    if(picker) picker.remove();
+    $('#sn-balls').insertAdjacentHTML('afterend', fh);
+  }else{
+    if(picker) picker.remove();
+    $('#sn-foul-btn').textContent = '犯规罚分';
+    $('#sn-foul-btn').classList.remove('on');
+  }
+
+  // Log
+  var lh = '';
+  for(var i=sn.log.length-1; i>=0 && i>=sn.log.length-30; i--){
+    var e = sn.log[i];
+    var txt;
+    if(e.foul){
+      txt = '<b>'+esc(e.pname)+'</b> 犯规 罚'+e.value+'分 → '+esc(e.tname);
+    }else{
+      txt = '<b>'+esc(e.pname)+'</b> '+esc(e.ball)+' +'+e.value;
+    }
+    lh += '<div>'+txt+' · '+e.time+'</div>';
+  }
+  $('#sn-log').innerHTML = lh;
+  $('#sn-undo-btn').classList.toggle('disabled', sn.log.length===0);
+}
+
+
+function snSwitchTurn(newTurn){
+  if(sn.over || sn.turn === newTurn) return;
+  sn.turn = newTurn;
+  // On turn change, reset to red phase if reds remain
+  if(sn.reds > 0 && sn.phase === 'color'){
+    sn.phase = 'red';
+  }
+  saveSN();
+  renderSN();
+}
+
+function snCanPot(ballId){
+  if(!sn || sn.over) return false;
+  if(sn.phase === 'red'){
+    return ballId === 'red' && sn.reds > 0;
+  }
+  if(sn.phase === 'color'){
+    // Any color ball (not red) - they all reset
+    return ballId !== 'red';
+  }
+  if(sn.phase === 'clear'){
+    // Only the next color in order
+    return ballId === SN_COLOR_ORDER[sn.clearIndex];
+  }
+  return false;
+}
+
+function snPotBall(ballId){
+  if(!sn || sn.over) return;
+  if(snFoulMode) return;
+  if(!snCanPot(ballId)) return;
+
+  var ball = snBallById(ballId);
+  if(!ball) return;
+
+  var p = sn.players[sn.turn];
+  p.score += ball.value;
+  if(!p.stats[ballId]) p.stats[ballId] = 0;
+  p.stats[ballId]++;
+
+  var t = new Date();
+  sn.log.push({
+    p: sn.turn, pname: p.name,
+    ballId: ballId, ball: ball.name, value: ball.value,
+    time: t.getHours().toString().padStart(2,'0')+':'+t.getMinutes().toString().padStart(2,'0'),
+    foul: false,
+    phase: sn.phase, reds: sn.reds, clearIndex: sn.clearIndex
+  });
+
+  // Update phase
+  if(sn.phase === 'red'){
+    sn.reds--;
+    sn.phase = 'color';
+  }else if(sn.phase === 'color'){
+    // Color resets (stays on table)
+    if(sn.reds > 0){
+      sn.phase = 'red';
+    }else{
+      // Last red was already potted, this is the final color -> enter clear phase
+      sn.phase = 'clear';
+      sn.clearIndex = 0;
+    }
+  }else if(sn.phase === 'clear'){
+    // Color is removed, move to next
+    sn.clearIndex++;
+    if(sn.clearIndex >= SN_COLOR_ORDER.length){
+      // Frame over
+      sn.over = true;
+      saveSN();
+      renderSN();
+      showSNWin();
+      return;
+    }
+  }
+
+  saveSN();
+  renderSN();
+  snFlashScore();
+}
+
+function snFoul(ballId){
+  if(!sn || sn.over) return;
+  if(!snFoulMode) return;
+
+  var penalty, foulName;
+  if(ballId === 'miss'){
+    penalty = 4;
+    foulName = '空杆';
+  }else{
+    var ball = snBallById(ballId);
+    if(!ball) return;
+    penalty = Math.max(4, ball.value);
+    foulName = ball.name;
+  }
+
+  var p = sn.players[sn.turn];
+  var op = sn.players[1 - sn.turn];
+  op.score += penalty;
+  if(!p.stats.foul) p.stats.foul = 0;
+  p.stats.foul++;
+
+  var t = new Date();
+  sn.log.push({
+    p: sn.turn, pname: p.name,
+    value: penalty, tname: op.name,
+    time: t.getHours().toString().padStart(2,'0')+':'+t.getMinutes().toString().padStart(2,'0'),
+    foul: true, ballId: ballId, ball: foulName,
+    phase: sn.phase, reds: sn.reds, clearIndex: sn.clearIndex
+  });
+
+  // Switch turn (resets to red phase if reds remain)
+  snFoulMode = false;
+  saveSN();
+  renderSN();
+  snFlashScore();
+  snSwitchTurn(1 - sn.turn);
+}
+
+function snFlashScore(){
+  var els = document.querySelectorAll('[data-snscore]');
+  if(els[sn.turn]){
+    els[sn.turn].classList.remove('flash');
+    void els[sn.turn].offsetWidth;
+    els[sn.turn].classList.add('flash');
+  }
+}
+
+function showSNWin(){
+  if(sn.players[0].score === sn.players[1].score){
+    var msg = '平局！' + sn.players[0].score + ' : ' + sn.players[1].score;
+    var html = '<div class="mask" id="sn-win-mask"><div class="modal">'
+      + '<h2>🏆 比赛结束</h2>'
+      + '<div style="text-align:center;font-size:20px;font-weight:800;padding:16px 0">'+msg+'</div>'
+      + '<div class="mbtns"><button class="ghost" id="sn-win-undo">撤销</button><button class="cta" id="sn-win-finish">确认</button></div>'
+      + '</div></div>';
+  }else{
+    var winner = sn.players[0].score > sn.players[1].score ? 0 : 1;
+    var loser = 1 - winner;
+    var msg2 = esc(sn.players[winner].name) + ' 获胜！<br>比分 ' + sn.players[winner].score + ' : ' + sn.players[loser].score;
+    var statsW = '', statsL = '';
+    for(var i=0;i<SN_BALLS.length;i++){
+      var b = SN_BALLS[i];
+      var cw = sn.players[winner].stats[b.id] || 0;
+      var cl = sn.players[loser].stats[b.id] || 0;
+      if(cw > 0) statsW += b.name + '×' + cw + ' ';
+      if(cl > 0) statsL += b.name + '×' + cl + ' ';
+    }
+    var fw = sn.players[winner].stats.foul || 0;
+    var fl = sn.players[loser].stats.foul || 0;
+    if(fw > 0) statsW += '犯规×' + fw;
+    if(fl > 0) statsL += '犯规×' + fl;
+    var html = '<div class="mask" id="sn-win-mask"><div class="modal">'
+      + '<h2>🏆 比赛结束</h2>'
+      + '<div style="text-align:center;font-size:20px;font-weight:800;padding:16px 0">'+msg2+'</div>'
+      + '<div class="stats" style="text-align:center;font-size:13px;margin-bottom:10px">'
+      + '<b>'+esc(sn.players[winner].name)+'</b>：'+statsW+'<br>'
+      + '<b>'+esc(sn.players[loser].name)+'</b>：'+statsL
+      + '</div>'
+      + '<div class="mbtns"><button class="ghost" id="sn-win-undo">撤销</button><button class="cta" id="sn-win-finish">确认</button></div>'
+      + '</div></div>';
+  }
+  var old = document.getElementById('sn-win-mask');
+  if(old) old.remove();
+  document.body.insertAdjacentHTML('beforeend', html);
+  $('#sn-win-undo').addEventListener('click', function(){
+    document.getElementById('sn-win-mask').remove();
+    sn.over = false;
+    saveSN();
+    renderSN();
+  });
+  $('#sn-win-finish').addEventListener('click', function(){
+    pushSNHistory();
+    // Reset scores, keep settings
+    var names = sn.players.map(function(p){ return p.name; });
+    sn = {
+      players: names.map(function(n){ return {name:n, score:0, stats:{}}; }),
+      reds: 15, turn: 0, phase: 'red', clearIndex: 0,
+      log: [], start: Date.now(), over: false
+    };
+    snFoulMode = false;
+    saveSN();
+    document.getElementById('sn-win-mask').remove();
+    renderSN();
+  });
+}
+
+function pushSNHistory(){
+  if(!sn) return;
+  var h = [];
+  try{ h = JSON.parse(localStorage.getItem(HKEY)); if(!Array.isArray(h)) h=[]; }catch(e){}
+  var rec = {
+    mode: '斯诺克',
+    date: new Date().toLocaleString('zh-CN'),
+    players: sn.players.map(function(p){ return {name:p.name, score:p.score, stats:JSON.parse(JSON.stringify(p.stats))}; }),
+    rounds: 1,
+    unit: '局'
+  };
+  h.push(rec);
+  try{ localStorage.setItem(HKEY, JSON.stringify(h)); }catch(e){}
+}
+
+// ========== Event listeners ==========
+$('#mode-snooker').addEventListener('click', function(){
+  renderSNNames();
+  renderFriends();
+  $('#home').hidden = true;
+  $('#sn-setup').hidden = false;
+});
+$('#sn-back').addEventListener('click', function(){
+  $('#sn-setup').hidden = true;
+  $('#home').hidden = false;
+});
+
+function renderSNNames(){
+  var box = $('#sn-name-inputs');
+  var old = box.querySelectorAll('input');
+  var vals = [];
+  for(var i=0;i<old.length;i++) vals.push(old[i].value);
+  box.innerHTML = '';
+  for(var j=0;j<2;j++){
+    var inp = document.createElement('input');
+    inp.maxLength = 8;
+    inp.placeholder = '玩家 ' + (j+1) + ' 的名字';
+    inp.value = vals[j] || '';
+    box.appendChild(inp);
+  }
+}
+
+$('#sn-start-btn').addEventListener('click', function(){
+  var inputs = document.querySelectorAll('#sn-name-inputs input');
+  var players = [], names = [];
+  for(var i=0;i<inputs.length;i++){
+    var n = inputs[i].value.trim() || ('玩家'+(i+1));
+    names.push(n);
+    players.push({name:n, score:0, stats:{}});
+  }
+  sn = {
+    players: players,
+    reds: 15,
+    turn: 0,
+    phase: 'red',       // 'red' -> 'color' -> 'clear'
+    clearIndex: 0,
+    log: [],
+    start: Date.now(),
+    over: false
+  };
+  snFoulMode = false;
+  saveSN();
+  showSNGame();
+});
+$('#sn-resume-btn').addEventListener('click', function(){
+  sn = loadSN();
+  if(!sn) return;
+  snFoulMode = false;
+  showSNGame();
+  if(sn.over) showSNWin();
+});
+
+function showSNGame(){
+  $('#home').hidden = true;
+  $('#sn-setup').hidden = true;
+  $('#history').hidden = true;
+  $('#sn-game').hidden = false;
+  keepAwake();
+  renderSN();
+}
+
+// Snooker game click delegation
+$('#sn-game').addEventListener('click', function(ev){
+  // Click player name to switch turn
+  var playerName = ev.target.closest('[data-snplayer]');
+  if(playerName && !snFoulMode){
+    var idx = parseInt(playerName.dataset.snplayer, 10);
+    if(!sn.over && sn.turn !== idx){
+      snSwitchTurn(idx);
+    }
+    return;
+  }
+  // Cancel foul
+  var cancelBtn = ev.target.closest('#sn-foul-cancel');
+  if(cancelBtn){ snFoulMode = false; renderSN(); return; }
+  // Foul picker ball
+  var foulBall = ev.target.closest('[data-foul]');
+  if(foulBall){ snFoul(foulBall.dataset.foul); return; }
+  // Normal ball
+  var b = ev.target.closest('.sn-ball');
+  if(!b || b.disabled) return;
+  var ballId = b.dataset.ball;
+  if(!ballId) return;
+  if(snFoulMode){
+    snFoul(ballId);
+  }else{
+    snPotBall(ballId);
+  }
+});
+
+// Foul button toggle
+$('#sn-foul-btn').addEventListener('click', function(){
+  if(!sn || sn.over) return;
+  snFoulMode = !snFoulMode;
+  renderSN();
+});
+
+// Undo
+$('#sn-undo-btn').addEventListener('click', function(){
+  if(!sn.log.length) return;
+  var e = sn.log.pop();
+  var p = sn.players[e.p];
+  if(e.foul){
+    var op = sn.players[1 - e.p];
+    op.score -= e.value;
+    if(p.stats.foul) p.stats.foul--;
+    sn.turn = 1 - sn.turn;
+  }else{
+    p.score -= e.value;
+    if(p.stats[e.ballId]) p.stats[e.ballId]--;
+    // Restore state
+    sn.phase = e.phase;
+    sn.reds = e.reds;
+    sn.clearIndex = e.clearIndex;
+    sn.over = false;
+  }
+  snFoulMode = false;
+  saveSN();
+  renderSN();
+  var wm = document.getElementById('sn-win-mask');
+  if(wm && !sn.over) wm.remove();
+});
+
+// End game
+$('#sn-end-btn').addEventListener('click', function(){
+  if(!sn) return;
+  snFoulMode = false;
+  sn.over = true;
+  saveSN();
+  renderSN();
+  showSNWin();
+});
+$('#sn-home-btn').addEventListener('click', function(){
+  if(!sn) return;
+  if(!confirm('返回首页？当前对局将保存到历史记录。')) return;
+  pushSNHistory();
+  sn = null;
+  snFoulMode = false;
+  localStorage.removeItem(SN_KEY);
+  $('#sn-game').hidden = true;
+  $('#sn-setup').hidden = true;
+  $('#home').hidden = false;
+});
+
+// Check for resume
+renderFriends();
+var savedSN = loadSN();
+if(savedSN) $('#sn-resume-btn').hidden = false;
+
+
+
 
 /* ---------- Service Worker（离线可用，通过 http(s) 访问时生效） ---------- */
 if('serviceWorker' in navigator && location.protocol.indexOf('http') === 0){
