@@ -281,6 +281,24 @@ button{font-family:inherit;border:none;cursor:pointer;color:inherit}
 
 /* ================= 以下为新增样式 ================= */
 
+/* ---------- 背景：消除底部色带断层 + iOS 小白条区域沉浸 ----------
+   原来 body 的径向渐变没关掉平铺，页面比一屏高时会在第一屏底部重复一次，
+   接缝处颜色跳回起点，就是那条横线；而 height:100% 又把绘制区限制在布局视口，
+   小白条那一条拿不到应用底色。
+   改法：html 保持透明（让 body 背景继续冒泡到整个画布，安全区、回弹区一并盖住），
+   body 用「纯色打底 + 渐变只画一屏、不平铺」，渐变末端色与打底色都是 --bg，无缝衔接。 */
+html{height:auto;min-height:100%;background:transparent}
+body{
+  height:auto;min-height:100%;
+  background-color:var(--bg);
+  background-image:radial-gradient(120% 100% at 50% 0%, var(--bg2), var(--bg));
+  background-repeat:no-repeat;
+  background-position:center top;
+  background-size:100% 100vh;
+}
+/* 底部内容与小白条之间留出安全距离（.screen 已含 env()，这里兜底给可滚动列表） */
+#hist-list,#player-list,#player-detail-body{padding-bottom:max(0px, env(safe-area-inset-bottom))}
+
 /* 斯诺克记分页 header 之前漏了 flex 布局 */
 #sn-game header{display:flex;align-items:center;justify-content:space-between;gap:8px;padding-bottom:12px}
 #sn-round-label,#z8-round-label{font-size:16px;color:var(--dim);font-weight:700;white-space:nowrap;
@@ -405,6 +423,25 @@ body[data-theme="green"] .sn-ball.black .bdot{
 .spark-zero{stroke:var(--line);stroke-width:1;stroke-dasharray:3 3;vector-effect:non-scaling-stroke}
 .spark-dot{stroke:var(--accent);stroke-width:5;stroke-linecap:round;vector-effect:non-scaling-stroke}
 .spark-wrap{margin-top:4px}
+
+/* 竖屏手机（尤其带刘海/灵动岛的 iPhone）：安全区吃掉一截高度后，
+   记分卡的 200px 最小行高会把内容顶出一屏，这里放宽一档，保证一屏装得下 */
+@media (orientation:portrait) and (max-height:860px){
+  #cards{grid-auto-rows:minmax(150px,1fr)}
+  .card{padding:12px 12px 14px}
+  .card .score{font-size:clamp(46px,8.2vh,92px)}
+  .sbtn{min-height:50px;font-size:18px}
+  .log{max-height:80px;margin-top:10px}
+  /* 3 人局要在一屏里塞下三张卡，再紧一档（:has 不支持的浏览器保持上面的尺寸） */
+  #cards:has(.card:nth-child(3)){gap:8px;grid-auto-rows:minmax(120px,1fr)}
+  #cards:has(.card:nth-child(3)) .card{padding:8px 10px 10px;gap:3px}
+  #cards:has(.card:nth-child(3)) .card .name{font-size:16px;padding:0}
+  #cards:has(.card:nth-child(3)) .card .score{font-size:clamp(38px,6.2vh,66px)}
+  #cards:has(.card:nth-child(3)) .sbtn{min-height:42px;font-size:16px;padding:8px 6px}
+  #cards:has(.card:nth-child(3)) .btns{gap:8px;margin-top:2px}
+  #game:has(#cards .card:nth-child(3)) .log{max-height:54px;margin-top:8px}
+  #game:has(#cards .card:nth-child(3)) header{padding-bottom:8px}
+}
 
 /* ---------- 横屏 / 矮屏适配 ---------- */
 @media (orientation:landscape) and (max-height:560px){
