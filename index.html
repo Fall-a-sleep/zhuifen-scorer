@@ -7,7 +7,7 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<title>追分记分 · 台球</title>
+<title>台球计分器 · 追分 / 中八 / 斯诺克</title>
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="icon-180.png">
 <link rel="icon" type="image/svg+xml" href="icon.svg">
@@ -278,19 +278,94 @@ button{font-family:inherit;border:none;cursor:pointer;color:inherit}
 .vs-bar{flex:1;height:8px;border-radius:99px;background:var(--log-bg);overflow:hidden}
 .vs-fill{display:block;height:100%;background:var(--accent);border-radius:99px}
 .vs-txt{flex:none;font-variant-numeric:tabular-nums;font-size:13px}
+
+/* ================= 以下为新增样式 ================= */
+
+/* 斯诺克记分页 header 之前漏了 flex 布局 */
+#sn-game header{display:flex;align-items:center;justify-content:space-between;gap:8px;padding-bottom:12px}
+#sn-round-label,#z8-round-label{font-size:16px;color:var(--dim);font-weight:700;white-space:nowrap;
+  overflow:hidden;text-overflow:ellipsis;min-width:0;flex:1}
+#round-label{overflow:hidden;text-overflow:ellipsis;min-width:0;flex:1}
+.hbtn{white-space:nowrap}
+.hbtns{flex-wrap:wrap;justify-content:flex-end}
+@media (max-width:400px){ .hbtn{padding:9px 11px;font-size:14px} }
+
+/* ---------- 通用弹层：确认 / 输入 ---------- */
+.dlg-msg{text-align:center;font-size:16px;line-height:1.6;padding:6px 2px 4px;color:var(--text)}
+.dlg-input{width:100%;padding:13px 14px;font-size:18px;border-radius:12px;border:1px solid var(--line);
+  background:var(--input-bg);color:var(--text);text-align:center;outline:none;margin-top:12px}
+.dlg-input:focus{border-color:var(--accent)}
+.cta.warn-cta{background:linear-gradient(180deg,var(--danger),var(--danger));color:#fff}
+
+/* ---------- 斯诺克新增 ---------- */
+.sn-card .sbrk{font-size:12px;font-weight:800;color:var(--accent);min-height:16px;letter-spacing:.5px}
+.sn-card .shb{font-size:11px;font-weight:700;color:var(--dim);min-height:14px}
+.sn-warn{text-align:center;font-size:13px;font-weight:800;color:var(--danger);background:var(--log-bg);
+  border:1px dashed var(--line);border-radius:10px;padding:6px 10px;margin-bottom:8px}
+.sn-info{flex-wrap:wrap}
+#sn-free-btn{color:var(--accent)}
+#sn-free-btn.disabled{opacity:.3}
+.sn-foul-hint{text-align:center;font-size:12px;color:var(--dim);margin-bottom:6px}
+
+/* ---------- 历史记录：备份 / 分享 ---------- */
+.hist-tools{display:flex;gap:8px;justify-content:center;margin-bottom:10px;flex-wrap:wrap}
+.hist-tools .hbtn{flex:1;min-width:96px;text-align:center}
+.hrec-btns{display:flex;gap:6px;flex:none}
+.hrec-p>span:first-child{min-width:0;flex:1;padding-right:10px}
+.hrec-score{white-space:nowrap;flex:none}
+.hrec-act{background:transparent;color:var(--dim);font-size:12px;border:1px solid var(--line);border-radius:8px;padding:4px 10px;flex:none}
+.hrec-act.warn{color:var(--danger)}
+.hrec-act:active{border-color:var(--accent)}
+.mbtns.three{flex-wrap:wrap}
+.mbtns.three .ghost,.mbtns.three .cta{min-width:0}
+.share-btn{flex:none!important;width:auto!important;padding:13px 16px!important}
+
+/* ---------- 玩家档案：走势 ---------- */
+.trend{display:flex;align-items:center;gap:4px;margin:8px 0 2px;flex-wrap:wrap}
+.tpill{width:20px;height:20px;border-radius:6px;display:flex;align-items:center;justify-content:center;
+  font-size:11px;font-weight:900;color:var(--on-accent);background:var(--dim);flex:none}
+.tpill.w{background:var(--accent)}
+.tpill.l{background:var(--danger);opacity:.8}
+.tpill.t{background:var(--dim);opacity:.7}
+.trend-lbl{font-size:12px;color:var(--dim);font-weight:700;margin-left:4px}
+.spark{width:100%;height:38px;margin-top:6px;display:block}
+.spark-line{fill:none;stroke:var(--accent);stroke-width:2;stroke-linejoin:round;stroke-linecap:round;vector-effect:non-scaling-stroke}
+.spark-zero{stroke:var(--line);stroke-width:1;stroke-dasharray:3 3;vector-effect:non-scaling-stroke}
+.spark-dot{stroke:var(--accent);stroke-width:5;stroke-linecap:round;vector-effect:non-scaling-stroke}
+.spark-wrap{margin-top:4px}
+
+/* ---------- 横屏 / 矮屏适配 ---------- */
+@media (orientation:landscape) and (max-height:560px){
+  .screen{min-height:auto}
+  .title{font-size:24px;margin-bottom:0}
+  #home,#setup,#z8-setup,#sn-setup{justify-content:flex-start;gap:10px;padding-top:calc(6px + env(safe-area-inset-top))}
+  .mode-card{padding:14px 16px}
+  .mode-name{font-size:21px}
+  #cards{grid-auto-rows:minmax(150px,1fr)}
+  .card .score{font-size:clamp(38px,13vh,72px)}
+  .sn-card .sscore{font-size:clamp(26px,10vh,40px)}
+  .sn-card{padding:6px 10px}
+  .sn-card .sname{font-size:13px}
+  #sn-cards{grid-auto-rows:minmax(64px,auto);gap:8px;margin-bottom:6px}
+  .sn-ball{padding:7px 6px;font-size:14px}
+  .sn-ball.big{padding:9px;font-size:16px}
+  .sn-balls,.sn-ball-row{gap:6px}
+  .sn-balls,.sn-info,.sn-foul-row{margin-bottom:6px}
+  .sn-foul-btn{padding:8px;font-size:14px}
+  .log{max-height:76px}
+}
+@media (min-width:900px){
+  #sn-balls{max-width:640px;margin-left:auto;margin-right:auto}
+  #sn-cards{max-width:640px;margin-left:auto;margin-right:auto}
+  .sn-foul-row{max-width:640px;margin-left:auto;margin-right:auto}
+  #hist-list,#player-list,#player-detail-body{max-width:720px;margin:0 auto;width:100%}
+}
 </style>
 </head>
 <body data-theme="berry">
 
 <!-- ============ 玩法选择主页 ============ -->
 <div id="home" class="screen">
-  <div class="tsrow"><div class="tswitch">
-    <button class="tdot" data-theme="blue" title="浅蓝色"></button>
-    <button class="tdot" data-theme="berry" title="冰莓粉"></button>
-    <button class="tdot" data-theme="blackgold" title="黑金色"></button>
-    <button class="tdot" data-theme="red" title="美式红桌布"></button>
-    <button class="tdot" data-theme="green" title="绿台尼"></button>
-  </div></div>
   <div class="title">🎱 台球计分器</div>
   <div class="mode-list">
     <button class="mode-card" id="mode-z8">
@@ -303,7 +378,7 @@ button{font-family:inherit;border:none;cursor:pointer;color:inherit}
     </button>
     <button class="mode-card" id="mode-snooker">
       <span class="mode-name">斯诺克</span>
-      <span class="mode-sub">红球彩球交替 · 罚分制 · 最高分/分差实时显示</span>
+      <span class="mode-sub">多局制 · 单杆最高分 · 需要斯诺克提示</span>
     </button>
   </div>
   <button class="menu-btn" id="players-btn">玩家档案</button>
@@ -312,13 +387,6 @@ button{font-family:inherit;border:none;cursor:pointer;color:inherit}
 
 <!-- ============ 追分设置 ============ -->
 <div id="setup" class="screen" hidden>
-  <div class="tsrow"><div class="tswitch">
-    <button class="tdot" data-theme="blue" title="浅蓝色"></button>
-    <button class="tdot" data-theme="berry" title="冰莓粉"></button>
-    <button class="tdot" data-theme="blackgold" title="黑金色"></button>
-    <button class="tdot" data-theme="red" title="美式红桌布"></button>
-    <button class="tdot" data-theme="green" title="绿台尼"></button>
-  </div></div>
   <div class="title">🎱 追分记分</div>
   <div class="section-label">人数</div>
   <div class="count-row">
@@ -337,13 +405,6 @@ button{font-family:inherit;border:none;cursor:pointer;color:inherit}
 
 <!-- ============ 记分页 ============ -->
 <div id="game" class="screen" hidden>
-  <div class="tsrow"><div class="tswitch">
-    <button class="tdot" data-theme="blue" title="浅蓝色"></button>
-    <button class="tdot" data-theme="berry" title="冰莓粉"></button>
-    <button class="tdot" data-theme="blackgold" title="黑金色"></button>
-    <button class="tdot" data-theme="red" title="美式红桌布"></button>
-    <button class="tdot" data-theme="green" title="绿台尼"></button>
-  </div></div>
   <header>
     <span id="round-label">已打 0 局</span>
     <div class="hbtns">
@@ -359,13 +420,6 @@ button{font-family:inherit;border:none;cursor:pointer;color:inherit}
 
 <!-- ============ 中八设置 ============ -->
 <div id="z8-setup" class="screen" hidden>
-  <div class="tsrow"><div class="tswitch">
-    <button class="tdot" data-theme="blue" title="浅蓝色"></button>
-    <button class="tdot" data-theme="berry" title="冰莓粉"></button>
-    <button class="tdot" data-theme="blackgold" title="黑金色"></button>
-    <button class="tdot" data-theme="red" title="美式红桌布"></button>
-    <button class="tdot" data-theme="green" title="绿台尼"></button>
-  </div></div>
   <div class="title">🎱 中八 · 抢局制</div>
   <div class="names" id="z8-name-inputs"></div>
   <div class="section-label" id="z8-friend-label" hidden>好友（点按填入 / 再点移除）</div>
@@ -385,13 +439,6 @@ button{font-family:inherit;border:none;cursor:pointer;color:inherit}
 
 <!-- ============ 中八记分页 ============ -->
 <div id="z8-game" class="screen" hidden>
-  <div class="tsrow"><div class="tswitch">
-    <button class="tdot" data-theme="blue" title="浅蓝色"></button>
-    <button class="tdot" data-theme="berry" title="冰莓粉"></button>
-    <button class="tdot" data-theme="blackgold" title="黑金色"></button>
-    <button class="tdot" data-theme="red" title="美式红桌布"></button>
-    <button class="tdot" data-theme="green" title="绿台尼"></button>
-  </div></div>
   <header>
     <span id="z8-round-label">抢 7 · 已打 0 局</span>
     <div class="hbtns">
@@ -404,20 +451,20 @@ button{font-family:inherit;border:none;cursor:pointer;color:inherit}
   <div class="log" id="z8-log"></div>
 </div>
 
-
 <!-- ============ 斯诺克设置 ============ -->
 <div id="sn-setup" class="screen" hidden>
-  <div class="tsrow"><div class="tswitch">
-    <button class="tdot" data-theme="blue" title="浅蓝色"></button>
-    <button class="tdot" data-theme="berry" title="冰莓粉"></button>
-    <button class="tdot" data-theme="blackgold" title="黑金色"></button>
-    <button class="tdot" data-theme="red" title="美式红桌布"></button>
-    <button class="tdot" data-theme="green" title="绿台尼"></button>
-  </div></div>
   <div class="title">🎱 斯诺克</div>
   <div class="names" id="sn-name-inputs"></div>
   <div class="section-label" id="sn-friend-label" hidden>好友（点按填入 / 再点移除）</div>
   <div id="sn-friend-chips"></div>
+  <div class="section-label">抢几局获胜？</div>
+  <div class="race-row" id="sn-race-chips">
+    <button class="race-chip active" data-race="1">单局</button>
+    <button class="race-chip" data-race="2">抢 2</button>
+    <button class="race-chip" data-race="3">抢 3</button>
+    <button class="race-chip" data-race="5">抢 5</button>
+  </div>
+  <div class="race-custom"><span>自定义局数（1-35）</span><input type="number" id="sn-race-input" inputmode="numeric" value="1" min="1" max="35"></div>
   <button class="menu-btn primary" id="sn-start-btn">开始记分</button>
   <button class="menu-btn" id="sn-resume-btn" hidden>继续上次对局</button>
   <button class="menu-btn" id="sn-back">← 返回首页</button>
@@ -425,13 +472,6 @@ button{font-family:inherit;border:none;cursor:pointer;color:inherit}
 
 <!-- ============ 斯诺克记分页 ============ -->
 <div id="sn-game" class="screen" hidden>
-  <div class="tsrow"><div class="tswitch">
-    <button class="tdot" data-theme="blue" title="浅蓝色"></button>
-    <button class="tdot" data-theme="berry" title="冰莓粉"></button>
-    <button class="tdot" data-theme="blackgold" title="黑金色"></button>
-    <button class="tdot" data-theme="red" title="美式红桌布"></button>
-    <button class="tdot" data-theme="green" title="绿台尼"></button>
-  </div></div>
   <header>
     <span id="sn-round-label">红球阶段 · 剩余 15 红</span>
     <div class="hbtns">
@@ -442,11 +482,14 @@ button{font-family:inherit;border:none;cursor:pointer;color:inherit}
   </header>
   <div id="sn-cards"></div>
   <div class="sn-info">
+    <span id="sn-frame-label">单局</span>
     <span id="sn-max-label">台面最高 147</span>
     <span class="diff" id="sn-diff-label">分差 0</span>
   </div>
+  <div class="sn-warn" id="sn-snk-label" hidden></div>
   <div class="sn-balls" id="sn-balls"></div>
   <div class="sn-foul-row">
+    <button class="sn-foul-btn" id="sn-free-btn">自由球</button>
     <button class="sn-foul-btn" id="sn-foul-btn">犯规罚分</button>
   </div>
   <div class="log" id="sn-log"></div>
@@ -454,13 +497,6 @@ button{font-family:inherit;border:none;cursor:pointer;color:inherit}
 
 <!-- ============ 玩家档案页 ============ -->
 <div id="players" class="screen" hidden>
-  <div class="tsrow"><div class="tswitch">
-    <button class="tdot" data-theme="blue" title="浅蓝色"></button>
-    <button class="tdot" data-theme="berry" title="冰莓粉"></button>
-    <button class="tdot" data-theme="blackgold" title="黑金色"></button>
-    <button class="tdot" data-theme="red" title="美式红桌布"></button>
-    <button class="tdot" data-theme="green" title="绿台尼"></button>
-  </div></div>
   <header>
     <button class="hbtn" id="players-back">← 返回</button>
     <span class="hist-title">玩家档案</span>
@@ -475,13 +511,6 @@ button{font-family:inherit;border:none;cursor:pointer;color:inherit}
 
 <!-- ============ 玩家详情页 ============ -->
 <div id="player-detail" class="screen" hidden>
-  <div class="tsrow"><div class="tswitch">
-    <button class="tdot" data-theme="blue" title="浅蓝色"></button>
-    <button class="tdot" data-theme="berry" title="冰莓粉"></button>
-    <button class="tdot" data-theme="blackgold" title="黑金色"></button>
-    <button class="tdot" data-theme="red" title="美式红桌布"></button>
-    <button class="tdot" data-theme="green" title="绿台尼"></button>
-  </div></div>
   <header>
     <button class="hbtn" id="player-detail-back">← 返回</button>
     <span class="hist-title" id="player-detail-title">玩家</span>
@@ -492,22 +521,20 @@ button{font-family:inherit;border:none;cursor:pointer;color:inherit}
 
 <!-- ============ 历史记录页 ============ -->
 <div id="history" class="screen" hidden>
-  <div class="tsrow"><div class="tswitch">
-    <button class="tdot" data-theme="blue" title="浅蓝色"></button>
-    <button class="tdot" data-theme="berry" title="冰莓粉"></button>
-    <button class="tdot" data-theme="blackgold" title="黑金色"></button>
-    <button class="tdot" data-theme="red" title="美式红桌布"></button>
-    <button class="tdot" data-theme="green" title="绿台尼"></button>
-  </div></div>
   <header>
     <button class="hbtn" id="hist-back">← 返回</button>
     <span class="hist-title">历史记录</span>
     <button class="hbtn warn" id="hist-clear">清空</button>
   </header>
+  <div class="hist-tools">
+    <button class="hbtn" id="hist-export">导出备份</button>
+    <button class="hbtn" id="hist-import">导入备份</button>
+    <input type="file" id="hist-file" accept="application/json,.json" hidden>
+  </div>
   <div id="hist-list"></div>
 </div>
 
-<!-- ============ 结算弹层 ============ -->
+<!-- ============ 结算弹层（追分） ============ -->
 <div class="mask" id="settle-mask" hidden>
   <div class="modal">
     <h2>本局结算</h2>
@@ -516,10 +543,12 @@ button{font-family:inherit;border:none;cursor:pointer;color:inherit}
     <div id="pay-list"></div>
     <div class="mbtns">
       <button class="ghost" id="close-settle">继续记分</button>
+      <button class="ghost share-btn" id="settle-share">存图</button>
       <button class="cta" id="finish-btn">结束本局</button>
     </div>
   </div>
 </div>
+
 <!-- ============ 犯规赔付对象弹层 ============ -->
 <div class="mask" id="target-mask" hidden>
   <div class="modal">
@@ -530,6 +559,7 @@ button{font-family:inherit;border:none;cursor:pointer;color:inherit}
     </div>
   </div>
 </div>
+
 <!-- ============ 中八获胜弹层 ============ -->
 <div class="mask" id="z8-win-mask" hidden>
   <div class="modal">
@@ -537,7 +567,34 @@ button{font-family:inherit;border:none;cursor:pointer;color:inherit}
     <div id="z8-win-detail"></div>
     <div class="mbtns">
       <button class="ghost" id="z8-win-undo">撤销上一局</button>
+      <button class="ghost share-btn" id="z8-win-share">存图</button>
       <button class="cta" id="z8-win-finish">结束本局</button>
+    </div>
+  </div>
+</div>
+
+<!-- ============ 斯诺克本局/整场结束弹层 ============ -->
+<div class="mask" id="sn-end-mask" hidden>
+  <div class="modal">
+    <h2 id="sn-end-title">🏆 本局结束</h2>
+    <div id="sn-end-detail"></div>
+    <div class="mbtns">
+      <button class="ghost" id="sn-end-undo">撤销</button>
+      <button class="ghost share-btn" id="sn-end-share">存图</button>
+      <button class="cta" id="sn-end-next">下一局</button>
+    </div>
+  </div>
+</div>
+
+<!-- ============ 通用对话框 ============ -->
+<div class="mask" id="dlg-mask" hidden>
+  <div class="modal">
+    <h2 id="dlg-title">提示</h2>
+    <div class="dlg-msg" id="dlg-msg"></div>
+    <input class="dlg-input" id="dlg-input" maxlength="8" hidden>
+    <div class="mbtns">
+      <button class="ghost" id="dlg-cancel">取消</button>
+      <button class="cta" id="dlg-ok">确定</button>
     </div>
   </div>
 </div>
@@ -545,11 +602,19 @@ button{font-family:inherit;border:none;cursor:pointer;color:inherit}
 <script>
 (function(){
 "use strict";
-var KEY  = 'zhuifen-state-v2';
-var CFG  = 'zhuifen-config-v1';
-var HKEY = 'zhuifen-history-v1';
-var FKEY = 'zhuifen-friends-v1';
-var TKEY = 'zhuifen-theme-v1';
+
+/* ============================================================
+   1. 常量 / 工具
+   ============================================================ */
+var KEY    = 'zhuifen-state-v2';
+var CFG    = 'zhuifen-config-v1';
+var HKEY   = 'zhuifen-history-v1';
+var FKEY   = 'zhuifen-friends-v1';
+var TKEY   = 'zhuifen-theme-v1';
+var Z8_KEY = 'zhuifen-state-z8-v1';
+var SN_KEY = 'zhuifen-state-sn-v1';
+var LOG_CAP = 300;          // 单局日志（含撤销快照）上限
+
 var DEFAULT_EVENTS = [
   {id:'dj', name:'大金', value:10,  transfer:false, custom:false},
   {id:'xj', name:'小金', value:7,   transfer:false, custom:false},
@@ -558,21 +623,88 @@ var DEFAULT_EVENTS = [
   {id:'c1', name:'',    value:'', transfer:false, custom:true},
   {id:'c2', name:'',    value:'', transfer:false, custom:true}
 ];
-var THEME_META = {blue:'#e3f0f9', berry:'#fbe9f1', blackgold:'#0f0f0f', red:'#2a0e12', green:'#07271d'};
+
+var THEMES = [
+  {id:'blue',      name:'浅蓝色',    bar:'#e3f0f9'},
+  {id:'berry',     name:'冰莓粉',    bar:'#fbe9f1'},
+  {id:'blackgold', name:'黑金色',    bar:'#0f0f0f'},
+  {id:'red',       name:'美式红桌布', bar:'#2a0e12'},
+  {id:'green',     name:'绿台尼',    bar:'#07271d'}
+];
+
 var $ = function(s){ return document.querySelector(s); };
+var $$ = function(s){ return Array.prototype.slice.call(document.querySelectorAll(s)); };
 
-var state = null;   // {players:[{name,score,stats{}}], events:[{id,name,value,transfer}], log:[{p,ev,time}], round, start}
-var config = loadConfig();
-var setupCount = config.count || 2;
+var state  = null;   // 追分
+var z8     = null;   // 中八
+var sn     = null;   // 斯诺克
+var config = null;
+var setupCount = 2;
 
-/* ---------- 主题色调 ---------- */
+function esc(s){
+  return String(s == null ? '' : s).replace(/[&<>"']/g, function(c){
+    return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];
+  });
+}
+function fmt(n){ return (n > 0 ? '+' : '') + n; }
+function rnd1(n){ return Math.round(n * 10) / 10; }
+function fmt1(n){ var v = rnd1(n); return (v > 0 ? '+' : '') + v; }
+function pad(n){ return ('0' + n).slice(-2); }
+function now(){ var d = new Date(); return pad(d.getHours()) + ':' + pad(d.getMinutes()); }
+function fmtDate(ts){
+  var d = new Date(ts);
+  if(isNaN(d.getTime())) return '未知时间';
+  return (d.getMonth() + 1) + '/' + d.getDate() + ' ' + pad(d.getHours()) + ':' + pad(d.getMinutes());
+}
+function fmtTime(ts){
+  var d = new Date(ts);
+  if(isNaN(d.getTime())) return '--:--';
+  return pad(d.getHours()) + ':' + pad(d.getMinutes());
+}
+function durStr(rec){
+  var a = +rec.start, b = +rec.end;
+  if(!a || !b || isNaN(a) || isNaN(b) || b < a) return '—';
+  var m = Math.max(1, Math.round((b - a) / 60000));
+  if(m < 60) return m + '分钟';
+  return Math.floor(m / 60) + '小时' + (m % 60 ? (m % 60) + '分' : '');
+}
+function buzz(){ try{ if(navigator.vibrate) navigator.vibrate(12); }catch(e){} }
+function uid(){ return 'p' + Date.now().toString(36) + Math.random().toString(36).slice(2, 7); }
+function clone(o){ return JSON.parse(JSON.stringify(o)); }
+function trimLog(log){ if(log.length > LOG_CAP) log.splice(0, log.length - LOG_CAP); }
+function pct(w, g){ return g ? Math.round(w / g * 100) + '%' : '—'; }
+
+/* ---------- 屏幕常亮 ---------- */
+var wakeLock = null;
+function keepAwake(){
+  if(!('wakeLock' in navigator)) return;
+  try{
+    navigator.wakeLock.request('screen').then(function(wl){ wakeLock = wl; }).catch(function(){});
+  }catch(e){}
+}
+document.addEventListener('visibilitychange', function(){
+  if(document.visibilityState === 'visible' && isGameScreen(curScreen)) keepAwake();
+});
+
+/* ============================================================
+   2. 主题色调（每屏右上角的小圆点，由 JS 统一注入）
+   ============================================================ */
+function injectThemeRows(){
+  var html = '<div class="tsrow"><div class="tswitch">' + THEMES.map(function(t){
+    return '<button class="tdot" data-theme="' + t.id + '" title="' + t.name + '" aria-label="切换到' + t.name + '"></button>';
+  }).join('') + '</div></div>';
+  $$('.screen').forEach(function(sc){ sc.insertAdjacentHTML('afterbegin', html); });
+}
+function themeById(id){
+  for(var i = 0; i < THEMES.length; i++) if(THEMES[i].id === id) return THEMES[i];
+  return null;
+}
 function applyTheme(t){
-  if(!THEME_META[t]) t = 'berry';
+  if(!themeById(t)) t = 'berry';
   document.body.dataset.theme = t;
   var m = document.querySelector('meta[name="theme-color"]');
-  if(m) m.setAttribute('content', THEME_META[t]);
-  var dots = document.querySelectorAll('.tdot');
-  for(var i=0;i<dots.length;i++) dots[i].classList.toggle('on', dots[i].dataset.theme===t);
+  if(m) m.setAttribute('content', themeById(t).bar);
+  $$('.tdot').forEach(function(d){ d.classList.toggle('on', d.dataset.theme === t); });
   try{ localStorage.setItem(TKEY, t); }catch(e){}
 }
 document.addEventListener('click', function(ev){
@@ -580,139 +712,535 @@ document.addEventListener('click', function(ev){
   if(d) applyTheme(d.dataset.theme);
 });
 
-/* ---------- 工具 ---------- */
-function save(){ try{ localStorage.setItem(KEY, JSON.stringify(state)); }catch(e){} }
-function load(){
-  try{
-    var s = JSON.parse(localStorage.getItem(KEY));
-    if(s && s.players && s.players.length>=2 && s.events) return s;
-  }catch(e){}
-  return null;
+/* ============================================================
+   3. 存储
+   ============================================================ */
+function lsGet(k){ try{ return JSON.parse(localStorage.getItem(k)); }catch(e){ return null; } }
+var storageWarned = false;
+function lsSet(k, v){
+  try{ localStorage.setItem(k, JSON.stringify(v)); return true; }
+  catch(e){
+    if(!storageWarned){
+      storageWarned = true;
+      setTimeout(function(){
+        uiAlert('数据没能存进浏览器（可能是隐私模式或存储空间已满）。\n当前对局关掉页面就会丢，建议先在历史记录页导出备份。', '保存失败');
+      }, 0);
+    }
+    return false;
+  }
 }
-function loadHist(){
-  try{
-    var h = JSON.parse(localStorage.getItem(HKEY));
-    if(h && typeof h.length === 'number') return h;
-  }catch(e){}
-  return [];
+function lsDel(k){ try{ localStorage.removeItem(k); }catch(e){} }
+
+/* ---------- 好友 ---------- */
+function loadFriends(){
+  var f = lsGet(FKEY);
+  return (f && typeof f.length === 'number') ? f : [];
 }
-function saveHist(h){ try{ localStorage.setItem(HKEY, JSON.stringify(h)); }catch(e){} }
+function saveFriends(f){ lsSet(FKEY, f); }
+function addFriends(names){
+  var f = loadFriends(), changed = false;
+  names.forEach(function(n){
+    n = String(n || '').trim();
+    if(n && f.indexOf(n) < 0){ f.push(n); changed = true; }
+  });
+  if(changed) saveFriends(f);
+}
+
+/* ---------- 配置（人数 / 上次用过的名字 / 事件分值） ---------- */
 function loadConfig(){
-  var c = null;
-  try{ c = JSON.parse(localStorage.getItem(CFG)); }catch(e){}
+  var c = lsGet(CFG);
   var evs = DEFAULT_EVENTS.map(function(e){
     return {id:e.id, name:e.name, value:e.value, transfer:e.transfer, custom:e.custom};
   });
   if(c && c.events){
     evs.forEach(function(e){
-      for(var i=0;i<c.events.length;i++){
+      for(var i = 0; i < c.events.length; i++){
         if(c.events[i].id === e.id){
-          if(e.custom){ e.name = c.events[i].name; }
+          if(e.custom) e.name = c.events[i].name;
           e.value = c.events[i].value;
         }
       }
     });
   }
-  return { count:(c && c.count) || 2, names:(c && c.names) || [], events:evs };
+  return {
+    count:    (c && c.count) || 2,
+    names:    (c && c.names) || [],
+    z8names:  (c && c.z8names) || [],
+    snnames:  (c && c.snnames) || [],
+    z8race:   (c && c.z8race) || 7,
+    snrace:   (c && c.snrace) || 1,
+    events:   evs
+  };
 }
 function saveConfig(){
   config.count = setupCount;
-  try{ localStorage.setItem(CFG, JSON.stringify(config)); }catch(e){}
+  lsSet(CFG, config);
 }
-function defaultValue(id){
-  for(var i=0;i<DEFAULT_EVENTS.length;i++) if(DEFAULT_EVENTS[i].id===id) return DEFAULT_EVENTS[i].value;
-  return 0;
+
+/* ---------- 历史记录 ---------- */
+function loadHist(){
+  var h = lsGet(HKEY);
+  return (h && typeof h.length === 'number') ? h : [];
 }
+function saveHist(h){
+  if(h.length > 200) h.length = 200;
+  lsSet(HKEY, h);
+}
+function addHist(rec){
+  var h = loadHist();
+  h.unshift(rec);
+  saveHist(h);
+}
+/* 修补历史上由斯诺克写坏的记录（缺 id / start / end，排序也不对） */
+function migrateHist(){
+  var h = loadHist(), changed = false;
+  var usedIds = {};
+  h.forEach(function(rec){ if(rec.id != null) usedIds[String(rec.id)] = true; });
+  h.forEach(function(rec, i){
+    if(rec.start == null){
+      var t = rec.date ? Date.parse(String(rec.date)) : NaN;
+      rec.start = isNaN(t) ? (Date.now() - (h.length - i) * 60000) : t;
+      changed = true;
+    }
+    if(rec.end == null){ rec.end = rec.start; changed = true; }
+    if(rec.id == null){
+      var nid = rec.start;
+      while(usedIds[String(nid)]) nid++;
+      rec.id = nid;
+      usedIds[String(nid)] = true;
+      changed = true;
+    }
+    if(rec.mode === '斯诺克'){
+      if(rec.unit !== '分'){ rec.unit = '分'; changed = true; }
+      if(!rec.events){ rec.events = SN_HIST_EVENTS(); changed = true; }
+    }
+    if(!rec.unit){ rec.unit = '分'; changed = true; }
+  });
+  if(changed){
+    h.sort(function(a, b){ return (b.start || 0) - (a.start || 0); });
+    saveHist(h);
+  }
+}
+
+/* ============================================================
+   4. 页面导航（接管系统返回键 / 侧滑返回）
+   ============================================================ */
+var SCREEN_IDS = ['home','setup','game','z8-setup','z8-game','sn-setup','sn-game','players','player-detail','history'];
+var MASK_IDS   = ['settle-mask','target-mask','z8-win-mask','sn-end-mask','dlg-mask'];
+var curScreen = 'home';
+var curMask   = null;
+
+function isGameScreen(id){ return id === 'game' || id === 'z8-game' || id === 'sn-game'; }
+
+var SCREEN_ENTER = {
+  'setup': function(){
+    renderNameInputs(); renderEventRows(); renderFriends();
+    $('#resume-btn').hidden = !loadState();
+  },
+  'z8-setup': function(){
+    renderZ8Names(); renderFriends(); syncRaceChips();
+    $('#z8-resume-btn').hidden = !loadZ8();
+  },
+  'sn-setup': function(){
+    renderSNNames(); renderFriends(); syncSNRaceChips();
+    $('#sn-resume-btn').hidden = !loadSN();
+  },
+  'game':     function(){ if(state) render(); keepAwake(); },
+  'z8-game':  function(){ if(z8) renderZ8(); keepAwake(); },
+  'sn-game':  function(){ if(sn) renderSN(); keepAwake(); },
+  'history':  function(){ renderHist(); },
+  'players':  function(){ renderPlayers(); },
+  'player-detail': function(data){ renderPlayerDetail(data && data.name); }
+};
+
+function showScreen(id, data){
+  if(SCREEN_IDS.indexOf(id) < 0) id = 'home';
+  if(id === 'game' && !state) id = 'home';
+  if(id === 'z8-game' && !z8) id = 'home';
+  if(id === 'sn-game' && !sn) id = 'home';
+  if(id === 'player-detail' && !(data && data.name)) id = 'players';
+  SCREEN_IDS.forEach(function(s){
+    var el = document.getElementById(s);
+    if(el) el.hidden = (s !== id);
+  });
+  curScreen = id;
+  if(SCREEN_ENTER[id]) SCREEN_ENTER[id](data);
+  window.scrollTo(0, 0);
+}
+function showMask(id){
+  MASK_IDS.forEach(function(m){
+    var el = document.getElementById(m);
+    if(el) el.hidden = (m !== id);
+  });
+  curMask = id || null;
+}
+function hideAllMasks(){ showMask(null); }
+
+var navData = null;
+
+var nav = {
+  go: function(id, data){
+    navData = data || null;
+    history.pushState({screen:id, mask:null, data:navData}, '');
+    hideAllMasks();
+    showScreen(id, navData);
+  },
+  replace: function(id, data){
+    navData = data || null;
+    history.replaceState({screen:id, mask:null, data:navData}, '');
+    hideAllMasks();
+    showScreen(id, navData);
+  },
+  openMask: function(id){
+    history.pushState({screen:curScreen, mask:id, data:navData}, '');
+    showMask(id);
+  },
+  back: function(){ history.back(); }
+};
+
+window.addEventListener('popstate', function(e){
+  // 对话框优先：返回键先关掉对话框
+  if(pendingDialog){ resolveDialog(pendingDialog.cancelValue, true); return; }
+  var st = e.state || {screen:'home'};
+  navData = st.data || null;
+  var maskChanged = ((st.mask || null) !== curMask);
+  if(maskChanged) showMask(st.mask || null);
+  if(st.screen !== curScreen) showScreen(st.screen, navData);
+  else if(maskChanged) refreshGameScreen();   // 弹层关掉后底下那屏要重画，否则按钮状态是旧的
+});
+/* 只重画记分页，不碰设置页（那里有用户正在输入的内容） */
+function refreshGameScreen(){
+  if(curScreen === 'game' && state) render();
+  else if(curScreen === 'z8-game' && z8) renderZ8();
+  else if(curScreen === 'sn-game' && sn) renderSN();
+}
+
+/* ============================================================
+   5. 通用对话框（替代 confirm / prompt）
+   ============================================================ */
+var pendingDialog = null;
+
+function dialog(opts){
+  return new Promise(function(resolve){
+    if(pendingDialog) resolveDialog(pendingDialog.cancelValue, true);
+    pendingDialog = {resolve:resolve, cancelValue:opts.cancelValue, input:!!opts.input};
+    $('#dlg-title').textContent = opts.title || '提示';
+    $('#dlg-msg').innerHTML = opts.msg ? esc(opts.msg).replace(/\n/g, '<br>') : '';
+    $('#dlg-msg').hidden = !opts.msg;
+    var inp = $('#dlg-input');
+    inp.hidden = !opts.input;
+    if(opts.input){
+      inp.value = opts.value || '';
+      inp.maxLength = opts.maxLength || 8;
+      inp.placeholder = opts.placeholder || '';
+    }
+    $('#dlg-ok').textContent = opts.ok || '确定';
+    $('#dlg-cancel').textContent = opts.cancel || '取消';
+    $('#dlg-cancel').hidden = !!opts.hideCancel;
+    $('#dlg-ok').classList.toggle('warn-cta', !!opts.danger);
+    history.pushState({screen:curScreen, mask:curMask, data:navData, dlg:true}, '');
+    $('#dlg-mask').hidden = false;
+    if(opts.input) setTimeout(function(){ try{ inp.focus(); inp.select(); }catch(e){} }, 60);
+  });
+}
+/* fromPop=true 表示历史记录已经被弹掉了，不需要再 back 一次。
+   否则要等 history.back() 真正生效之后再 resolve —— 不然「确认框 → 结果提示」
+   这种连开两个对话框的场景里，后一个 pushState 会和前一个 back 打架。 */
+function resolveDialog(value, fromPop){
+  if(!pendingDialog) return;
+  var d = pendingDialog;
+  pendingDialog = null;
+  $('#dlg-mask').hidden = true;
+  if(fromPop){ d.resolve(value); return; }
+  var done = false;
+  var finish = function(){
+    if(done) return;
+    done = true;
+    window.removeEventListener('popstate', finish);
+    d.resolve(value);
+  };
+  window.addEventListener('popstate', finish);
+  setTimeout(finish, 400);          // 兜底，保证 Promise 一定会结束
+  history.back();
+}
+function uiConfirm(msg, opts){
+  opts = opts || {};
+  return dialog({
+    title: opts.title || '确认',
+    msg: msg,
+    ok: opts.ok || '确定',
+    cancel: opts.cancel || '取消',
+    danger: opts.danger,
+    cancelValue: false
+  }).then(function(v){ return v === true; });
+}
+function uiAlert(msg, title){
+  return dialog({title:title || '提示', msg:msg, ok:'知道了', hideCancel:true, cancelValue:true});
+}
+function uiPrompt(title, value, opts){
+  opts = opts || {};
+  return dialog({
+    title: title, input: true, value: value,
+    maxLength: opts.maxLength || 8,
+    placeholder: opts.placeholder || '',
+    ok: '保存', cancelValue: null
+  });
+}
+$('#dlg-ok').addEventListener('click', function(){
+  if(!pendingDialog) return;
+  resolveDialog(pendingDialog.input ? $('#dlg-input').value.trim() : true);
+});
+$('#dlg-cancel').addEventListener('click', function(){
+  if(pendingDialog) resolveDialog(pendingDialog.cancelValue);
+});
+$('#dlg-mask').addEventListener('click', function(e){
+  if(e.target === this && pendingDialog) resolveDialog(pendingDialog.cancelValue);
+});
+$('#dlg-input').addEventListener('keydown', function(e){
+  if(e.key === 'Enter'){ e.preventDefault(); $('#dlg-ok').click(); }
+});
+
+/* ============================================================
+   6. 战绩长图（canvas 生成，可保存 / 系统分享）
+   ============================================================ */
+function cssVar(n){ return getComputedStyle(document.body).getPropertyValue(n).trim() || '#888'; }
+
+function roundRect(ctx, x, y, w, h, r){
+  ctx.beginPath();
+  ctx.moveTo(x + r, y);
+  ctx.arcTo(x + w, y,     x + w, y + h, r);
+  ctx.arcTo(x + w, y + h, x,     y + h, r);
+  ctx.arcTo(x,     y + h, x,     y,     r);
+  ctx.arcTo(x,     y,     x + w, y,     r);
+  ctx.closePath();
+}
+function statLine(rec, p){
+  var parts = [];
+  (rec.events || []).forEach(function(ev){
+    var c = (p.stats && p.stats[ev.id]) || 0;
+    if(c > 0) parts.push(ev.name + '×' + c);
+  });
+  if(p.hb) parts.push('单杆最高 ' + p.hb);
+  return parts.join(' · ');
+}
+function scoreText(rec, p){
+  if(p.frames != null && rec.race > 1) return p.frames + ' 局 / ' + p.score + ' 分';
+  return p.score + ' ' + (rec.unit || '分');
+}
+function buildShareCanvas(rec){
+  var W = 720, PAD = 40, DPR = 2;
+  var rows = rec.players.slice().sort(function(a, b){
+    if(a.frames != null && b.frames != null && a.frames !== b.frames) return b.frames - a.frames;
+    return b.score - a.score;
+  });
+  var H = 200 + rows.length * 96 + 70;
+  var cv = document.createElement('canvas');
+  cv.width = W * DPR; cv.height = H * DPR;
+  var ctx = cv.getContext('2d');
+  ctx.scale(DPR, DPR);
+
+  var C = {
+    bg:cssVar('--bg2'), card:cssVar('--card'), line:cssVar('--line'),
+    text:cssVar('--text'), dim:cssVar('--dim'), accent:cssVar('--accent'), danger:cssVar('--danger')
+  };
+  var FONT = '-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif';
+
+  ctx.fillStyle = C.bg; ctx.fillRect(0, 0, W, H);
+
+  ctx.fillStyle = C.text;
+  ctx.font = '900 40px ' + FONT;
+  ctx.textBaseline = 'alphabetic';
+  ctx.fillText('🎱 ' + (rec.mode || '追分') + ' 战绩', PAD, 78);
+
+  ctx.fillStyle = C.dim;
+  ctx.font = '400 20px ' + FONT;
+  var sub = fmtDate(rec.start) + ' – ' + fmtTime(rec.end) + ' · ' + rec.players.length + '人';
+  if(rec.rounds) sub += ' · 共' + rec.rounds + '局';
+  sub += ' · ' + durStr(rec);
+  ctx.fillText(sub, PAD, 112);
+
+  ctx.strokeStyle = C.line; ctx.lineWidth = 1;
+  ctx.beginPath(); ctx.moveTo(PAD, 136); ctx.lineTo(W - PAD, 136); ctx.stroke();
+
+  var medals = ['🥇','🥈','🥉'];
+  var y = 160;
+  rows.forEach(function(p, i){
+    ctx.fillStyle = C.card;
+    roundRect(ctx, PAD, y, W - PAD * 2, 84, 16); ctx.fill();
+    ctx.strokeStyle = C.line; ctx.stroke();
+
+    ctx.fillStyle = C.text;
+    ctx.font = '800 30px ' + FONT;
+    ctx.fillText((medals[i] || (i + 1) + '.') + ' ' + p.name, PAD + 20, y + 40);
+
+    var sTxt = scoreText(rec, p);
+    ctx.font = '900 32px ' + FONT;
+    var sWidth = ctx.measureText(sTxt).width;
+
+    var sl = statLine(rec, p);
+    if(sl){
+      ctx.fillStyle = C.dim;
+      ctx.font = '400 17px ' + FONT;
+      var room = W - PAD * 2 - 40 - sWidth - 24;
+      while(sl && ctx.measureText(sl).width > room) sl = sl.slice(0, -2) + '…';
+      ctx.fillText(sl, PAD + 20, y + 66);
+    }
+    ctx.fillStyle = (p.score < 0) ? C.danger : C.accent;
+    ctx.font = '900 32px ' + FONT;
+    ctx.textAlign = 'right';
+    ctx.fillText(sTxt, W - PAD - 20, y + 52);
+    ctx.textAlign = 'left';
+    y += 96;
+  });
+
+  ctx.fillStyle = C.dim;
+  ctx.font = '700 18px ' + FONT;
+  ctx.textAlign = 'center';
+  ctx.fillText('追分记分 · 台球计分器', W / 2, H - 32);
+  ctx.textAlign = 'left';
+  return cv;
+}
+function shareRecord(rec){
+  var cv;
+  try{ cv = buildShareCanvas(rec); }
+  catch(e){ uiAlert('生成图片失败'); return; }
+  var d = new Date(rec.start);
+  var stamp = isNaN(d.getTime()) ? '' :
+    ('-' + d.getFullYear() + pad(d.getMonth() + 1) + pad(d.getDate()) + '-' + pad(d.getHours()) + pad(d.getMinutes()));
+  var fname = (rec.mode || '战绩') + '战绩' + stamp + '.png';
+  cv.toBlob(function(blob){
+    if(!blob){ uiAlert('生成图片失败'); return; }
+    var file = null;
+    try{ file = new File([blob], fname, {type:'image/png'}); }catch(e){}
+    if(file && navigator.canShare && navigator.canShare({files:[file]})){
+      navigator.share({files:[file], title:'台球战绩'}).catch(function(){ downloadBlob(blob, fname); });
+    }else{
+      downloadBlob(blob, fname);
+    }
+  }, 'image/png');
+}
+function downloadBlob(blob, fname){
+  var url = URL.createObjectURL(blob);
+  var a = document.createElement('a');
+  a.href = url; a.download = fname;
+  document.body.appendChild(a); a.click();
+  setTimeout(function(){ document.body.removeChild(a); URL.revokeObjectURL(url); }, 1200);
+}
+
+/* ============================================================
+   7. 追分
+   ============================================================ */
+function newPlayer(name){ return {id:uid(), name:name, score:0, stats:{}}; }
 function findEv(id){
-  for(var i=0;i<state.events.length;i++) if(state.events[i].id===id) return state.events[i];
+  for(var i = 0; i < state.events.length; i++) if(state.events[i].id === id) return state.events[i];
   return null;
 }
-function fmt(n){ return (n>0?'+':'') + n; }
-function pad(n){ return ('0'+n).slice(-2); }
-function now(){ var d=new Date(); return pad(d.getHours())+':'+pad(d.getMinutes()); }
-function fmtDate(ts){ var d=new Date(ts); return (d.getMonth()+1)+'/'+d.getDate()+' '+pad(d.getHours())+':'+pad(d.getMinutes()); }
-function fmtTime(ts){ var d=new Date(ts); return pad(d.getHours())+':'+pad(d.getMinutes()); }
-function durStr(rec){
-  var m = Math.max(1, Math.round((rec.end - rec.start)/60000));
-  if(m < 60) return m+'分钟';
-  return Math.floor(m/60)+'小时'+(m%60 ? (m%60)+'分' : '');
+function defaultValue(id){
+  for(var i = 0; i < DEFAULT_EVENTS.length; i++) if(DEFAULT_EVENTS[i].id === id) return DEFAULT_EVENTS[i].value;
+  return 0;
 }
-function buzz(){ try{ if(navigator.vibrate) navigator.vibrate(12); }catch(e){} }
-function esc(s){ return String(s).replace(/[&<>"']/g, function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]; }); }
+function pIdx(id){
+  for(var i = 0; i < state.players.length; i++) if(state.players[i].id === id) return i;
+  return -1;
+}
+function pById(id){ var i = pIdx(id); return i < 0 ? null : state.players[i]; }
+function nameOf(e, id){
+  if(e && e.snap){
+    for(var i = 0; i < e.snap.length; i++) if(e.snap[i].id === id) return e.snap[i].name;
+  }
+  var p = pById(id);
+  return p ? p.name : '玩家';
+}
 
-/* ---------- 屏幕常亮 ---------- */
-var wakeLock = null;
-function keepAwake(){
-  if(!('wakeLock' in navigator)) return;
-  navigator.wakeLock.request('screen').then(function(wl){ wakeLock = wl; }).catch(function(){});
-}
-document.addEventListener('visibilitychange', function(){
-  if(document.visibilityState==='visible') keepAwake();
-});
-
-/* ---------- 好友名字 ---------- */
-function loadFriends(){
-  try{
-    var f = JSON.parse(localStorage.getItem(FKEY));
-    if(f && typeof f.length === 'number') return f;
-  }catch(e){}
-  return [];
-}
-function saveFriends(f){ try{ localStorage.setItem(FKEY, JSON.stringify(f)); }catch(e){} }
-function addFriends(names){
-  var f = loadFriends();
-  names.forEach(function(n){ if(f.indexOf(n) < 0) f.push(n); });
-  saveFriends(f);
-}
-function renderFriends(){
-  var f = loadFriends();
-  var html = '';
-  f.forEach(function(n){
-    html += '<span class="fchip" data-fname="'+esc(n)+'">'+esc(n)+'</span>';
+function saveState(){ lsSet(KEY, state); }
+function loadState(){
+  var s = lsGet(KEY);
+  if(!(s && s.players && s.players.length >= 2 && s.events)) return null;
+  var changed = false;
+  s.players.forEach(function(p){
+    if(!p.id){ p.id = uid(); changed = true; }
+    if(!p.stats) p.stats = {};
   });
-  $('#friend-chips').innerHTML = html;
-  $('#z8-friend-chips').innerHTML = html;
-  $('#sn-friend-chips').innerHTML = html;
-  $('#friend-label').hidden = (f.length === 0);
-  $('#z8-friend-label').hidden = (f.length === 0);
-  $('#sn-friend-label').hidden = (f.length === 0);
-}
-function fillFriend(name, sel){
-  var inputs = document.querySelectorAll(sel || '#name-inputs input');
-  var i;
-  for(i=0;i<inputs.length;i++){
-    if(inputs[i].value.trim() === name){ inputs[i].value = ''; return; }
+  if(!s.log) s.log = [];
+  // 老版本日志记的是「当时的座位下标」。3 人局每次得分都会把座位轮转成
+  // [得分者, 上家, 下家]，这个变换是可逆的：倒着走一遍日志就能还原出每条
+  // 记录当时的座位顺序，再把玩家 id 对上去；旧版顺手存的 oldOrder 正好可以
+  // 当撤销快照用（它是「轮转前」的那一份），这样老对局的撤销也不会失灵。
+  if(s.log.length && s.log[0].pid == null){
+    var order = s.players.slice();
+    var rd = s.round || 0;
+    for(var k = s.log.length - 1; k >= 0; k--){
+      var e = s.log[k];
+      if(e.pid != null) continue;
+      var ev = null;
+      for(var q = 0; q < s.events.length; q++) if(s.events[q].id === e.ev) ev = s.events[q];
+      var isScore = !!(ev && !ev.transfer && ev.value > 0);
+      if(e.up != null && e.down != null && order.length > 2){
+        var before = order.slice();
+        before[e.p] = order[0]; before[e.up] = order[1]; before[e.down] = order[2];
+        order = before;
+      }
+      e.pid = (order[e.p] && order[e.p].id) || s.players[0].id;
+      if(e.tgt  != null && order[e.tgt])  e.tgtId  = order[e.tgt].id;
+      if(e.up   != null && order[e.up])   e.upId   = order[e.up].id;
+      if(e.down != null && order[e.down]) e.downId = order[e.down].id;
+      if(e.oldOrder && e.oldOrder.length === order.length){
+        e.snap = e.oldOrder.map(function(o, idx){
+          return {id:order[idx].id, name:o.name, score:o.score, stats:clone(o.stats || {})};
+        });
+        // 旧版是「先自增统计、再拍 oldOrder 快照」，这里把多算的那一次减回去
+        var sp = e.snap[e.p];
+        if(sp && sp.stats[e.ev]) sp.stats[e.ev]--;
+        e.roundBefore = isScore ? rd - 1 : rd;
+      }else{
+        e.legacy = true;
+      }
+      if(isScore) rd--;
+      delete e.p; delete e.tgt; delete e.oldOrder; delete e.up; delete e.down;
+    }
+    changed = true;
   }
-  for(i=0;i<inputs.length;i++){
-    if(!inputs[i].value.trim()){ inputs[i].value = name; return; }
-  }
-  if(inputs.length) inputs[inputs.length-1].value = name;
+  if(changed) lsSet(KEY, s);
+  return s;
 }
-$('#friend-chips').addEventListener('click', function(ev){
-  var chip = ev.target.closest('[data-fname]');
-  if(chip) fillFriend(chip.dataset.fname);
-});
-$('#sn-friend-chips').addEventListener('click', function(ev){
-  var chip = ev.target.closest('[data-fname]');
-  if(chip) fillFriend(chip.dataset.fname, '#sn-name-inputs input');
-});
 
-$('#z8-friend-chips').addEventListener('click', function(ev){
-  var chip = ev.target.closest('[data-fname]');
-  if(chip) fillFriend(chip.dataset.fname, '#z8-name-inputs input');
-});
+function zfRecord(s, endTs){
+  return {
+    id: Date.now(),
+    start: s.start || Date.now(),
+    end: endTs || Date.now(),
+    mode: '追分', unit: '分',
+    rounds: s.round || 0,
+    players: s.players.map(function(p){ return {name:p.name, score:p.score, stats:p.stats}; }),
+    events: s.events.map(function(e){ return {id:e.id, name:e.name, value:e.value}; })
+  };
+}
+function pushHistory(){
+  if(!state || !state.log || !state.log.length) return false;
+  addHist(zfRecord(state));
+  return true;
+}
+/* 开新局前，把上一局没结束的对局也存进历史，避免数据丢失 */
+function lastActionTs(s){
+  for(var i = s.log.length - 1; i >= 0; i--) if(s.log[i].ts) return s.log[i].ts;
+  return null;
+}
+/* 开新局前，把上一局没结束的对局也存进历史，避免数据丢失。
+   结束时间用「最后一次记分的时刻」，免得隔夜补归档时长被算成好几个小时 */
+function archivePrevious(loader, recorder){
+  var prev = loader();
+  if(prev && prev.log && prev.log.length) addHist(recorder(prev, lastActionTs(prev)));
+}
 
-/* ---------- 主页 ---------- */
+/* ---------- 设置页 ---------- */
 function renderNameInputs(){
   var box = $('#name-inputs');
-  var old = box.querySelectorAll('input');
-  var vals = [];
-  for(var i=0;i<old.length;i++) vals.push(old[i].value);
+  var vals = $$('#name-inputs input').map(function(i){ return i.value; });
   box.innerHTML = '';
-  for(var j=0;j<setupCount;j++){
+  for(var j = 0; j < setupCount; j++){
     var inp = document.createElement('input');
     inp.maxLength = 8;
-    inp.placeholder = '玩家 ' + (j+1) + ' 的名字';
+    inp.placeholder = '玩家 ' + (j + 1) + ' 的名字';
     inp.value = vals[j] || config.names[j] || '';
     box.appendChild(inp);
   }
@@ -748,17 +1276,14 @@ function renderEventRows(){
   });
 }
 function collectEvents(){
-  var cnameInputs = document.querySelectorAll('#event-rows .ev-cname');
-  var valInputs   = document.querySelectorAll('#event-rows .ev-val');
   var cnames = {}, vals = {};
-  var i;
-  for(i=0;i<cnameInputs.length;i++) cnames[cnameInputs[i].dataset.ev] = cnameInputs[i].value;
-  for(i=0;i<valInputs.length;i++)   vals[valInputs[i].dataset.ev]   = valInputs[i].value;
+  $$('#event-rows .ev-cname').forEach(function(i){ cnames[i.dataset.ev] = i.value; });
+  $$('#event-rows .ev-val').forEach(function(i){ vals[i.dataset.ev] = i.value; });
   var active = [];
   config.events.forEach(function(e){
     if(e.custom){
       var nm = (cnames[e.id] || '').trim();
-      if(!nm){ e.name=''; e.value=''; return; }
+      if(!nm){ e.name = ''; e.value = ''; return; }
       var vv = parseInt(vals[e.id], 10);
       if(isNaN(vv)) vv = 0;
       e.name = nm; e.value = vv;
@@ -772,104 +1297,113 @@ function collectEvents(){
   });
   return active;
 }
-document.querySelectorAll('.count-btn').forEach(function(btn){
-  btn.classList.toggle('active', parseInt(btn.dataset.count,10) === setupCount);
+$$('.count-btn').forEach(function(btn){
   btn.addEventListener('click', function(){
     setupCount = parseInt(btn.dataset.count, 10);
-    document.querySelectorAll('.count-btn').forEach(function(b){
-      b.classList.toggle('active', b===btn);
-    });
+    $$('.count-btn').forEach(function(b){ b.classList.toggle('active', b === btn); });
     renderNameInputs();
   });
 });
 
 $('#start-btn').addEventListener('click', function(){
-  var inputs = document.querySelectorAll('#name-inputs input');
-  var players = [], names = [];
-  for(var i=0;i<inputs.length;i++){
-    var n = inputs[i].value.trim() || ('玩家'+(i+1));
-    names.push(n);
-    players.push({name:n, score:0, stats:{}});
-  }
+  var names = $$('#name-inputs input').map(function(inp, i){
+    return inp.value.trim() || ('玩家' + (i + 1));
+  });
+  archivePrevious(loadState, zfRecord);
   var events = collectEvents();
   config.names = names;
   saveConfig();
-  state = {players:players, events:events, log:[], round:0, start:Date.now()};
-  save();
-  showGame();
+  addFriends(names);
+  state = {players:names.map(newPlayer), events:events, log:[], round:0, start:Date.now()};
+  saveState();
+  nav.go('game');
 });
-
 $('#resume-btn').addEventListener('click', function(){
-  state = load();
-  if(state) showGame();
+  state = loadState();
+  if(state) nav.go('game');
 });
+$('#setup-back').addEventListener('click', function(){ nav.back(); });
+$('#mode-zf').addEventListener('click', function(){ nav.go('setup'); });
 
-$('#history-btn').addEventListener('click', function(){
-  renderHist();
-  $('#home').hidden = true;
-  $('#history').hidden = false;
-});
-
-/* ---------- 记分页 ---------- */
-function showGame(){
-  $('#setup').hidden = true;
-  $('#history').hidden = true;
-  $('#settle-mask').hidden = true;
-  $('#game').hidden = false;
-  keepAwake();
-  render();
+/* ---------- 好友 chips ---------- */
+function renderFriends(){
+  var f = loadFriends();
+  var html = f.map(function(n){
+    return '<span class="fchip" data-fname="' + esc(n) + '">' + esc(n) + '</span>';
+  }).join('');
+  ['#friend-chips','#z8-friend-chips','#sn-friend-chips'].forEach(function(s){ $(s).innerHTML = html; });
+  ['#friend-label','#z8-friend-label','#sn-friend-label'].forEach(function(s){ $(s).hidden = (f.length === 0); });
 }
+function fillFriend(name, sel){
+  var inputs = $$(sel);
+  var i;
+  for(i = 0; i < inputs.length; i++){
+    if(inputs[i].value.trim() === name){ inputs[i].value = ''; return; }
+  }
+  for(i = 0; i < inputs.length; i++){
+    if(!inputs[i].value.trim()){ inputs[i].value = name; return; }
+  }
+  if(inputs.length) inputs[inputs.length - 1].value = name;
+}
+[['#friend-chips','#name-inputs input'],
+ ['#z8-friend-chips','#z8-name-inputs input'],
+ ['#sn-friend-chips','#sn-name-inputs input']].forEach(function(pair){
+  $(pair[0]).addEventListener('click', function(ev){
+    var chip = ev.target.closest('[data-fname]');
+    if(chip) fillFriend(chip.dataset.fname, pair[1]);
+  });
+});
 
+/* ---------- 记分页渲染 ---------- */
 function render(){
-  var cards = $('#cards');
+  if(!state) return;
   var html = '';
   state.players.forEach(function(p, i){
-    var btns = '';
-    state.events.forEach(function(ev){
-      btns += '<button class="sbtn" data-p="'+i+'" data-ev="'+ev.id+'">'
+    var btns = state.events.map(function(ev){
+      return '<button class="sbtn" data-p="' + i + '" data-ev="' + ev.id + '">'
         + esc(ev.name) + '<small>' + fmt(ev.value) + '</small></button>';
-    });
-    html += '<section class="card" draggable="true" data-cardidx="'+i+'">'
+    }).join('');
+    html += '<section class="card" draggable="true" data-cardidx="' + i + '">'
       + '<div class="drag-handle"></div>'
-      + '<div class="name" data-name="'+i+'" title="点我改名">'+esc(p.name)+'</div>'
-      + '<div class="score'+(p.score<0?' neg':'')+'" data-score="'+i+'">'+p.score+'</div>'
-      + '<div class="btns">'+btns+'</div></section>';
+      + '<div class="name" data-name="' + i + '" title="点我改名">' + esc(p.name) + '</div>'
+      + '<div class="score' + (p.score < 0 ? ' neg' : '') + '" data-score="' + i + '">' + p.score + '</div>'
+      + '<div class="btns">' + btns + '</div></section>';
   });
-  cards.innerHTML = html;
+  $('#cards').innerHTML = html;
 
   $('#round-label').textContent = '已打 ' + state.round + ' 局';
-  $('#undo-btn').classList.toggle('disabled', state.log.length===0);
+  $('#undo-btn').classList.toggle('disabled', !canUndo());
 
   var logHtml = '';
-  for(var i=state.log.length-1; i>=0 && i>=state.log.length-30; i--){
+  for(var i = state.log.length - 1; i >= 0 && i >= state.log.length - 30; i--){
     var e = state.log[i];
     var ev = findEv(e.ev);
     if(!ev) continue;
-    var txt;
+    var who = esc(nameOf(e, e.pid)), txt;
     if(ev.transfer){
-      var tn = (e.tgt != null) ? esc(state.players[e.tgt].name) : '对方';
-      if(state.players.length > 2 && e.tgt != null){
-        txt = '<b>'+esc(state.players[e.p].name)+'</b> '+esc(ev.name)+' -1 · '+tn+' +'+Math.abs(ev.value);
+      var tn = e.tgtId ? esc(nameOf(e, e.tgtId)) : '对方';
+      var v = Math.abs(ev.value);
+      if(e.snap && e.snap.length > 2 && e.tgtId){
+        txt = '<b>' + who + '</b> ' + esc(ev.name) + ' -' + v + ' · ' + tn + ' +' + v;
       }else{
-        txt = '<b>'+esc(state.players[e.p].name)+'</b> '+esc(ev.name)+' → '+tn+' +'+Math.abs(ev.value);
+        txt = '<b>' + who + '</b> ' + esc(ev.name) + ' → ' + tn + ' +' + v;
+      }
+    }else if(e.upId){
+      var un = esc(nameOf(e, e.upId)), dn = esc(nameOf(e, e.downId));
+      if(e.ev === 'dj'){
+        txt = '<b>' + who + '</b> ' + esc(ev.name) + ' ' + fmt(ev.value * 2)
+            + '（' + un + ' ' + fmt(-ev.value) + ' · ' + dn + ' ' + fmt(-ev.value) + '）';
+      }else{
+        txt = '<b>' + who + '</b> ' + esc(ev.name) + ' ' + fmt(ev.value)
+            + '（' + un + ' ' + fmt(-ev.value) + '）';
       }
     }else{
-      if(e.oldOrder && e.oldOrder.length > 2){
-        var wn = esc(e.oldOrder[e.p].name), un = esc(e.oldOrder[e.up].name), dn = esc(e.oldOrder[e.down].name);
-        if(e.ev === 'dj'){
-          txt = '<b>'+wn+'</b> '+esc(ev.name)+' +20（'+un+' -10 · '+dn+' -10）';
-        }else{
-          txt = '<b>'+wn+'</b> '+esc(ev.name)+' '+fmt(ev.value)+'（'+un+' -'+Math.abs(ev.value)+'）';
-        }
-      }else{
-        txt = '<b>'+esc(state.players[e.p].name)+'</b> '+esc(ev.name)+' '+fmt(ev.value);
-      }
+      txt = '<b>' + who + '</b> ' + esc(ev.name) + ' ' + fmt(ev.value);
     }
-    logHtml += '<div>'+txt+' · '+e.time+'</div>';
+    logHtml += '<div>' + txt + ' · ' + esc(e.time) + '</div>';
   }
   $('#log').innerHTML = logHtml;
 }
-
 
 /* ---------- 拖动排序 ---------- */
 var dragSrcIdx = null;
@@ -884,7 +1418,7 @@ $('#cards').addEventListener('dragstart', function(ev){
 $('#cards').addEventListener('dragend', function(ev){
   var card = ev.target.closest('.card');
   if(card) card.classList.remove('dragging');
-  document.querySelectorAll('.card.drag-over').forEach(function(c){ c.classList.remove('drag-over'); });
+  $$('.card.drag-over').forEach(function(c){ c.classList.remove('drag-over'); });
   dragSrcIdx = null;
 });
 $('#cards').addEventListener('dragover', function(ev){
@@ -892,9 +1426,7 @@ $('#cards').addEventListener('dragover', function(ev){
   ev.dataTransfer.dropEffect = 'move';
   var card = ev.target.closest('.card');
   if(!card || parseInt(card.dataset.cardidx, 10) === dragSrcIdx) return;
-  document.querySelectorAll('.card.drag-over').forEach(function(c){
-    if(c !== card) c.classList.remove('drag-over');
-  });
+  $$('.card.drag-over').forEach(function(c){ if(c !== card) c.classList.remove('drag-over'); });
   card.classList.add('drag-over');
 });
 $('#cards').addEventListener('dragleave', function(ev){
@@ -903,7 +1435,7 @@ $('#cards').addEventListener('dragleave', function(ev){
 });
 $('#cards').addEventListener('drop', function(ev){
   ev.preventDefault();
-  document.querySelectorAll('.card.drag-over').forEach(function(c){ c.classList.remove('drag-over'); });
+  $$('.card.drag-over').forEach(function(c){ c.classList.remove('drag-over'); });
   if(dragSrcIdx == null) return;
   var target = ev.target.closest('.card');
   if(!target) return;
@@ -911,848 +1443,495 @@ $('#cards').addEventListener('drop', function(ev){
   if(tgtIdx === dragSrcIdx) return;
   var player = state.players.splice(dragSrcIdx, 1)[0];
   state.players.splice(tgtIdx, 0, player);
-  save();
+  saveState();
   render();
 });
 
+/* ---------- 点击记分 / 改名 ---------- */
 $('#cards').addEventListener('click', function(ev){
   var btn = ev.target.closest('button.sbtn');
   if(btn){
-    var pi = parseInt(btn.dataset.p,10);
+    var pi = parseInt(btn.dataset.p, 10);
     var bev = findEv(btn.dataset.ev);
-    if(bev && bev.transfer && state.players.length > 2){
-      openTargetPicker(pi, bev);
-    }else{
-      addScore(pi, btn.dataset.ev);
-    }
+    if(bev && bev.transfer && state.players.length > 2) openTargetPicker(pi, bev);
+    else addScore(pi, btn.dataset.ev);
     return;
   }
   var nameEl = ev.target.closest('.name');
   if(nameEl){
     var idx = parseInt(nameEl.dataset.name, 10);
-    var cur = state.players[idx].name;
-    var n = prompt('修改玩家名字', cur);
-    if(n && n.trim()){ state.players[idx].name = n.trim().slice(0,8); save(); render(); }
+    var p = state.players[idx];
+    if(!p) return;
+    uiPrompt('修改玩家名字', p.name, {placeholder:'最多 8 个字'}).then(function(n){
+      if(n == null) return;
+      n = n.trim();
+      if(!n) return;
+      p.name = n.slice(0, 8);
+      addFriends([p.name]);
+      saveState();
+      render();
+    });
   }
 });
 
-function addScore(i, evId, tgt){
+function addScore(i, evId, tgtIdx){
   var ev = findEv(evId);
-  if(!ev) return;
+  if(!ev || !state.players[i]) return;
+  var entry = {
+    pid: state.players[i].id, ev: evId, time: now(), ts: Date.now(),
+    snap: clone(state.players), roundBefore: state.round
+  };
   var p = state.players[i];
-  p.stats[evId] = (p.stats[evId]||0) + 1;
   var affected = [];
-  var entry = {p:i, ev:evId, time:now()};
+  p.stats[evId] = (p.stats[evId] || 0) + 1;
+
   if(ev.transfer){
     var v = Math.abs(ev.value);
-    if(tgt == null && state.players.length === 2) tgt = (i === 0 ? 1 : 0);
-    if(tgt == null){
+    if(tgtIdx == null && state.players.length === 2) tgtIdx = (i === 0 ? 1 : 0);
+    if(tgtIdx == null){
       state.players.forEach(function(op, j){
-        if(j !== i){ op.score += v; affected.push(j); }
+        if(j !== i){ op.score += v; affected.push(op.id); }
       });
     }else{
       if(state.players.length > 2){
         state.players[i].score -= v;
-        state.players[tgt].score += v;
-        affected.push(i, tgt);
+        state.players[tgtIdx].score += v;
+        affected.push(state.players[i].id, state.players[tgtIdx].id);
       }else{
-        state.players[tgt].score += v;
-        affected.push(tgt);
+        state.players[tgtIdx].score += v;
+        affected.push(state.players[tgtIdx].id);
       }
-      entry.tgt = tgt;
+      entry.tgtId = state.players[tgtIdx].id;
     }
   }else{
     if(state.players.length > 2){
-      var up = (i - 1 + 3) % 3;
-      var down = (i + 1) % 3;
-      entry.oldOrder = state.players.map(function(p){ return {name:p.name, score:p.score, stats:JSON.parse(JSON.stringify(p.stats))}; });
-      entry.up = up; entry.down = down;
+      var up = (i - 1 + 3) % 3, down = (i + 1) % 3;
+      entry.upId = state.players[up].id;
+      entry.downId = state.players[down].id;
       if(ev.id === 'dj'){
         state.players[i].score += ev.value * 2;
         state.players[up].score -= ev.value;
         state.players[down].score -= ev.value;
-        affected.push(i, up, down);
+        affected.push(state.players[i].id, state.players[up].id, state.players[down].id);
       }else{
         state.players[i].score += ev.value;
         state.players[up].score -= ev.value;
-        affected.push(i, up);
+        affected.push(state.players[i].id, state.players[up].id);
       }
       state.players = [state.players[i], state.players[up], state.players[down]];
       if(ev.value > 0) state.round++;
     }else{
       p.score += ev.value;
-      affected.push(i);
+      affected.push(p.id);
       if(ev.value > 0) state.round++;
     }
   }
   state.log.push(entry);
-  save();
+  trimLog(state.log);
+  saveState();
   buzz();
   render();
-  affected.forEach(function(j){
-    var el = document.querySelector('[data-score="'+j+'"]');
+
+  var delta = ev.transfer ? Math.abs(ev.value) : ev.value;
+  affected.forEach(function(id){
+    var j = pIdx(id);
+    var el = document.querySelector('[data-score="' + j + '"]');
     if(!el) return;
     el.classList.add('flash');
     var card = el.closest('.card');
-    if(card){
-      var f = document.createElement('div');
-      f.className = 'float';
-      var d = ev.transfer ? Math.abs(ev.value) : ev.value;
-      f.style.color = d >= 0 ? 'var(--accent)' : 'var(--danger)';
-      f.textContent = fmt(d);
-      card.appendChild(f);
-      setTimeout(function(){ if(f.parentNode) f.parentNode.removeChild(f); }, 720);
-    }
+    if(!card) return;
+    var mine = (state.players[j].id === entry.pid);
+    var d = ev.transfer ? (mine && state.players.length > 2 ? -delta : delta)
+                        : (mine ? (ev.id === 'dj' && state.players.length > 2 ? ev.value * 2 : ev.value)
+                                : -ev.value);
+    var f = document.createElement('div');
+    f.className = 'float';
+    f.style.color = d >= 0 ? 'var(--accent)' : 'var(--danger)';
+    f.textContent = fmt(d);
+    card.appendChild(f);
+    setTimeout(function(){ if(f.parentNode) f.parentNode.removeChild(f); }, 720);
   });
 }
 
-/* ---------- 3人局犯规：选择赔付对象 ---------- */
+/* ---------- 3 人局犯规：选择赔付对象 ---------- */
 var pendingFoul = null;
 function openTargetPicker(i, ev){
   pendingFoul = {p:i, ev:ev};
   $('#target-title').textContent = state.players[i].name + ' ' + ev.name + '，赔给谁？';
-  var html = '';
-  state.players.forEach(function(op, j){
-    if(j === i) return;
-    html += '<button class="tbtn" data-tgt="'+j+'">'+esc(op.name)
-      + ' <small>+'+Math.abs(ev.value)+'</small></button>';
-  });
-  $('#target-btns').innerHTML = html;
-  $('#target-mask').hidden = false;
+  $('#target-btns').innerHTML = state.players.map(function(op, j){
+    if(j === i) return '';
+    return '<button class="tbtn" data-tgt="' + j + '">' + esc(op.name)
+      + ' <small>+' + Math.abs(ev.value) + '</small></button>';
+  }).join('');
+  nav.openMask('target-mask');
 }
 $('#target-btns').addEventListener('click', function(ev2){
   var b = ev2.target.closest('[data-tgt]');
-  if(!b) return;
+  if(!b || !pendingFoul) return;
   var tgt = parseInt(b.dataset.tgt, 10);
-  $('#target-mask').hidden = true;
-  if(pendingFoul){
-    addScore(pendingFoul.p, pendingFoul.ev.id, tgt);
-    pendingFoul = null;
-  }
-});
-$('#cancel-target').addEventListener('click', function(){
+  var f = pendingFoul;
   pendingFoul = null;
-  $('#target-mask').hidden = true;
+  nav.back();
+  addScore(f.p, f.ev.id, tgt);
 });
+$('#cancel-target').addEventListener('click', function(){ pendingFoul = null; nav.back(); });
 $('#target-mask').addEventListener('click', function(e){
-  if(e.target === this){ pendingFoul = null; this.hidden = true; }
+  if(e.target === this){ pendingFoul = null; nav.back(); }
 });
 
+/* ---------- 撤销 ---------- */
+function canUndo(){
+  if(!state || !state.log.length) return false;
+  var e = state.log[state.log.length - 1];
+  if(e.snap) return true;
+  return !!(findEv(e.ev) && pIdx(e.pid) >= 0);
+}
 $('#undo-btn').addEventListener('click', function(){
-  if(!state.log.length) return;
-  var e = state.log.pop();
-  var ev = findEv(e.ev);
-  var p = state.players[e.p];
-  if(p.stats[e.ev]) p.stats[e.ev]--;
-  if(ev && ev.transfer){
-    var v = Math.abs(ev.value);
-    if(e.tgt != null){
-      if(state.players.length > 2){
-        state.players[e.p].score += v;
-        state.players[e.tgt].score -= v;
-      }else{
-        state.players[e.tgt].score -= v;
-      }
-    }else{
-      state.players.forEach(function(op, j){
-        if(j !== e.p) op.score -= v;
-      });
-    }
-  }else if(ev){
-    if(state.players.length > 2 && e.oldOrder){
-      state.players = e.oldOrder;
-      if(ev.value > 0) state.round--;
-    }else{
-      p.score -= ev.value;
-      if(ev.value > 0) state.round--;
-    }
+  if(!state || !state.log.length) return;
+  if(!canUndo()){
+    uiAlert('这一条是上个版本记下的，升级后无法精确回退。\n本局升级之后的操作都可以正常撤销。', '无法撤销');
+    return;
   }
-  save();
+  var e = state.log.pop();
+  if(!e.snap){
+    // 升级前留下的日志（没有快照）：座位已经在迁移时对上了，按分值反算即可
+    var lev = findEv(e.ev), lp = pById(e.pid);
+    if(lev && lp){
+      if(lp.stats[e.ev]) lp.stats[e.ev]--;
+      if(lev.transfer){
+        var lv = Math.abs(lev.value);
+        var lt = e.tgtId ? pById(e.tgtId) : null;
+        if(lt){
+          if(state.players.length > 2) lp.score += lv;
+          lt.score -= lv;
+        }else{
+          state.players.forEach(function(op){ if(op !== lp) op.score -= lv; });
+        }
+      }else{
+        lp.score -= lev.value;
+        if(state.players.length > 2){
+          var lup = e.upId ? pById(e.upId) : null;
+          var ldn = e.downId ? pById(e.downId) : null;
+          if(e.ev === 'dj'){
+            lp.score -= lev.value;                       // 大金是 +2 倍
+            if(lup) lup.score += lev.value;
+            if(ldn) ldn.score += lev.value;
+          }else if(lup){
+            lup.score += lev.value;
+          }
+        }
+        if(lev.value > 0) state.round--;
+      }
+    }
+    saveState(); buzz(); render();
+    return;
+  }
+  // 撤销只回退分数和统计，不回退期间改过的名字
+  var curNames = {};
+  state.players.forEach(function(p){ curNames[p.id] = p.name; });
+  e.snap.forEach(function(p){ if(curNames[p.id]) p.name = curNames[p.id]; });
+  if(e.upId){
+    // 3 人局得分会轮转座位，撤销时连座位一起还原
+    state.players = e.snap;
+  }else{
+    // 其余情况只还原分数/统计，保留玩家当前的排列顺序（比如手动拖动过）
+    var byId = {};
+    e.snap.forEach(function(p){ byId[p.id] = p; });
+    state.players = state.players.map(function(p){ return byId[p.id] || p; });
+  }
+  if(e.roundBefore != null) state.round = e.roundBefore;
+  saveState();
   buzz();
   render();
 });
 
-function endGame(){
-  pushHistory();
-  state = null;
-  try{ localStorage.removeItem(KEY); }catch(e){}
-  $('#game').hidden = true;
-  $('#settle-mask').hidden = true;
-  $('#history').hidden = true;
-  $('#resume-btn').hidden = true;
-  // Back to setup (keep names, events config)
-  renderNameInputs();
-  renderEventRows();
-  renderFriends();
-  $('#setup').hidden = false;
-  $('#home').hidden = true;
-}
-
+/* ---------- 结束本局 / 返回首页 ---------- */
+$('#end-btn').addEventListener('click', function(){
+  if(!state) return;
+  uiConfirm('结束本局？分数清零，本局会存进历史记录。', {ok:'结束本局', danger:true}).then(function(ok){
+    if(!ok) return;
+    resetGame();
+  });
+});
 function resetGame(){
-  // Reset scores but keep players and events
   pushHistory();
-  var players = state.players.map(function(p){ return {name:p.name, score:0, stats:{}}; });
-  var events = state.events;
-  state = {players:players, events:events, log:[], round:0, start:Date.now()};
-  save();
+  state = {
+    players: state.players.map(function(p){ return {id:p.id, name:p.name, score:0, stats:{}}; }),
+    events: state.events, log: [], round: 0, start: Date.now()
+  };
+  saveState();
   render();
 }
-$('#game-home-btn').addEventListener('click', function(){
-  if(!confirm('返回首页？当前对局将保存到历史记录。')) return;
-  pushHistory();
-  state = null;
-  try{ localStorage.removeItem(KEY); }catch(e){}
-  $('#game').hidden = true;
-  $('#settle-mask').hidden = true;
-  $('#home').hidden = false;
-});
-$('#end-btn').addEventListener('click', resetGame);
+$('#game-home-btn').addEventListener('click', function(){ nav.go('home'); });
 
-/* ---------- 历史记录 ---------- */
-function pushHistory(){
-  var h = loadHist();
-  h.unshift({
-    id: Date.now(),
-    start: state.start || Date.now(),
-    end: Date.now(),
-    mode:'追分', unit:'分',
-    rounds: state.round,
-    players: state.players.map(function(p){
-      return {name:p.name, score:p.score, stats:p.stats};
-    }),
-    events: state.events.map(function(e){
-      return {id:e.id, name:e.name, value:e.value};
-    })
-  });
-  if(h.length > 200) h.length = 200;
-  saveHist(h);
-}
-function renderHist(){
-  var h = loadHist();
-  var box = $('#hist-list');
-  if(!h.length){
-    box.innerHTML = '<div class="hist-empty">暂无历史记录<br>结束一局对局后会自动保存在这里</div>';
-    return;
+/* ---------- 结算 ---------- */
+function settlement(players){
+  var n = players.length;
+  if(n < 2) return [];
+  if(n === 2){
+    var d = players[0].score - players[1].score;
+    if(d === 0) return [];
+    return [{from: d > 0 ? players[1] : players[0], to: d > 0 ? players[0] : players[1], amt: Math.abs(d)}];
   }
+  // 3 人及以上：记分本身是零和的，按「净额」结算，不能两两算分差（会重复计算）
+  var sum = players.reduce(function(a, p){ return a + p.score; }, 0);
+  var avg = sum / n;
+  var pos = [], neg = [];
+  players.forEach(function(p){
+    var v = p.score - avg;
+    if(v > 1e-9) pos.push({p:p, v:v});
+    else if(v < -1e-9) neg.push({p:p, v:-v});
+  });
+  pos.sort(function(a, b){ return b.v - a.v; });
+  neg.sort(function(a, b){ return b.v - a.v; });
+  var out = [], i = 0, j = 0;
+  while(i < pos.length && j < neg.length){
+    var amt = Math.min(pos[i].v, neg[j].v);
+    if(amt > 1e-9) out.push({from:neg[j].p, to:pos[i].p, amt:amt});
+    pos[i].v -= amt; neg[j].v -= amt;
+    if(pos[i].v <= 1e-9) i++;
+    if(neg[j].v <= 1e-9) j++;
+  }
+  return out;
+}
+$('#settle-btn').addEventListener('click', function(){
+  if(!state) return;
+  var idx = state.players.map(function(p, i){ return i; });
+  idx.sort(function(a, b){ return state.players[b].score - state.players[a].score; });
   var medals = ['🥇','🥈','🥉'];
-  var html = '';
-  h.forEach(function(rec){
-    html += '<div class="hrec"><div class="hrec-head"><span>'
-      + '【'+(rec.mode||'追分')+'】' + fmtDate(rec.start) + ' – ' + fmtTime(rec.end)
-      + ' · ' + rec.players.length + '人 · 共' + rec.rounds + '局 · 时长约' + durStr(rec)
-      + '</span><button class="hrec-del" data-del="'+rec.id+'">删除</button></div>';
-    var idx = rec.players.map(function(p,i){ return i; });
-    idx.sort(function(a,b){ return rec.players[b].score - rec.players[a].score; });
-    idx.forEach(function(pi, r){
-      var p = rec.players[pi];
-      var parts = [];
-      (rec.events||[]).forEach(function(ev){
-        var c = (p.stats && p.stats[ev.id]) || 0;
-        if(c > 0) parts.push(ev.name+'×'+c);
-      });
-      html += '<div class="hrec-p"><span>'+(medals[r]||(r+1)+'.')+' '+esc(p.name)
-        + '<span class="hrec-stats">'+(parts.join(' · ') || '—')+'</span></span>'
-        + '<span class="hrec-score">'+p.score+' '+(rec.unit||'分')+'</span></div>';
-    });
-    html += '</div>';
-  });
-  box.innerHTML = html;
-}
-$('#hist-back').addEventListener('click', function(){
-  $('#history').hidden = true;
-  $('#home').hidden = false;
+  $('#rank-list').innerHTML = idx.map(function(pi, r){
+    var p = state.players[pi];
+    var parts = state.events.map(function(ev){ return esc(ev.name) + '×' + (p.stats[ev.id] || 0); });
+    return '<div class="rank-row"><span>' + (medals[r] || (r + 1) + '.') + ' ' + esc(p.name)
+      + '<div class="stats">' + parts.join(' · ') + '</div></span>'
+      + '<span class="rs' + (p.score < 0 ? ' neg' : '') + '">' + p.score + '</span></div>';
+  }).join('');
+
+  var pays = settlement(state.players);
+  $('#pay-list').innerHTML = pays.length
+    ? pays.map(function(t){
+        return '<div class="pay-row"><span>' + esc(t.from.name) + '</span><span>给</span><span>'
+          + esc(t.to.name) + '</span><span class="amt">' + rnd1(t.amt) + ' 分</span></div>';
+      }).join('')
+    : '<div class="pay-row"><span>大家打平，互不亏欠 🍻</span></div>';
+  nav.openMask('settle-mask');
 });
-$('#hist-clear').addEventListener('click', function(){
-  if(!loadHist().length) return;
-  if(confirm('清空全部历史记录？')){
-    try{ localStorage.removeItem(HKEY); }catch(e){}
-    renderHist();
-  }
-});
-$('#hist-list').addEventListener('click', function(ev){
-  var b = ev.target.closest('[data-del]');
-  if(!b) return;
-  if(!confirm('删除这条记录？')) return;
-  var id = parseInt(b.dataset.del, 10);
-  var h = loadHist().filter(function(r){ return r.id !== id; });
-  saveHist(h);
-  renderHist();
+$('#close-settle').addEventListener('click', function(){ nav.back(); });
+$('#settle-mask').addEventListener('click', function(ev){ if(ev.target === this) nav.back(); });
+$('#settle-share').addEventListener('click', function(){ if(state) shareRecord(zfRecord(state)); });
+$('#finish-btn').addEventListener('click', function(){
+  nav.back();
+  resetGame();
 });
 
-/* ---------- 玩法导航 ---------- */
-$('#mode-zf').addEventListener('click', function(){
-  renderNameInputs();
-  renderEventRows();
-  renderFriends();
-  $('#home').hidden = true;
-  $('#setup').hidden = false;
-});
-$('#setup-back').addEventListener('click', function(){
-  $('#setup').hidden = true;
-  $('#home').hidden = false;
-});
-
-/* ================= 中八 · 抢局制 ================= */
-var Z8_KEY = 'zhuifen-state-z8-v1';
+/* ============================================================
+   8. 中八 · 抢局制
+   ============================================================ */
 var Z8_EVENTS = [
   {id:'zc', name:'炸清'},
   {id:'jq', name:'接清'},
   {id:'ps', name:'普胜'},
   {id:'fg', name:'犯规'}
 ];
-var z8 = null;      // {players:[{name,score,stats{}}], race, log:[{p,ev,time}], start, over}
 var z8Race = 7;
 
-function saveZ8(){ try{ localStorage.setItem(Z8_KEY, JSON.stringify(z8)); }catch(e){} }
+function saveZ8(){ lsSet(Z8_KEY, z8); }
 function loadZ8(){
-  try{
-    var s = JSON.parse(localStorage.getItem(Z8_KEY));
-    if(s && s.players && s.players.length===2 && s.race) return s;
-  }catch(e){}
-  return null;
+  var s = lsGet(Z8_KEY);
+  if(!(s && s.players && s.players.length === 2 && s.race)) return null;
+  if(!s.log) s.log = [];
+  return s;
 }
 function z8EventName(id){
-  for(var i=0;i<Z8_EVENTS.length;i++) if(Z8_EVENTS[i].id===id) return Z8_EVENTS[i].name;
+  for(var i = 0; i < Z8_EVENTS.length; i++) if(Z8_EVENTS[i].id === id) return Z8_EVENTS[i].name;
   return id;
 }
 function z8IsWin(id){ return id !== 'fg'; }
 function z8Stats(p){
-  return Z8_EVENTS.map(function(e){ return e.name+'×'+(p.stats[e.id]||0); }).join(' · ');
+  return Z8_EVENTS.map(function(e){ return e.name + '×' + (p.stats[e.id] || 0); }).join(' · ');
+}
+function z8Record(s, endTs){
+  return {
+    id: Date.now(),
+    start: s.start || Date.now(),
+    end: endTs || Date.now(),
+    mode: '中八', unit: '局',
+    race: s.race,
+    rounds: s.players[0].score + s.players[1].score,
+    players: s.players.map(function(p){ return {name:p.name, score:p.score, stats:p.stats}; }),
+    events: Z8_EVENTS.map(function(e){ return {id:e.id, name:e.name}; })
+  };
+}
+function pushZ8History(){
+  if(!z8 || !z8.log || !z8.log.length) return false;
+  addHist(z8Record(z8));
+  return true;
 }
 
-$('#mode-z8').addEventListener('click', function(){
-  renderZ8Names();
-  renderFriends();
-  $('#home').hidden = true;
-  $('#z8-setup').hidden = false;
-});
-$('#z8-back').addEventListener('click', function(){
-  $('#z8-setup').hidden = true;
-  $('#home').hidden = false;
-});
+$('#mode-z8').addEventListener('click', function(){ nav.go('z8-setup'); });
+$('#z8-back').addEventListener('click', function(){ nav.back(); });
 
 function renderZ8Names(){
   var box = $('#z8-name-inputs');
-  var old = box.querySelectorAll('input');
-  var vals = [];
-  for(var i=0;i<old.length;i++) vals.push(old[i].value);
+  var vals = $$('#z8-name-inputs input').map(function(i){ return i.value; });
   box.innerHTML = '';
-  for(var j=0;j<2;j++){
+  for(var j = 0; j < 2; j++){
     var inp = document.createElement('input');
     inp.maxLength = 8;
-    inp.placeholder = '玩家 ' + (j+1) + ' 的名字';
-    inp.value = vals[j] || '';
+    inp.placeholder = '玩家 ' + (j + 1) + ' 的名字';
+    inp.value = vals[j] || config.z8names[j] || '';
     box.appendChild(inp);
   }
+}
+function syncRaceChips(){
+  z8Race = config.z8race || 7;
+  $('#race-input').value = z8Race;
+  $$('#race-chips .race-chip').forEach(function(c){
+    c.classList.toggle('active', parseInt(c.dataset.race, 10) === z8Race);
+  });
 }
 $('#race-chips').addEventListener('click', function(ev){
   var c = ev.target.closest('[data-race]');
   if(!c) return;
   z8Race = parseInt(c.dataset.race, 10);
   $('#race-input').value = z8Race;
-  var chips = document.querySelectorAll('.race-chip');
-  for(var i=0;i<chips.length;i++) chips[i].classList.toggle('active', chips[i]===c);
+  $$('#race-chips .race-chip').forEach(function(x){ x.classList.toggle('active', x === c); });
 });
 $('#race-input').addEventListener('input', function(){
   var v = parseInt($('#race-input').value, 10);
-  if(!isNaN(v) && v > 0 && v <= 99) z8Race = v;
+  if(!isNaN(v) && v > 0 && v <= 99){
+    z8Race = v;
+    $$('#race-chips .race-chip').forEach(function(x){
+      x.classList.toggle('active', parseInt(x.dataset.race, 10) === z8Race);
+    });
+  }
 });
 $('#z8-start-btn').addEventListener('click', function(){
-  var inputs = document.querySelectorAll('#z8-name-inputs input');
-  var players = [], names = [];
-  for(var i=0;i<inputs.length;i++){
-    var n = inputs[i].value.trim() || ('玩家'+(i+1));
-    names.push(n);
-    players.push({name:n, score:0, stats:{}});
-  }
+  var names = $$('#z8-name-inputs input').map(function(inp, i){
+    return inp.value.trim() || ('玩家' + (i + 1));
+  });
   var rv = parseInt($('#race-input').value, 10);
   if(!isNaN(rv) && rv > 0 && rv <= 99) z8Race = rv;
-  z8 = {players:players, race:z8Race, log:[], start:Date.now(), over:false};
+  archivePrevious(loadZ8, z8Record);
+  config.z8names = names;
+  config.z8race = z8Race;
+  saveConfig();
+  addFriends(names);
+  z8 = {
+    players: names.map(function(n){ return {name:n, score:0, stats:{}}; }),
+    race: z8Race, log: [], start: Date.now(), over: false
+  };
   saveZ8();
-  showZ8Game();
+  nav.go('z8-game');
 });
 $('#z8-resume-btn').addEventListener('click', function(){
   z8 = loadZ8();
   if(!z8) return;
-  showZ8Game();
+  nav.go('z8-game');
   if(z8.over) showZ8Win();
 });
 
-function showZ8Game(){
-  $('#home').hidden = true;
-  $('#z8-setup').hidden = true;
-  $('#history').hidden = true;
-  $('#z8-game').hidden = false;
-  keepAwake();
-  renderZ8();
-}
 function renderZ8(){
-  var html = '';
-  z8.players.forEach(function(p, i){
-    html += '<section class="card">'
-      + '<div class="name">'+esc(p.name)+'</div>'
-      + '<div class="score" data-z8score="'+i+'">'+p.score+'</div>'
-      + '<div class="z8-need">还需 '+Math.max(0, z8.race-p.score)+' 局获胜</div>'
+  if(!z8) return;
+  $('#z8-cards').innerHTML = z8.players.map(function(p, i){
+    var need = Math.max(0, z8.race - p.score);
+    return '<section class="card">'
+      + '<div class="name">' + esc(p.name) + '</div>'
+      + '<div class="score" data-z8score="' + i + '">' + p.score + '</div>'
+      + '<div class="z8-need">' + (need === 0 ? '已获胜 🏆' : (need === 1 ? '赛点 · 还差 1 局' : '还需 ' + need + ' 局获胜')) + '</div>'
       + '<div class="btns">'
-      + '<button class="sbtn" data-p="'+i+'" data-ev="zc">炸清<small>+1 局</small></button>'
-      + '<button class="sbtn" data-p="'+i+'" data-ev="jq">接清<small>+1 局</small></button>'
-      + '<button class="sbtn" data-p="'+i+'" data-ev="ps">普胜<small>+1 局</small></button>'
-      + '<button class="sbtn" data-p="'+i+'" data-ev="fg">犯规<small>×'+(p.stats.fg||0)+'</small></button>'
+      + '<button class="sbtn" data-p="' + i + '" data-ev="zc">炸清<small>+1 局</small></button>'
+      + '<button class="sbtn" data-p="' + i + '" data-ev="jq">接清<small>+1 局</small></button>'
+      + '<button class="sbtn" data-p="' + i + '" data-ev="ps">普胜<small>+1 局</small></button>'
+      + '<button class="sbtn" data-p="' + i + '" data-ev="fg">犯规<small>×' + (p.stats.fg || 0) + '</small></button>'
       + '</div></section>';
-  });
-  $('#z8-cards').innerHTML = html;
+  }).join('');
   var played = z8.players[0].score + z8.players[1].score;
-  $('#z8-round-label').textContent = '抢 '+z8.race+' · 已打 '+played+' 局';
-  $('#z8-undo-btn').classList.toggle('disabled', z8.log.length===0);
+  $('#z8-round-label').textContent = '抢 ' + z8.race + ' · 已打 ' + played + ' 局';
+  $('#z8-undo-btn').classList.toggle('disabled', z8.log.length === 0);
+  $('#z8-end-btn').textContent = z8.over ? '本局结果' : '结束';
   var logHtml = '';
-  for(var i=z8.log.length-1; i>=0 && i>=z8.log.length-30; i--){
+  for(var i = z8.log.length - 1; i >= 0 && i >= z8.log.length - 30; i--){
     var e = z8.log[i];
-    logHtml += '<div><b>'+esc(z8.players[e.p].name)+'</b> '+z8EventName(e.ev)
-      + (z8IsWin(e.ev) ? ' +1局' : '') + ' · '+e.time+'</div>';
+    var nm = (e.snap && e.snap[e.p]) ? e.snap[e.p].name : z8.players[e.p].name;
+    logHtml += '<div><b>' + esc(nm) + '</b> ' + esc(z8EventName(e.ev))
+      + (z8IsWin(e.ev) ? ' +1局' : '') + ' · ' + esc(e.time) + '</div>';
   }
   $('#z8-log').innerHTML = logHtml;
 }
 $('#z8-cards').addEventListener('click', function(ev){
   var btn = ev.target.closest('button.sbtn');
-  if(!btn || z8.over) return;
-  z8Add(parseInt(btn.dataset.p,10), btn.dataset.ev);
+  if(!btn || !z8 || z8.over) return;
+  z8Add(parseInt(btn.dataset.p, 10), btn.dataset.ev);
 });
 function z8Add(i, evId){
   var p = z8.players[i];
-  p.stats[evId] = (p.stats[evId]||0) + 1;
+  z8.log.push({p:i, ev:evId, time:now(), ts:Date.now(), snap:clone(z8.players), overBefore:z8.over});
+  trimLog(z8.log);
+  p.stats[evId] = (p.stats[evId] || 0) + 1;
   var win = z8IsWin(evId);
   if(win) p.score++;
-  z8.log.push({p:i, ev:evId, time:now()});
+  var decided = (win && p.score >= z8.race);
+  if(decided) z8.over = true;
   saveZ8();
   buzz();
   renderZ8();
-  var el = document.querySelector('[data-z8score="'+i+'"]');
+  var el = document.querySelector('[data-z8score="' + i + '"]');
   if(el) el.classList.add('flash');
-  if(win && p.score >= z8.race){
-    z8.over = true;
-    saveZ8();
-    showZ8Win();
-  }
+  if(decided) showZ8Win();
 }
 function z8Undo(){
-  if(!z8.log.length) return;
+  if(!z8 || !z8.log.length) return;
   var e = z8.log.pop();
-  var p = z8.players[e.p];
-  if(p.stats[e.ev]) p.stats[e.ev]--;
-  if(z8IsWin(e.ev)) p.score--;
-  z8.over = false;
+  if(e.snap){
+    z8.players = e.snap;
+    z8.over = !!e.overBefore;
+  }else{
+    var p = z8.players[e.p];
+    if(p.stats[e.ev]) p.stats[e.ev]--;
+    if(z8IsWin(e.ev)) p.score--;
+    z8.over = false;
+  }
   saveZ8();
   buzz();
   renderZ8();
 }
 $('#z8-undo-btn').addEventListener('click', z8Undo);
+
 function showZ8Win(){
   var a = z8.players[0], b = z8.players[1];
   var w = a.score >= z8.race ? a : b;
   $('#z8-win-title').textContent = '🏆 ' + w.name + ' 获胜';
   $('#z8-win-detail').innerHTML =
-    '<div class="rank-row"><span>'+esc(a.name)+'<div class="stats">'+z8Stats(a)+'</div></span><span class="rs">'+a.score+'</span></div>'
-    + '<div class="rank-row"><span>'+esc(b.name)+'<div class="stats">'+z8Stats(b)+'</div></span><span class="rs">'+b.score+'</span></div>';
-  $('#z8-win-mask').hidden = false;
+    '<div class="rank-row"><span>' + esc(a.name) + '<div class="stats">' + esc(z8Stats(a)) + '</div></span><span class="rs">' + a.score + '</span></div>'
+    + '<div class="rank-row"><span>' + esc(b.name) + '<div class="stats">' + esc(z8Stats(b)) + '</div></span><span class="rs">' + b.score + '</span></div>';
+  nav.openMask('z8-win-mask');
 }
-$('#z8-win-undo').addEventListener('click', function(){
-  $('#z8-win-mask').hidden = true;
-  z8Undo();
-});
-$('#z8-win-finish').addEventListener('click', function(){
-  $('#z8-win-mask').hidden = true;
-  z8Finish();
-});
+$('#z8-win-undo').addEventListener('click', function(){ nav.back(); z8Undo(); });
+$('#z8-win-share').addEventListener('click', function(){ if(z8) shareRecord(z8Record(z8)); });
+$('#z8-win-finish').addEventListener('click', function(){ nav.back(); z8Finish(); });
 $('#z8-end-btn').addEventListener('click', function(){
-  if(!confirm('结束当前对局？将保存到历史记录。')) return;
-  z8Finish();
+  if(!z8) return;
+  if(z8.over){ showZ8Win(); return; }        // 已分胜负：把结果弹层重新叫出来
+  uiConfirm('结束当前对局？将保存到历史记录。', {ok:'结束', danger:true}).then(function(ok){
+    if(ok) z8Finish();
+  });
 });
 function z8Finish(){
   pushZ8History();
-  // Reset scores, keep names and race
-  var names = z8.players.map(function(p){ return p.name; });
-  z8 = {players:names.map(function(n){ return {name:n, score:0, stats:{}}; }), race:z8.race, log:[], start:Date.now(), over:false};
+  z8 = {
+    players: z8.players.map(function(p){ return {name:p.name, score:0, stats:{}}; }),
+    race: z8.race, log: [], start: Date.now(), over: false
+  };
   saveZ8();
-  $('#z8-win-mask').hidden = true;
+  hideAllMasks();
   renderZ8();
 }
-$('#z8-home-btn').addEventListener('click', function(){
-  if(!confirm('返回首页？当前对局将保存到历史记录。')) return;
-  pushZ8History();
-  z8 = null;
-  try{ localStorage.removeItem(Z8_KEY); }catch(e){}
-  $('#z8-game').hidden = true;
-  $('#z8-win-mask').hidden = true;
-  $('#z8-resume-btn').hidden = true;
-  $('#z8-setup').hidden = true;
-  $('#home').hidden = false;
-});
-function pushZ8History(){
-  var h = loadHist();
-  h.unshift({
-    id: Date.now(),
-    start: z8.start || Date.now(),
-    end: Date.now(),
-    mode: '中八', unit: '局',
-    rounds: z8.players[0].score + z8.players[1].score,
-    players: z8.players.map(function(p){
-      return {name:p.name, score:p.score, stats:p.stats};
-    }),
-    events: Z8_EVENTS.map(function(e){ return {id:e.id, name:e.name}; })
-  });
-  if(h.length > 200) h.length = 200;
-  saveHist(h);
-}
+$('#z8-home-btn').addEventListener('click', function(){ nav.go('home'); });
 
-/* ---------- 结算 ---------- */
-$('#settle-btn').addEventListener('click', function(){
-  var idx = state.players.map(function(p,i){ return i; });
-  idx.sort(function(a,b){ return state.players[b].score - state.players[a].score; });
-  var medals = ['🥇','🥈','🥉'];
-  var rankHtml = '';
-  idx.forEach(function(pi, r){
-    var p = state.players[pi];
-    var parts = state.events.map(function(ev){
-      return ev.name+'×'+(p.stats[ev.id]||0);
-    });
-    rankHtml += '<div class="rank-row"><span>'+(medals[r]||(r+1)+'.')+' '+esc(p.name)
-      + '<div class="stats">'+parts.join(' · ')+'</div></span>'
-      + '<span class="rs'+(p.score<0?' neg':'')+'">'+p.score+'</span></div>';
-  });
-  $('#rank-list').innerHTML = rankHtml;
-
-  var payHtml = '';
-  for(var a=0;a<state.players.length;a++){
-    for(var b=a+1;b<state.players.length;b++){
-      var pa = state.players[a], pb = state.players[b];
-      var diff = pa.score - pb.score;
-      if(diff === 0) continue;
-      var from = diff > 0 ? pb : pa;
-      var to   = diff > 0 ? pa : pb;
-      payHtml += '<div class="pay-row"><span>'+esc(from.name)+'</span><span>给</span><span>'+esc(to.name)+'</span><span class="amt">'+Math.abs(diff)+' 分</span></div>';
-    }
-  }
-  if(!payHtml) payHtml = '<div class="pay-row"><span>大家打平，互不亏欠 🍻</span></div>';
-  $('#pay-list').innerHTML = payHtml;
-
-  $('#settle-mask').hidden = false;
-});
-
-$('#close-settle').addEventListener('click', function(){ $('#settle-mask').hidden = true; });
-$('#settle-mask').addEventListener('click', function(ev){ if(ev.target === this) this.hidden = true; });
-$('#finish-btn').addEventListener('click', function(){
-  $('#settle-mask').hidden = true;
-  resetGame();
-});
-
-/* ================= 玩家档案 ================= */
-function pct(w, g){ return g ? Math.round(w/g*100)+'%' : '—'; }
-function rnd1(n){ return Math.round(n*10)/10; }
-function fmt1(n){ var v = rnd1(n); return (v>0?'+':'') + v; }
-function statBox(num, lbl){
-  return '<div class="stat-box"><div class="stat-num">'+num+'</div><div class="stat-lbl">'+lbl+'</div></div>';
-}
-function streakOf(seq){
-  var s = 0, t = null;
-  for(var i=seq.length-1;i>=0;i--){
-    if(seq[i]==='T') break;
-    if(t===null){ t=seq[i]; s=1; }
-    else if(seq[i]===t) s++;
-    else break;
-  }
-  return t===null ? null : (t==='W' ? s : -s);
-}
-function bestStreak(seq){
-  var best=0, cur=0;
-  for(var i=0;i<seq.length;i++){
-    if(seq[i]==='W'){ cur++; if(cur>best) best=cur; }
-    else cur=0;
-  }
-  return best;
-}
-function computeProfiles(){
-  var h = loadHist().slice().reverse();   //  oldest → newest
-  var P = {};
-  function get(n){
-    if(!P[n]) P[n] = {
-      z8:{games:0,wins:0,losses:0,ties:0,zc:0,jq:0,ps:0,fg:0,vs:{},seq:[]},
-      zf:{games:0,wins:0,ties:0,total:0,net:0,max:null,stats:{},vs:{},seq:[]},
-      sn:{games:0,wins:0,losses:0,ties:0,total:0,net:0,max:null,reds:0,yellow:0,green:0,brown:0,blue:0,pink:0,black:0,foul:0,vs:{},seq:[]}
-    };
-    return P[n];
-  }
-  h.forEach(function(rec){
-    var ps = rec.players || [];
-    if((rec.mode||'追分') === '中八'){
-      var a = ps[0], b = ps[1];
-      if(!a || !b) return;
-      [[a,b],[b,a]].forEach(function(pair){
-        var me = pair[0], op = pair[1];
-        var z = get(me.name).z8;
-        z.games++;
-        var res;
-        if(me.score > op.score){ z.wins++; res='W'; }
-        else if(me.score < op.score){ z.losses++; res='L'; }
-        else { z.ties++; res='T'; }
-        z.seq.push(res);
-        ['zc','jq','ps','fg'].forEach(function(k){ z[k] += (me.stats && me.stats[k]) || 0; });
-        if(!z.vs[op.name]) z.vs[op.name] = {g:0,w:0};
-        z.vs[op.name].g++;
-        if(res==='W') z.vs[op.name].w++;
-      });
-    }else if((rec.mode||'追分') === '追分'){
-      var max = -1e9, top = 0;
-      ps.forEach(function(p){ if(p.score > max) max = p.score; });
-      ps.forEach(function(p){ if(p.score === max) top++; });
-      ps.forEach(function(p){
-        var z = get(p.name).zf;
-        z.games++;
-        z.total += p.score;
-        if(z.max===null || p.score>z.max) z.max = p.score;
-        var res;
-        if(p.score===max && top===1){ z.wins++; res='W'; }
-        else if(p.score===max){ z.ties++; res='T'; }
-        else res='L';
-        z.seq.push(res);
-        (rec.events||[]).forEach(function(ev){
-          var c = (p.stats && p.stats[ev.id]) || 0;
-          if(c > 0) z.stats[ev.name] = (z.stats[ev.name]||0) + c;
-        });
-        var opps = [], gameNet = 0;
-        ps.forEach(function(op){
-          if(op === p) return;
-          opps.push(op);
-          gameNet += (p.score - op.score);
-          if(!z.vs[op.name]) z.vs[op.name] = {g:0, net:0};
-          z.vs[op.name].g++;
-          z.vs[op.name].net += (p.score - op.score);
-        });
-        if(opps.length) z.net += gameNet / opps.length;
-      });
-    }else if(rec.mode === '斯诺克'){
-      var snMax = -1e9, snTop = 0;
-      ps.forEach(function(p){ if(p.score > snMax) snMax = p.score; });
-      ps.forEach(function(p){ if(p.score === snMax) snTop++; });
-      ps.forEach(function(p){
-        var z = get(p.name).sn;
-        z.games++;
-        z.total += p.score;
-        if(z.max===null || p.score>z.max) z.max = p.score;
-        var res;
-        if(p.score===snMax && snTop===1){ z.wins++; res='W'; }
-        else if(p.score===snMax){ z.ties++; res='T'; }
-        else { z.losses++; res='L'; }
-        z.seq.push(res);
-        ['red','yellow','green','brown','blue','pink','black','foul'].forEach(function(k){
-          z[k] += (p.stats && p.stats[k]) || 0;
-        });
-        var opps = [], gameNet = 0;
-        ps.forEach(function(op){
-          if(op === p) return;
-          opps.push(op);
-          gameNet += (p.score - op.score);
-          if(!z.vs[op.name]) z.vs[op.name] = {g:0, net:0, w:0};
-          z.vs[op.name].g++;
-          z.vs[op.name].net += (p.score - op.score);
-          if(res==='W') z.vs[op.name].w++;
-        });
-        if(opps.length) z.net += gameNet / opps.length;
-      });
-    }
-  });
-  return P;
-}
-function z8VsRows(z){
-  var keys = Object.keys(z.vs);
-  if(!keys.length) return '<div class="plist-sum">—</div>';
-  keys.sort(function(a,b){ return z.vs[b].g - z.vs[a].g; });
-  var html = '';
-  keys.forEach(function(k){
-    var v = z.vs[k], pc = v.g ? Math.round(v.w/v.g*100) : 0;
-    html += '<div class="vs-row"><span class="vs-name">'+esc(k)+'</span>'
-      + '<span class="vs-bar"><span class="vs-fill" style="width:'+pc+'%"></span></span>'
-      + '<span class="vs-txt">'+v.w+'胜/'+v.g+'场 · '+pc+'%</span></div>';
-  });
-  return html;
-}
-function zfVsRows(z){
-  var keys = Object.keys(z.vs);
-  if(!keys.length) return '<div class="plist-sum">—</div>';
-  keys.sort(function(a,b){ return (z.vs[b].net/z.vs[b].g) - (z.vs[a].net/z.vs[a].g); });
-  var html = '';
-  keys.forEach(function(k){
-    var v = z.vs[k], avg = v.g ? v.net/v.g : 0;
-    html += '<div class="vs-row"><span class="vs-name">'+esc(k)+'</span>'
-      + '<span class="vs-txt" style="flex:1;text-align:right;color:'+(avg>=0?'var(--accent)':'var(--danger)')+'">'
-      + '场均 '+fmt1(avg)+' 分 · '+v.g+'场</span></div>';
-  });
-  return html;
-}
-
-function snVsRows(z){
-  var keys = Object.keys(z.vs);
-  if(!keys.length) return '<div class="plist-sum">-</div>';
-  keys.sort(function(a,b){ return (z.vs[b].net/z.vs[b].g) - (z.vs[a].net/z.vs[a].g); });
-  var html = '';
-  keys.forEach(function(k){
-    var v = z.vs[k], avg = v.g ? v.net/v.g : 0, pc = v.g ? Math.round(v.w/v.g*100) : 0;
-    html += '<div class="vs-row"><span class="vs-name">'+esc(k)+'</span>'
-      + '<span class="vs-bar"><span class="vs-fill" style="width:'+pc+'%"></span></span>'
-      + '<span class="vs-txt">'+pc+'% · 场均 '+fmt1(avg)+' · '+v.g+'场</span></div>';
-  });
-  return html;
-}
-
-function renderPlayers(){
-  // Roster = manually added friends + all players found in history
-  var roster = loadFriends();
-  var prof = computeProfiles();
-  // Add any players from history that aren't already in roster
-  Object.keys(prof).forEach(function(n){
-    if(roster.indexOf(n) < 0) roster.push(n);
-  });
-  var box = $('#player-list');
-  if(!roster.length){
-    box.innerHTML = '<div class="hist-empty">暂无玩家档案<br>在上方添加玩家，或开局打一场自动建档</div>';
-    return;
-  }
-  var html = '';
-  roster.forEach(function(n){
-    var p = prof[n], sum = '暂无战绩';
-    if(p){
-      var parts = [];
-      if(p.z8.games) parts.push('中八 '+p.z8.games+'场 · 胜率'+pct(p.z8.wins,p.z8.games));
-      if(p.zf.games) parts.push('追分 '+p.zf.games+'场 · 场均净胜'+fmt1(p.zf.net/p.zf.games));
-      if(p.sn.games) parts.push('斯诺克 '+p.sn.games+'场 · 胜率'+pct(p.sn.wins,p.sn.games));
-      if(parts.length) sum = parts.join(' ｜ ');
-    }
-    html += '<div class="plist-card" data-pname="'+esc(n)+'">'
-      + '<div class="plist-info"><div class="plist-name">'+esc(n)+'</div><div class="plist-sum">'+sum+'</div></div>'
-      + '<button class="pdel" data-pdel="'+esc(n)+'">删除</button></div>';
-  });
-  box.innerHTML = html;
-}
-function renderPlayerDetail(name){
-  $('#player-detail-title').textContent = name;
-  var p = computeProfiles()[name];
-  var z8 = p ? p.z8 : null, zf = p ? p.zf : null;
-  var html = '<div class="psec"><div class="psec-t">中 八<small>抢局制</small></div>';
-  if(z8 && z8.games){
-    var st = streakOf(z8.seq);
-    html += '<div class="stat-grid">'
-      + statBox(z8.games, '场次')
-      + statBox(pct(z8.wins, z8.games), '胜率')
-      + statBox(st===null?'—':(st>0?st+' 连胜':(-st)+' 连败'), '当前走势')
-      + statBox(z8.wins ? pct(z8.zc, z8.wins) : '—', '炸清率')
-      + '</div>'
-      + '<div class="plist-sum">炸清×'+z8.zc+' · 接清×'+z8.jq+' · 普胜×'+z8.ps+' · 犯规×'+z8.fg
-      + ' ｜ 场均犯规 '+rnd1(z8.fg/z8.games)+' ｜ 最佳连胜 '+bestStreak(z8.seq)+'</div>'
-      + '<div class="vs-title">对不同对手胜率</div>' + z8VsRows(z8);
-  }else{
-    html += '<div class="plist-sum">暂无中八战绩</div>';
-  }
-  html += '</div><div class="psec"><div class="psec-t">追 分<small>积分制</small></div>';
-  if(zf && zf.games){
-    var evParts = [];
-    for(var k in zf.stats) evParts.push(k+'×'+zf.stats[k]);
-    html += '<div class="stat-grid">'
-      + statBox(zf.games, '场次')
-      + statBox(pct(zf.wins, zf.games), '第一率')
-      + statBox(fmt1(zf.net/zf.games), '场均净胜')
-      + statBox(zf.max===null?'—':zf.max, '单场最高')
-      + '</div>'
-      + '<div class="plist-sum">'+(evParts.join(' · ') || '—')+'</div>'
-      + '<div class="vs-title">对不同对手净胜分期望（场均）</div>' + zfVsRows(zf);
-  }else{
-    html += '<div class="plist-sum">暂无追分战绩</div>';
-  }
-  // 斯诺克
-  var sn = p ? p.sn : null;
-  html += '</div><div class="psec"><div class="psec-t">斯诺克<small>积分制</small></div>';
-  if(sn && sn.games){
-    var snStreak = streakOf(sn.seq);
-    var ballParts = [];
-    if(sn.reds) ballParts.push('红球×'+sn.reds);
-    if(sn.yellow) ballParts.push('黄球×'+sn.yellow);
-    if(sn.green) ballParts.push('绿球×'+sn.green);
-    if(sn.brown) ballParts.push('咖啡×'+sn.brown);
-    if(sn.blue) ballParts.push('蓝球×'+sn.blue);
-    if(sn.pink) ballParts.push('粉球×'+sn.pink);
-    if(sn.black) ballParts.push('黑球×'+sn.black);
-    if(sn.foul) ballParts.push('犯规×'+sn.foul);
-    html += '<div class="stat-grid">'
-      + statBox(sn.games, '场次')
-      + statBox(pct(sn.wins, sn.games), '胜率')
-      + statBox(fmt1(sn.net/sn.games), '场均净胜')
-      + statBox(sn.max===null?'-':sn.max, '单场最高')
-      + '</div>'
-      + '<div class="plist-sum">'+(ballParts.join(' · ') || '-')+' ｜ 最佳连胜 '+bestStreak(sn.seq)+'</div>'
-      + '<div class="vs-title">对不同对手胜率 / 净胜分</div>' + snVsRows(sn);
-  }else{
-    html += '<div class="plist-sum">暂无斯诺克战绩</div>';
-  }
-  html += '</div>';
-  $('#player-detail-body').innerHTML = html;
-}
-$('#players-btn').addEventListener('click', function(){
-  renderPlayers();
-  $('#home').hidden = true;
-  $('#players').hidden = false;
-});
-$('#players-back').addEventListener('click', function(){
-  $('#players').hidden = true;
-  $('#home').hidden = false;
-});
-$('#player-detail-back').addEventListener('click', function(){
-  $('#player-detail').hidden = true;
-  renderPlayers();
-  $('#players').hidden = false;
-});
-$('#player-list').addEventListener('click', function(ev){
-  var del = ev.target.closest('[data-pdel]');
-  if(del){
-    var dn = del.dataset.pdel;
-    if(!confirm('删除玩家「'+dn+'」的档案？（历史记录仍会保留）')) return;
-    saveFriends(loadFriends().filter(function(x){ return x !== dn; }));
-    renderFriends();
-    renderPlayers();
-    return;
-  }
-  var c = ev.target.closest('[data-pname]');
-  if(!c) return;
-  renderPlayerDetail(c.dataset.pname);
-  $('#players').hidden = true;
-  $('#player-detail').hidden = false;
-});
-function addPlayerFromInput(){
-  var inp = $('#add-player-input');
-  var n = inp.value.trim();
-  if(!n) return;
-  addFriends([n.slice(0,8)]);
-  inp.value = '';
-  renderFriends();
-  renderPlayers();
-}
-$('#add-player-btn').addEventListener('click', addPlayerFromInput);
-$('#add-player-input').addEventListener('keydown', function(e){
-  if(e && e.key === 'Enter') addPlayerFromInput();
-});
-
-/* ---------- 启动 ---------- */
-var savedTheme = null;
-try{ savedTheme = localStorage.getItem(TKEY); }catch(e){}
-applyTheme(savedTheme || 'berry');
-renderNameInputs();
-renderEventRows();
-renderFriends();
-var saved = load();
-if(saved) $('#resume-btn').hidden = false;
-var savedZ8 = loadZ8();
-if(savedZ8) $('#z8-resume-btn').hidden = false;
-
-
-/* ================= 斯诺克 ================= */
-var SN_KEY = 'zhuifen-state-sn-v1';
+/* ============================================================
+   9. 斯诺克（多局制 · 单杆最高分 · 需要斯诺克）
+   ============================================================ */
 var SN_BALLS = [
   {id:'red',    name:'红球',   value:1},
   {id:'yellow', name:'黄球',   value:2},
@@ -1763,507 +1942,1022 @@ var SN_BALLS = [
   {id:'black',  name:'黑球',   value:7}
 ];
 var SN_COLOR_ORDER = ['yellow','green','brown','blue','pink','black'];
-// Display order: red on top, then black/pink/blue, then brown/green/yellow
-var SN_DISPLAY_ROWS = [
-  ['red'],
-  ['black','pink','blue'],
-  ['brown','green','yellow']
-];
-var sn = null;
+var SN_DISPLAY_ROWS = [['red'], ['black','pink','blue'], ['brown','green','yellow']];
+var SN_CLEAR_TOTAL = 27;   // 2+3+4+5+6+7
+var snRace = 1;
 var snFoulMode = false;
 
-function saveSN(){ try{ localStorage.setItem(SN_KEY, JSON.stringify(sn)); }catch(e){} }
-function loadSN(){
-  try{
-    var s = JSON.parse(localStorage.getItem(SN_KEY));
-    if(s && s.players && s.players.length===2 && typeof s.reds==='number') return s;
-  }catch(e){}
-  return null;
+function SN_HIST_EVENTS(){
+  return SN_BALLS.map(function(b){ return {id:b.id, name:b.name}; })
+    .concat([{id:'free', name:'自由球'}, {id:'foul', name:'犯规'}]);
 }
 function snBallById(id){
-  for(var i=0;i<SN_BALLS.length;i++) if(SN_BALLS[i].id===id) return SN_BALLS[i];
+  for(var i = 0; i < SN_BALLS.length; i++) if(SN_BALLS[i].id === id) return SN_BALLS[i];
   return null;
 }
-function snBallByName(name){
-  for(var i=0;i<SN_BALLS.length;i++) if(SN_BALLS[i].name===name) return SN_BALLS[i];
-  return null;
+function snNewPlayer(name){ return {name:name, score:0, stats:{}, frames:0, hb:0, done:[]}; }
+/* 累计总分 = 已结束各局之和 +（本局未结束时）本局分数 */
+function snPoints(p, frameClosed){
+  var t = p.done.reduce(function(a, b){ return a + b; }, 0);
+  return t + (frameClosed ? 0 : p.score);
+}
+function saveSN(){ lsSet(SN_KEY, sn); }
+function loadSN(){
+  var s = lsGet(SN_KEY);
+  if(!(s && s.players && s.players.length === 2 && typeof s.reds === 'number')) return null;
+  // 从旧版单局结构升级
+  s.players.forEach(function(p){
+    if(!p.stats) p.stats = {};
+    if(p.frames == null) p.frames = 0;
+    if(p.hb == null) p.hb = 0;
+    if(!p.done) p.done = [];
+  });
+  if(!s.race) s.race = 1;
+  if(!s.frame) s.frame = 1;
+  if(s.brk == null) s.brk = 0;
+  if(s.first == null) s.first = 0;
+  if(!s.log) s.log = [];
+  if(s.matchOver == null) s.matchOver = false;
+  // 旧版存档没有 done[]：如果那一局已经打完了，补成「已结束的第 1 局」，
+  // 否则 snPoints() 会把整局比分算成 0 分
+  if(s.over && !s.players[0].done.length && !s.players[1].done.length){
+    var a = s.players[0], b = s.players[1];
+    a.done.push(a.score); b.done.push(b.score);
+    if(a.score > b.score) a.frames = 1;
+    else if(b.score > a.score) b.frames = 1;
+    s.matchOver = true;
+  }
+  return s;
+}
+function snHasProgress(s){
+  if(!s) return false;
+  if(s.log && s.log.length) return true;
+  return s.players.some(function(p){ return p.frames || p.done.length || p.score; });
+}
+function snRecord(s, endTs){
+  var players = s.players.map(function(p){
+    return {name:p.name, score:snPoints(p, s.over), frames:p.frames, hb:p.hb, stats:p.stats};
+  });
+  return {
+    id: Date.now(),
+    start: s.start || Date.now(),
+    end: endTs || Date.now(),
+    mode: '斯诺克', unit: '分',
+    race: s.race || 1,
+    rounds: Math.max(s.players[0].done.length, s.players[1].done.length) || 1,
+    players: players,
+    events: SN_HIST_EVENTS()
+  };
+}
+function pushSNHistory(){
+  if(!snHasProgress(sn)) return false;
+  addHist(snRecord(sn));
+  return true;
 }
 
+/* ---------- 台面剩余分 / 需要斯诺克 ---------- */
 function calcMaxBreak(){
   if(!sn) return 0;
-  var CLEAR_TOTAL = 27; // 2+3+4+5+6+7
   if(sn.phase === 'clear'){
-    // Sum remaining clear colors from current index
     var total = 0;
-    for(var i=sn.clearIndex;i<SN_COLOR_ORDER.length;i++){
-      total += snBallById(SN_COLOR_ORDER[i]).value;
-    }
+    for(var i = sn.clearIndex; i < SN_COLOR_ORDER.length; i++) total += snBallById(SN_COLOR_ORDER[i]).value;
     return total;
   }
-  if(sn.phase === 'color'){
-    // A color can still be potted (respots): max = black(7)
-    // Then remaining reds (each + black) + clear
-    return 7 + sn.reds * 8 + CLEAR_TOTAL;
-  }
-  // Red phase: remaining reds (each + black) + clear
-  return sn.reds * 8 + CLEAR_TOTAL;
+  if(sn.phase === 'color') return 7 + sn.reds * 8 + SN_CLEAR_TOTAL;
+  return sn.reds * 8 + SN_CLEAR_TOTAL;
 }
-
+function snookersNeeded(){
+  if(!sn || sn.over) return null;
+  var a = sn.players[0].score, b = sn.players[1].score;
+  var deficit = Math.abs(a - b);
+  var remain = calcMaxBreak();
+  if(deficit <= remain) return null;
+  var trailer = a < b ? sn.players[0] : sn.players[1];
+  return {name: trailer.name, n: Math.floor((deficit - remain) / 4) + 1};
+}
 function snPhaseLabel(){
-  if(sn.over) return '比赛结束';
+  if(sn.matchOver) return '比赛结束';
+  if(sn.over) return '本局结束';
   if(sn.phase === 'red') return '红球阶段 · 剩余 ' + sn.reds + ' 红';
   if(sn.phase === 'color'){
     if(sn.reds > 0) return '彩球阶段 · 选择彩球（复位）';
     return '最后一颗彩球 · 打完进入清彩';
   }
   if(sn.phase === 'clear'){
-    if(sn.clearIndex >= SN_COLOR_ORDER.length) return '比赛结束';
-    var cid = SN_COLOR_ORDER[sn.clearIndex];
-    return '清彩阶段 · 待打 ' + snBallById(cid).name;
+    if(sn.clearIndex >= SN_COLOR_ORDER.length) return '本局结束';
+    return '清彩阶段 · 待打 ' + snBallById(SN_COLOR_ORDER[sn.clearIndex]).name;
   }
   return '局中';
 }
+function snFreeValue(){
+  if(!sn || sn.over) return 0;
+  if(sn.phase === 'red') return 1;
+  if(sn.phase === 'clear' && sn.clearIndex < SN_COLOR_ORDER.length) return snBallById(SN_COLOR_ORDER[sn.clearIndex]).value;
+  return 0;   // 彩球阶段没有「自由球」这一说
+}
+function snCanPot(ballId){
+  if(!sn || sn.over) return false;
+  if(sn.phase === 'red') return ballId === 'red' && sn.reds > 0;
+  if(sn.phase === 'color') return ballId !== 'red' || sn.reds > 0;   // 允许一杆进两颗红球
+  if(sn.phase === 'clear') return ballId === SN_COLOR_ORDER[sn.clearIndex];
+  return false;
+}
 
+/* ---------- 渲染 ---------- */
 function renderSN(){
   if(!sn) return;
 
-  // Player cards
-  var ch = '';
-  for(var i=0;i<sn.players.length;i++){
-    var p = sn.players[i];
-    var cls = 'sn-card' + (sn.turn === i ? ' active' : '');
-    ch += '<div class="'+cls+'" data-snplayer="'+i+'">'
-      + '<div class="sname" data-snplayer="'+i+'">'+esc(p.name)+'</div>'
-      + '<div class="sscore'+(p.score<0?' neg':'')+'" data-snscore="'+i+'">'+p.score+'</div>'
+  $('#sn-cards').innerHTML = sn.players.map(function(p, i){
+    var active = (sn.turn === i && !sn.over);
+    return '<div class="sn-card' + (active ? ' active' : '') + '" data-snplayer="' + i + '">'
+      + '<div class="sname" data-snplayer="' + i + '">' + esc(p.name) + (sn.race > 1 ? ' · ' + p.frames + '局' : '') + '</div>'
+      + '<div class="sscore' + (p.score < 0 ? ' neg' : '') + '" data-snscore="' + i + '">' + p.score + '</div>'
+      + '<div class="sbrk">' + (active && sn.brk > 0 ? '本杆 ' + sn.brk : '') + '</div>'
+      + '<div class="shb">' + (p.hb ? '单杆最高 ' + p.hb : '') + '</div>'
       + '</div>';
-  }
-  $('#sn-cards').innerHTML = ch;
+  }).join('');
 
-  // Info
   $('#sn-round-label').textContent = snPhaseLabel();
-  $('#sn-max-label').textContent = '台面最高 ' + calcMaxBreak();
-  var diff = Math.abs(sn.players[0].score - sn.players[1].score);
-  $('#sn-diff-label').textContent = '分差 ' + diff;
+  $('#sn-end-btn').textContent = sn.over ? '结果' : '结束';
+  $('#sn-frame-label').textContent = sn.race > 1
+    ? ('第 ' + sn.frame + ' 局 · 抢 ' + sn.race + ' · ' + sn.players[0].frames + ':' + sn.players[1].frames)
+    : '单局赛';
+  $('#sn-max-label').textContent = '台面剩余 ' + calcMaxBreak();
+  $('#sn-diff-label').textContent = '分差 ' + Math.abs(sn.players[0].score - sn.players[1].score);
 
-  // Balls (1-3-3 layout) - text style, no 3D
-  var bh = '';
-  for(var r=0;r<SN_DISPLAY_ROWS.length;r++){
-    var row = SN_DISPLAY_ROWS[r];
-    var cols = row.length;
-    bh += '<div class="sn-ball-row r'+cols+'">';
-    for(var c=0;c<row.length;c++){
-      var b = snBallById(row[c]);
-      var canUse = snCanPot(b.id);
-      var cls2 = 'sn-ball '+b.id + (canUse ? '' : ' disabled') + (cols===1 ? ' big' : '');
-      var label = b.name;
-      if(b.id === 'red'){
-        label = b.name + ' <span class="bcount">×'+sn.reds+'</span>';
-      }
-      bh += '<button class="'+cls2+'" data-ball="'+b.id+'"'+(canUse?'':' disabled')+'>'
-        + '<span>'+label+'</span>'
-        + '<span class="bv">+'+b.value+'</span></button>';
-    }
-    bh += '</div>';
+  var snk = snookersNeeded();
+  var warn = $('#sn-snk-label');
+  if(snk){
+    warn.hidden = false;
+    warn.textContent = snk.name + ' 落后分数已超过台面剩余分，需要 ' + snk.n + ' 个斯诺克';
+  }else{
+    warn.hidden = true;
   }
+
+  var bh = '';
+  SN_DISPLAY_ROWS.forEach(function(row){
+    bh += '<div class="sn-ball-row r' + row.length + '">';
+    row.forEach(function(id){
+      var b = snBallById(id);
+      var canUse = snFoulMode ? true : snCanPot(b.id);
+      var cls = 'sn-ball ' + b.id + (canUse ? '' : ' disabled') + (row.length === 1 ? ' big' : '');
+      var label = (b.id === 'red') ? (b.name + ' <span class="bcount">×' + sn.reds + '</span>') : b.name;
+      var val = snFoulMode ? Math.max(4, b.value) : b.value;
+      bh += '<button class="' + cls + '" data-ball="' + b.id + '"' + (canUse ? '' : ' disabled') + '>'
+        + '<span>' + label + '</span><span class="bv">+' + val + '</span></button>';
+    });
+    bh += '</div>';
+  });
   $('#sn-balls').innerHTML = bh;
 
-  // Foul picker
   var picker = document.getElementById('sn-foul-picker');
+  if(picker) picker.remove();
   if(snFoulMode){
-    $('#sn-foul-btn').textContent = '选择罚分球...';
+    $('#sn-foul-btn').textContent = '取消犯规';
     $('#sn-foul-btn').classList.add('on');
-    var fh = '<div class="sn-foul-picker" id="sn-foul-picker">';
-    for(var i=0;i<SN_BALLS.length;i++){
-      var b = SN_BALLS[i];
-      var val = Math.max(4, b.value);
-      fh += '<button class="sn-ball '+b.id+'" data-foul="'+b.id+'"><span>'+b.name+'</span><span class="bv">+'+val+'</span></button>';
-    }
-    fh += '<button class="sn-ball" data-foul="miss" style="color:var(--danger)"><span>空杆</span><span class="bv">+4</span></button>';
-    fh += '<button class="cancel" id="sn-foul-cancel">取消</button></div>';
-    if(picker) picker.remove();
-    $('#sn-balls').insertAdjacentHTML('afterend', fh);
+    $('#sn-balls').insertAdjacentHTML('beforebegin',
+      '<div class="sn-foul-hint" id="sn-foul-picker">点上方球面 = 犯规罚分（不足 4 分按 4 分算），或点这里选<button class="sn-ball" data-foul="miss" style="display:inline-flex;padding:2px 10px;margin-left:6px;color:var(--danger)"><span>空杆 +4</span></button></div>');
   }else{
-    if(picker) picker.remove();
     $('#sn-foul-btn').textContent = '犯规罚分';
     $('#sn-foul-btn').classList.remove('on');
   }
 
-  // Log
+  var fv = snFreeValue();
+  var fb = $('#sn-free-btn');
+  fb.textContent = fv ? ('自由球 +' + fv) : '自由球';
+  fb.classList.toggle('disabled', !fv || snFoulMode);
+  fb.disabled = (!fv || snFoulMode);
+
   var lh = '';
-  for(var i=sn.log.length-1; i>=0 && i>=sn.log.length-30; i--){
-    var e = sn.log[i];
-    var txt;
-    if(e.foul){
-      txt = '<b>'+esc(e.pname)+'</b> 犯规 罚'+e.value+'分 → '+esc(e.tname);
-    }else{
-      txt = '<b>'+esc(e.pname)+'</b> '+esc(e.ball)+' +'+e.value;
-    }
-    lh += '<div>'+txt+' · '+e.time+'</div>';
+  for(var i = sn.log.length - 1; i >= 0 && i >= sn.log.length - 30; i--){
+    var e = sn.log[i], txt;
+    if(e.type === 'turn')          txt = '— ' + esc(e.pname) + ' 上台 —';
+    else if(e.type === 'endframe') txt = '<b>本局结束</b> ' + esc(e.text || '');
+    else if(e.foul)          txt = '<b>' + esc(e.pname) + '</b> 犯规（' + esc(e.ball) + '） 罚 ' + e.value + ' 分 → ' + esc(e.tname);
+    else                     txt = '<b>' + esc(e.pname) + '</b> ' + esc(e.ball) + ' +' + e.value;
+    lh += '<div>' + txt + ' · ' + esc(e.time) + '</div>';
   }
   $('#sn-log').innerHTML = lh;
-  $('#sn-undo-btn').classList.toggle('disabled', sn.log.length===0);
+  $('#sn-undo-btn').classList.toggle('disabled', !snCanUndo());
+}
+function snFlash(i){
+  var el = document.querySelector('[data-snscore="' + i + '"]');
+  if(!el) return;
+  el.classList.remove('flash');
+  void el.offsetWidth;
+  el.classList.add('flash');
+}
+function snSnap(){
+  return {
+    players: clone(sn.players), reds: sn.reds, turn: sn.turn, phase: sn.phase,
+    clearIndex: sn.clearIndex, brk: sn.brk, over: sn.over, matchOver: sn.matchOver, frame: sn.frame
+  };
+}
+function snRestore(s){
+  sn.players = s.players; sn.reds = s.reds; sn.turn = s.turn; sn.phase = s.phase;
+  sn.clearIndex = s.clearIndex; sn.brk = s.brk; sn.over = s.over;
+  sn.matchOver = s.matchOver; sn.frame = s.frame;
 }
 
-
+/* ---------- 换手 ---------- */
+/* 交接球权时的球阶段：红球还在 → 下一杆打红球；红球打完了 → 进入清彩（从黄球起） */
+function snPhaseAfterHandover(){
+  if(sn.phase !== 'color') return;
+  if(sn.reds > 0){ sn.phase = 'red'; }
+  else { sn.phase = 'clear'; sn.clearIndex = 0; }
+}
 function snSwitchTurn(newTurn){
   if(sn.over || sn.turn === newTurn) return;
+  // 换手也记一条日志（带快照）：误触之后可以撤销，不会把「还欠一颗彩球」的状态弄丢
+  sn.log.push({type:'turn', p:newTurn, pname:sn.players[newTurn].name, time:now(), ts:Date.now(), snap:snSnap()});
+  trimLog(sn.log);
   sn.turn = newTurn;
-  // On turn change, reset to red phase if reds remain
-  if(sn.reds > 0 && sn.phase === 'color'){
-    sn.phase = 'red';
-  }
+  sn.brk = 0;
+  snPhaseAfterHandover();
   saveSN();
   renderSN();
 }
 
-function snCanPot(ballId){
-  if(!sn || sn.over) return false;
-  if(sn.phase === 'red'){
-    return ballId === 'red' && sn.reds > 0;
-  }
-  if(sn.phase === 'color'){
-    // Any color ball (not red) - they all reset
-    return ballId !== 'red';
-  }
-  if(sn.phase === 'clear'){
-    // Only the next color in order
-    return ballId === SN_COLOR_ORDER[sn.clearIndex];
-  }
-  return false;
+/* ---------- 进球 ---------- */
+function snScore(p, v, key, ballName, snap){
+  p.score += v;
+  p.stats[key] = (p.stats[key] || 0) + 1;
+  sn.brk += v;
+  if(sn.brk > p.hb) p.hb = sn.brk;
+  sn.log.push({p:sn.turn, pname:p.name, ball:ballName, value:v, time:now(), ts:Date.now(), foul:false, snap:snap});
+  trimLog(sn.log);
 }
 
 function snPotBall(ballId){
-  if(!sn || sn.over) return;
-  if(snFoulMode) return;
+  if(!sn || sn.over || snFoulMode) return;
   if(!snCanPot(ballId)) return;
-
   var ball = snBallById(ballId);
   if(!ball) return;
 
   var p = sn.players[sn.turn];
-  p.score += ball.value;
-  if(!p.stats[ballId]) p.stats[ballId] = 0;
-  p.stats[ballId]++;
+  snScore(p, ball.value, ballId, ball.name, snSnap());
 
-  var t = new Date();
-  sn.log.push({
-    p: sn.turn, pname: p.name,
-    ballId: ballId, ball: ball.name, value: ball.value,
-    time: t.getHours().toString().padStart(2,'0')+':'+t.getMinutes().toString().padStart(2,'0'),
-    foul: false,
-    phase: sn.phase, reds: sn.reds, clearIndex: sn.clearIndex
-  });
-
-  // Update phase
   if(sn.phase === 'red'){
     sn.reds--;
     sn.phase = 'color';
   }else if(sn.phase === 'color'){
-    // Color resets (stays on table)
-    if(sn.reds > 0){
+    if(ballId === 'red'){
+      sn.reds--;                       // 一杆多颗红球，仍然欠一颗彩球
+    }else if(sn.reds > 0){
       sn.phase = 'red';
     }else{
-      // Last red was already potted, this is the final color -> enter clear phase
       sn.phase = 'clear';
       sn.clearIndex = 0;
     }
   }else if(sn.phase === 'clear'){
-    // Color is removed, move to next
     sn.clearIndex++;
-    if(sn.clearIndex >= SN_COLOR_ORDER.length){
-      // Frame over
-      sn.over = true;
-      saveSN();
-      renderSN();
-      showSNWin();
-      return;
-    }
   }
-
   saveSN();
   renderSN();
-  snFlashScore();
+  snFlash(sn.turn);
+  if(sn.phase === 'clear' && sn.clearIndex >= SN_COLOR_ORDER.length) snEndFrame('清台完成');
 }
 
-function snFoul(ballId){
-  if(!sn || sn.over) return;
-  if(!snFoulMode) return;
+/* ---------- 自由球 ---------- */
+$('#sn-free-btn').addEventListener('click', function(){
+  if(!sn || sn.over || snFoulMode) return;
+  var v = snFreeValue();
+  if(!v) return;
+  var p = sn.players[sn.turn];
+  snScore(p, v, 'free', '自由球', snSnap());
+  if(sn.phase === 'red') sn.phase = 'color';   // 清彩阶段的自由球：待打的球不变
+  saveSN();
+  renderSN();
+  snFlash(sn.turn);
+});
 
+/* ---------- 犯规 ---------- */
+function snFoul(ballId){
+  if(!sn || sn.over || !snFoulMode) return;
   var penalty, foulName;
-  if(ballId === 'miss'){
-    penalty = 4;
-    foulName = '空杆';
-  }else{
+  if(ballId === 'miss'){ penalty = 4; foulName = '空杆'; }
+  else{
     var ball = snBallById(ballId);
     if(!ball) return;
     penalty = Math.max(4, ball.value);
     foulName = ball.name;
   }
-
-  var p = sn.players[sn.turn];
-  var op = sn.players[1 - sn.turn];
+  var snap = snSnap();
+  var p = sn.players[sn.turn], op = sn.players[1 - sn.turn];
   op.score += penalty;
-  if(!p.stats.foul) p.stats.foul = 0;
-  p.stats.foul++;
-
-  var t = new Date();
-  sn.log.push({
-    p: sn.turn, pname: p.name,
-    value: penalty, tname: op.name,
-    time: t.getHours().toString().padStart(2,'0')+':'+t.getMinutes().toString().padStart(2,'0'),
-    foul: true, ballId: ballId, ball: foulName,
-    phase: sn.phase, reds: sn.reds, clearIndex: sn.clearIndex
-  });
-
-  // Switch turn (resets to red phase if reds remain)
+  p.stats.foul = (p.stats.foul || 0) + 1;
+  sn.log.push({p:sn.turn, pname:p.name, tname:op.name, ball:foulName, value:penalty,
+               time:now(), ts:Date.now(), foul:true, snap:snap});
+  trimLog(sn.log);
   snFoulMode = false;
+  sn.brk = 0;
+  var other = 1 - sn.turn;
+  sn.turn = other;
+  snPhaseAfterHandover();
   saveSN();
   renderSN();
-  snFlashScore();
-  snSwitchTurn(1 - sn.turn);
+  snFlash(other);
 }
-
-function snFlashScore(){
-  var els = document.querySelectorAll('[data-snscore]');
-  if(els[sn.turn]){
-    els[sn.turn].classList.remove('flash');
-    void els[sn.turn].offsetWidth;
-    els[sn.turn].classList.add('flash');
-  }
-}
-
-function showSNWin(){
-  if(sn.players[0].score === sn.players[1].score){
-    var msg = '平局！' + sn.players[0].score + ' : ' + sn.players[1].score;
-    var html = '<div class="mask" id="sn-win-mask"><div class="modal">'
-      + '<h2>🏆 比赛结束</h2>'
-      + '<div style="text-align:center;font-size:20px;font-weight:800;padding:16px 0">'+msg+'</div>'
-      + '<div class="mbtns"><button class="ghost" id="sn-win-undo">撤销</button><button class="cta" id="sn-win-finish">确认</button></div>'
-      + '</div></div>';
-  }else{
-    var winner = sn.players[0].score > sn.players[1].score ? 0 : 1;
-    var loser = 1 - winner;
-    var msg2 = esc(sn.players[winner].name) + ' 获胜！<br>比分 ' + sn.players[winner].score + ' : ' + sn.players[loser].score;
-    var statsW = '', statsL = '';
-    for(var i=0;i<SN_BALLS.length;i++){
-      var b = SN_BALLS[i];
-      var cw = sn.players[winner].stats[b.id] || 0;
-      var cl = sn.players[loser].stats[b.id] || 0;
-      if(cw > 0) statsW += b.name + '×' + cw + ' ';
-      if(cl > 0) statsL += b.name + '×' + cl + ' ';
-    }
-    var fw = sn.players[winner].stats.foul || 0;
-    var fl = sn.players[loser].stats.foul || 0;
-    if(fw > 0) statsW += '犯规×' + fw;
-    if(fl > 0) statsL += '犯规×' + fl;
-    var html = '<div class="mask" id="sn-win-mask"><div class="modal">'
-      + '<h2>🏆 比赛结束</h2>'
-      + '<div style="text-align:center;font-size:20px;font-weight:800;padding:16px 0">'+msg2+'</div>'
-      + '<div class="stats" style="text-align:center;font-size:13px;margin-bottom:10px">'
-      + '<b>'+esc(sn.players[winner].name)+'</b>：'+statsW+'<br>'
-      + '<b>'+esc(sn.players[loser].name)+'</b>：'+statsL
-      + '</div>'
-      + '<div class="mbtns"><button class="ghost" id="sn-win-undo">撤销</button><button class="cta" id="sn-win-finish">确认</button></div>'
-      + '</div></div>';
-  }
-  var old = document.getElementById('sn-win-mask');
-  if(old) old.remove();
-  document.body.insertAdjacentHTML('beforeend', html);
-  $('#sn-win-undo').addEventListener('click', function(){
-    document.getElementById('sn-win-mask').remove();
-    sn.over = false;
-    saveSN();
-    renderSN();
-  });
-  $('#sn-win-finish').addEventListener('click', function(){
-    pushSNHistory();
-    // Reset scores, keep settings
-    var names = sn.players.map(function(p){ return p.name; });
-    sn = {
-      players: names.map(function(n){ return {name:n, score:0, stats:{}}; }),
-      reds: 15, turn: 0, phase: 'red', clearIndex: 0,
-      log: [], start: Date.now(), over: false
-    };
-    snFoulMode = false;
-    saveSN();
-    document.getElementById('sn-win-mask').remove();
-    renderSN();
-  });
-}
-
-function pushSNHistory(){
-  if(!sn) return;
-  var h = [];
-  try{ h = JSON.parse(localStorage.getItem(HKEY)); if(!Array.isArray(h)) h=[]; }catch(e){}
-  var rec = {
-    mode: '斯诺克',
-    date: new Date().toLocaleString('zh-CN'),
-    players: sn.players.map(function(p){ return {name:p.name, score:p.score, stats:JSON.parse(JSON.stringify(p.stats))}; }),
-    rounds: 1,
-    unit: '局'
-  };
-  h.push(rec);
-  try{ localStorage.setItem(HKEY, JSON.stringify(h)); }catch(e){}
-}
-
-// ========== Event listeners ==========
-$('#mode-snooker').addEventListener('click', function(){
-  renderSNNames();
-  renderFriends();
-  $('#home').hidden = true;
-  $('#sn-setup').hidden = false;
-});
-$('#sn-back').addEventListener('click', function(){
-  $('#sn-setup').hidden = true;
-  $('#home').hidden = false;
-});
-
-function renderSNNames(){
-  var box = $('#sn-name-inputs');
-  var old = box.querySelectorAll('input');
-  var vals = [];
-  for(var i=0;i<old.length;i++) vals.push(old[i].value);
-  box.innerHTML = '';
-  for(var j=0;j<2;j++){
-    var inp = document.createElement('input');
-    inp.maxLength = 8;
-    inp.placeholder = '玩家 ' + (j+1) + ' 的名字';
-    inp.value = vals[j] || '';
-    box.appendChild(inp);
-  }
-}
-
-$('#sn-start-btn').addEventListener('click', function(){
-  var inputs = document.querySelectorAll('#sn-name-inputs input');
-  var players = [], names = [];
-  for(var i=0;i<inputs.length;i++){
-    var n = inputs[i].value.trim() || ('玩家'+(i+1));
-    names.push(n);
-    players.push({name:n, score:0, stats:{}});
-  }
-  sn = {
-    players: players,
-    reds: 15,
-    turn: 0,
-    phase: 'red',       // 'red' -> 'color' -> 'clear'
-    clearIndex: 0,
-    log: [],
-    start: Date.now(),
-    over: false
-  };
-  snFoulMode = false;
-  saveSN();
-  showSNGame();
-});
-$('#sn-resume-btn').addEventListener('click', function(){
-  sn = loadSN();
-  if(!sn) return;
-  snFoulMode = false;
-  showSNGame();
-  if(sn.over) showSNWin();
-});
-
-function showSNGame(){
-  $('#home').hidden = true;
-  $('#sn-setup').hidden = true;
-  $('#history').hidden = true;
-  $('#sn-game').hidden = false;
-  keepAwake();
-  renderSN();
-}
-
-// Snooker game click delegation
-$('#sn-game').addEventListener('click', function(ev){
-  // Click player name to switch turn
-  var playerName = ev.target.closest('[data-snplayer]');
-  if(playerName && !snFoulMode){
-    var idx = parseInt(playerName.dataset.snplayer, 10);
-    if(!sn.over && sn.turn !== idx){
-      snSwitchTurn(idx);
-    }
-    return;
-  }
-  // Cancel foul
-  var cancelBtn = ev.target.closest('#sn-foul-cancel');
-  if(cancelBtn){ snFoulMode = false; renderSN(); return; }
-  // Foul picker ball
-  var foulBall = ev.target.closest('[data-foul]');
-  if(foulBall){ snFoul(foulBall.dataset.foul); return; }
-  // Normal ball
-  var b = ev.target.closest('.sn-ball');
-  if(!b || b.disabled) return;
-  var ballId = b.dataset.ball;
-  if(!ballId) return;
-  if(snFoulMode){
-    snFoul(ballId);
-  }else{
-    snPotBall(ballId);
-  }
-});
-
-// Foul button toggle
 $('#sn-foul-btn').addEventListener('click', function(){
   if(!sn || sn.over) return;
   snFoulMode = !snFoulMode;
   renderSN();
 });
 
-// Undo
+/* ---------- 撤销 ---------- */
+function snCanUndo(){
+  if(!sn || !sn.log.length) return false;
+  var e = sn.log[sn.log.length - 1];
+  // 老版本的条目没有快照，但记了 value/ballId/phase/reds/clearIndex，够反算
+  return !!(e.snap || (e.value != null && sn.players[e.p]));
+}
 $('#sn-undo-btn').addEventListener('click', function(){
-  if(!sn.log.length) return;
+  if(!sn || !sn.log.length) return;
+  if(!snCanUndo()){
+    uiAlert('这一条是上个版本记下的，升级后无法精确回退。\n本局升级之后的操作都可以正常撤销。', '无法撤销');
+    return;
+  }
   var e = sn.log.pop();
-  var p = sn.players[e.p];
-  if(e.foul){
-    var op = sn.players[1 - e.p];
-    op.score -= e.value;
-    if(p.stats.foul) p.stats.foul--;
-    sn.turn = 1 - sn.turn;
+  if(e.snap){
+    snRestore(e.snap);
   }else{
-    p.score -= e.value;
-    if(p.stats[e.ballId]) p.stats[e.ballId]--;
-    // Restore state
-    sn.phase = e.phase;
-    sn.reds = e.reds;
-    sn.clearIndex = e.clearIndex;
+    // 升级前留下的日志：按旧版的字段反算
+    var lp = sn.players[e.p];
+    if(e.foul){
+      var lop = sn.players[1 - e.p];
+      lop.score -= e.value;
+      if(lp.stats.foul) lp.stats.foul--;
+      sn.turn = e.p;
+    }else{
+      lp.score -= e.value;
+      if(e.ballId && lp.stats[e.ballId]) lp.stats[e.ballId]--;
+      if(e.phase != null)      sn.phase = e.phase;
+      if(e.reds != null)       sn.reds = e.reds;
+      if(e.clearIndex != null) sn.clearIndex = e.clearIndex;
+    }
+    sn.brk = 0;
     sn.over = false;
+    sn.matchOver = false;
   }
   snFoulMode = false;
   saveSN();
+  hideAllMasks();
   renderSN();
-  var wm = document.getElementById('sn-win-mask');
-  if(wm && !sn.over) wm.remove();
+  buzz();
 });
 
-// End game
-$('#sn-end-btn').addEventListener('click', function(){
-  if(!sn) return;
-  snFoulMode = false;
+/* ---------- 一局结束 ---------- */
+function snEndFrame(reason){
+  if(!sn || sn.over) return;
+  var a = sn.players[0], b = sn.players[1];
+  a.done.push(a.score);
+  b.done.push(b.score);
+  var winner = -1;
+  if(a.score > b.score){ a.frames++; winner = 0; }
+  else if(b.score > a.score){ b.frames++; winner = 1; }
   sn.over = true;
+  sn.brk = 0;
+  if(a.frames >= sn.race || b.frames >= sn.race) sn.matchOver = true;
   saveSN();
   renderSN();
-  showSNWin();
-});
-$('#sn-home-btn').addEventListener('click', function(){
+  showSNEnd(reason, winner);
+}
+function showSNEnd(reason, winner){
+  var a = sn.players[0], b = sn.players[1];
+  var title = sn.matchOver ? '🏆 比赛结束' : '🏆 本局结束';
+  $('#sn-end-title').textContent = title;
+  var head;
+  if(winner < 0) head = '本局平局 ' + a.score + ' : ' + b.score;
+  else head = esc(sn.players[winner].name) + ' 拿下本局 · ' + Math.max(a.score, b.score) + ' : ' + Math.min(a.score, b.score);
+  var rows = sn.players.map(function(p){
+    var parts = [];
+    SN_BALLS.forEach(function(bl){ if(p.stats[bl.id]) parts.push(bl.name + '×' + p.stats[bl.id]); });
+    if(p.stats.free) parts.push('自由球×' + p.stats.free);
+    if(p.stats.foul) parts.push('犯规×' + p.stats.foul);
+    if(p.hb) parts.push('单杆最高 ' + p.hb);
+    return '<div class="rank-row"><span>' + esc(p.name)
+      + '<div class="stats">' + esc(parts.join(' · ')) + '</div></span>'
+      + '<span class="rs">' + (sn.race > 1 ? p.frames + ' 局' : p.score + ' 分') + '</span></div>';
+  }).join('');
+  if(sn.race > 1) rows = '<div class="pay-title">— 本场累计 —</div>' + rows;
+  $('#sn-end-detail').innerHTML =
+    '<div class="dlg-msg">' + head + (reason ? '<br><span style="font-size:13px;opacity:.7">' + esc(reason) + '</span>' : '') + '</div>'
+    + rows
+    + (sn.race > 1 ? '<div class="pay-title">总分 ' + snPoints(a, sn.over) + ' : ' + snPoints(b, sn.over) + '</div>' : '');
+  $('#sn-end-next').textContent = sn.matchOver ? '结束比赛' : '下一局';
+  if(curMask !== 'sn-end-mask') nav.openMask('sn-end-mask');
+}
+function snReopenEnd(){
+  var a = sn.players[0].score, b = sn.players[1].score;
+  showSNEnd('', a > b ? 0 : (b > a ? 1 : -1));
+}
+$('#sn-end-btn').addEventListener('click', function(){
   if(!sn) return;
-  if(!confirm('返回首页？当前对局将保存到历史记录。')) return;
-  pushSNHistory();
-  sn = null;
+  if(sn.over){ snReopenEnd(); return; }       // 已结束：把结果弹层重新叫出来
+  uiConfirm('结束本局？当前比分将计入局分。', {ok:'结束本局', danger:true}).then(function(ok){
+    if(!ok) return;
+    sn.log.push({type:'endframe', text:'手动结束', time:now(), ts:Date.now(), snap:snSnap()});
+    trimLog(sn.log);
+    snEndFrame('手动结束');
+  });
+});
+$('#sn-end-undo').addEventListener('click', function(){
+  nav.back();
+  $('#sn-undo-btn').click();
+});
+$('#sn-end-share').addEventListener('click', function(){ if(sn) shareRecord(snRecord(sn)); });
+$('#sn-end-next').addEventListener('click', function(){
+  nav.back();
+  if(sn.matchOver){
+    pushSNHistory();
+    var names = sn.players.map(function(p){ return p.name; });
+    sn = snNewMatch(names, sn.race);
+    saveSN();
+    renderSN();
+  }else{
+    snNextFrame();
+  }
+});
+$('#sn-end-mask').addEventListener('click', function(e){ if(e.target === this) nav.back(); });
+
+function snNewMatch(names, race){
+  return {
+    players: names.map(snNewPlayer),
+    race: race, frame: 1, reds: 15, turn: 0, first: 0,
+    phase: 'red', clearIndex: 0, brk: 0,
+    log: [], start: Date.now(), over: false, matchOver: false
+  };
+}
+function snNextFrame(){
+  sn.frame++;
+  sn.first = 1 - sn.first;
+  sn.turn = sn.first;
+  sn.reds = 15;
+  sn.phase = 'red';
+  sn.clearIndex = 0;
+  sn.brk = 0;
+  sn.over = false;
+  sn.log = [];
+  sn.players.forEach(function(p){ p.score = 0; });
   snFoulMode = false;
-  localStorage.removeItem(SN_KEY);
-  $('#sn-game').hidden = true;
-  $('#sn-setup').hidden = true;
-  $('#home').hidden = false;
+  saveSN();
+  renderSN();
+}
+
+/* ---------- 设置页 / 导航 ---------- */
+$('#mode-snooker').addEventListener('click', function(){ nav.go('sn-setup'); });
+$('#sn-back').addEventListener('click', function(){ nav.back(); });
+$('#sn-home-btn').addEventListener('click', function(){ nav.go('home'); });
+
+function renderSNNames(){
+  var box = $('#sn-name-inputs');
+  var vals = $$('#sn-name-inputs input').map(function(i){ return i.value; });
+  box.innerHTML = '';
+  for(var j = 0; j < 2; j++){
+    var inp = document.createElement('input');
+    inp.maxLength = 8;
+    inp.placeholder = '玩家 ' + (j + 1) + ' 的名字';
+    inp.value = vals[j] || config.snnames[j] || '';
+    box.appendChild(inp);
+  }
+}
+function syncSNRaceChips(){
+  snRace = config.snrace || 1;
+  $('#sn-race-input').value = snRace;
+  $$('#sn-race-chips .race-chip').forEach(function(c){
+    c.classList.toggle('active', parseInt(c.dataset.race, 10) === snRace);
+  });
+}
+$('#sn-race-chips').addEventListener('click', function(ev){
+  var c = ev.target.closest('[data-race]');
+  if(!c) return;
+  snRace = parseInt(c.dataset.race, 10);
+  $('#sn-race-input').value = snRace;
+  $$('#sn-race-chips .race-chip').forEach(function(x){ x.classList.toggle('active', x === c); });
+});
+$('#sn-race-input').addEventListener('input', function(){
+  var v = parseInt($('#sn-race-input').value, 10);
+  if(!isNaN(v) && v > 0 && v <= 35){
+    snRace = v;
+    $$('#sn-race-chips .race-chip').forEach(function(x){
+      x.classList.toggle('active', parseInt(x.dataset.race, 10) === snRace);
+    });
+  }
+});
+$('#sn-start-btn').addEventListener('click', function(){
+  var names = $$('#sn-name-inputs input').map(function(inp, i){
+    return inp.value.trim() || ('玩家' + (i + 1));
+  });
+  var rv = parseInt($('#sn-race-input').value, 10);
+  if(!isNaN(rv) && rv > 0 && rv <= 35) snRace = rv;
+  var prev = loadSN();
+  if(snHasProgress(prev)) addHist(snRecord(prev, lastActionTs(prev)));
+  config.snnames = names;
+  config.snrace = snRace;
+  saveConfig();
+  addFriends(names);
+  sn = snNewMatch(names, snRace);
+  snFoulMode = false;
+  saveSN();
+  nav.go('sn-game');
+});
+$('#sn-resume-btn').addEventListener('click', function(){
+  sn = loadSN();
+  if(!sn) return;
+  snFoulMode = false;
+  nav.go('sn-game');
+  if(sn.over) showSNEnd('', sn.players[0].score > sn.players[1].score ? 0 : (sn.players[1].score > sn.players[0].score ? 1 : -1));
 });
 
-// Check for resume
+/* ---------- 台面点击 ---------- */
+$('#sn-game').addEventListener('click', function(ev){
+  var foulBall = ev.target.closest('[data-foul]');
+  if(foulBall){ snFoul(foulBall.dataset.foul); return; }
+
+  var b = ev.target.closest('.sn-ball');
+  if(b && b.dataset.ball){
+    if(b.disabled) return;
+    if(snFoulMode) snFoul(b.dataset.ball);
+    else snPotBall(b.dataset.ball);
+    return;
+  }
+  var pl = ev.target.closest('[data-snplayer]');
+  if(pl && !snFoulMode && sn && !sn.over){
+    var idx = parseInt(pl.dataset.snplayer, 10);
+    if(sn.turn !== idx) snSwitchTurn(idx);
+  }
+});
+
+/* ============================================================
+   10. 历史记录 + 备份导出 / 导入
+   ============================================================ */
+function histStatParts(rec, p){
+  var parts = [];
+  (rec.events || []).forEach(function(ev){
+    var c = (p.stats && p.stats[ev.id]) || 0;
+    if(c > 0) parts.push(esc(ev.name) + '×' + c);
+  });
+  if(p.hb) parts.push('单杆最高 ' + p.hb);
+  return parts.join(' · ') || '—';
+}
+function histScoreText(rec, p){
+  if(p.frames != null && (rec.race || 1) > 1) return p.frames + ' 局 · ' + p.score + ' 分';
+  return p.score + ' ' + (rec.unit || '分');
+}
+function renderHist(){
+  var h = loadHist();
+  var box = $('#hist-list');
+  if(!h.length){
+    box.innerHTML = '<div class="hist-empty">暂无历史记录<br>结束一局对局后会自动保存在这里</div>';
+    return;
+  }
+  var medals = ['🥇','🥈','🥉'];
+  box.innerHTML = h.map(function(rec){
+    var head = '【' + esc(rec.mode || '追分') + '】' + fmtDate(rec.start) + ' – ' + fmtTime(rec.end)
+      + ' · ' + rec.players.length + '人'
+      + ((rec.rounds != null) ? ' · 共' + rec.rounds + '局' : '')
+      + ' · 时长约' + durStr(rec);
+    var idx = rec.players.map(function(p, i){ return i; });
+    idx.sort(function(a, b){
+      var pa = rec.players[a], pb = rec.players[b];
+      if(pa.frames != null && pb.frames != null && pa.frames !== pb.frames) return pb.frames - pa.frames;
+      return pb.score - pa.score;
+    });
+    var rows = idx.map(function(pi, r){
+      var p = rec.players[pi];
+      return '<div class="hrec-p"><span>' + (medals[r] || (r + 1) + '.') + ' ' + esc(p.name)
+        + '<span class="hrec-stats">' + histStatParts(rec, p) + '</span></span>'
+        + '<span class="hrec-score">' + histScoreText(rec, p) + '</span></div>';
+    }).join('');
+    return '<div class="hrec"><div class="hrec-head"><span>' + head + '</span>'
+      + '<span class="hrec-btns">'
+      + '<button class="hrec-act" data-share="' + esc(rec.id) + '">存图</button>'
+      + '<button class="hrec-act warn" data-del="' + esc(rec.id) + '">删除</button>'
+      + '</span></div>' + rows + '</div>';
+  }).join('');
+}
+$('#hist-back').addEventListener('click', function(){ nav.back(); });
+$('#history-btn').addEventListener('click', function(){ nav.go('history'); });
+$('#hist-clear').addEventListener('click', function(){
+  if(!loadHist().length) return;
+  uiConfirm('清空全部历史记录？此操作不可恢复，建议先导出备份。', {ok:'清空', danger:true}).then(function(ok){
+    if(!ok) return;
+    lsDel(HKEY);
+    renderHist();
+  });
+});
+$('#hist-list').addEventListener('click', function(ev){
+  var sh = ev.target.closest('[data-share]');
+  if(sh){
+    var rec = loadHist().filter(function(r){ return String(r.id) === sh.dataset.share; })[0];
+    if(rec) shareRecord(rec);
+    return;
+  }
+  var b = ev.target.closest('[data-del]');
+  if(!b) return;
+  var id = b.dataset.del;
+  uiConfirm('删除这条记录？', {ok:'删除', danger:true}).then(function(ok){
+    if(!ok) return;
+    saveHist(loadHist().filter(function(r){ return String(r.id) !== id; }));
+    renderHist();
+  });
+});
+
+/* ---------- 导出 / 导入 ---------- */
+$('#hist-export').addEventListener('click', function(){
+  var data = {
+    app: 'zhuifen-scorer', version: 2, exportedAt: Date.now(),
+    history: loadHist(), friends: loadFriends(), config: lsGet(CFG),
+    theme: document.body.dataset.theme
+  };
+  var blob = new Blob([JSON.stringify(data, null, 2)], {type:'application/json'});
+  var d = new Date();
+  downloadBlob(blob, '台球记分备份-' + d.getFullYear() + pad(d.getMonth() + 1) + pad(d.getDate()) + '.json');
+});
+$('#hist-import').addEventListener('click', function(){ $('#hist-file').click(); });
+$('#hist-file').addEventListener('change', function(){
+  var f = this.files && this.files[0];
+  this.value = '';
+  if(!f) return;
+  var reader = new FileReader();
+  reader.onload = function(){
+    var data;
+    try{ data = JSON.parse(reader.result); }catch(e){ uiAlert('文件读不出来，可能不是备份文件'); return; }
+    if(!data || data.app !== 'zhuifen-scorer' || !data.history){ uiAlert('这不是本应用导出的备份文件'); return; }
+    var incoming = data.history.length;
+    uiConfirm('备份里有 ' + incoming + ' 条对局记录。\n合并到现有记录（重复的会跳过）？',
+              {ok:'合并导入', cancel:'取消'}).then(function(ok){
+      if(!ok) return;
+      var cur = loadHist();
+      var seen = {};
+      cur.forEach(function(r){ seen[String(r.id)] = true; });
+      var added = 0;
+      data.history.forEach(function(r){
+        if(r && r.id != null && !seen[String(r.id)]){ cur.push(r); seen[String(r.id)] = true; added++; }
+      });
+      cur.sort(function(a, b){ return (b.start || 0) - (a.start || 0); });
+      var wanted = cur.length;
+      saveHist(cur);
+      var kept = loadHist().length;
+      if(data.friends && data.friends.length) addFriends(data.friends);
+      renderFriends();
+      renderHist();
+      uiAlert('导入完成，新增 ' + added + ' 条记录。'
+        + (kept < wanted ? '\n（历史最多保留 200 条，最早的 ' + (wanted - kept) + ' 条已被裁掉）' : ''));
+    });
+  };
+  reader.readAsText(f);
+});
+
+/* ============================================================
+   11. 玩家档案
+   ============================================================ */
+function statBox(num, lbl){
+  return '<div class="stat-box"><div class="stat-num">' + num + '</div><div class="stat-lbl">' + lbl + '</div></div>';
+}
+function streakOf(seq){
+  var s = 0, t = null;
+  for(var i = seq.length - 1; i >= 0; i--){
+    if(seq[i] === 'T') break;
+    if(t === null){ t = seq[i]; s = 1; }
+    else if(seq[i] === t) s++;
+    else break;
+  }
+  return t === null ? null : (t === 'W' ? s : -s);
+}
+function bestStreak(seq){
+  var best = 0, cur = 0;
+  for(var i = 0; i < seq.length; i++){
+    if(seq[i] === 'W'){ cur++; if(cur > best) best = cur; }
+    else cur = 0;
+  }
+  return best;
+}
+function trendHtml(seq){
+  if(!seq.length) return '';
+  var last = seq.slice(-10);
+  var w = 0, l = 0, t = 0;
+  last.forEach(function(r){ if(r === 'W') w++; else if(r === 'L') l++; else t++; });
+  var pills = last.map(function(r){
+    var cls = r === 'W' ? 'w' : (r === 'L' ? 'l' : 't');
+    var ch  = r === 'W' ? '胜' : (r === 'L' ? '负' : '平');
+    return '<span class="tpill ' + cls + '">' + ch + '</span>';
+  }).join('');
+  return '<div class="vs-title">最近 ' + last.length + ' 场走势（左旧右新）</div>'
+    + '<div class="trend">' + pills + '<span class="trend-lbl">' + w + '胜'
+    + (t ? ' ' + t + '平' : '') + ' ' + l + '负</span></div>';
+}
+function sparkHtml(vals, label){
+  if(!vals || vals.length < 2) return '';
+  var v = vals.slice(-10);
+  var W = 200, H = 38, min = Math.min.apply(null, v), max = Math.max.apply(null, v);
+  if(max === min){ max = min + 1; min = min - 1; }
+  var xy = v.map(function(n, i){
+    return {
+      x: 2 + (i / (v.length - 1)) * (W - 4),
+      y: H - 4 - ((n - min) / (max - min)) * (H - 8)
+    };
+  });
+  var pts = xy.map(function(p){ return p.x.toFixed(1) + ',' + p.y.toFixed(1); }).join(' ');
+  // 用「零长度 + 圆头线段」画点：配合 non-scaling-stroke，横向拉伸时也不会被压扁成椭圆
+  var dots = xy.map(function(p){
+    return '<line class="spark-dot" x1="' + p.x.toFixed(1) + '" y1="' + p.y.toFixed(1)
+      + '" x2="' + p.x.toFixed(1) + '" y2="' + p.y.toFixed(1) + '"/>';
+  }).join('');
+  var zy = (min <= 0 && max >= 0) ? (H - 4 - ((0 - min) / (max - min)) * (H - 8)) : null;
+  return '<div class="spark-wrap"><div class="vs-title">' + label
+    + '<span style="float:right;font-weight:400">' + fmt1(v[v.length - 1]) + '</span></div>'
+    + '<svg class="spark" viewBox="0 0 ' + W + ' ' + H + '" preserveAspectRatio="none">'
+    + (zy !== null ? '<line class="spark-zero" x1="0" y1="' + zy.toFixed(1) + '" x2="' + W + '" y2="' + zy.toFixed(1) + '"/>' : '')
+    + '<polyline class="spark-line" points="' + pts + '"/>' + dots + '</svg></div>';
+}
+function computeProfiles(){
+  var h = loadHist().slice().sort(function(a, b){ return (a.start || 0) - (b.start || 0); });  // 旧 → 新
+  var P = {};
+  function get(n){
+    if(!P[n]) P[n] = {
+      z8:{games:0,wins:0,losses:0,ties:0,zc:0,jq:0,ps:0,fg:0,vs:{},seq:[],netSeq:[]},
+      zf:{games:0,wins:0,ties:0,total:0,net:0,max:null,stats:{},vs:{},seq:[],netSeq:[]},
+      sn:{games:0,wins:0,losses:0,ties:0,total:0,net:0,max:null,hb:0,frames:0,
+          red:0,yellow:0,green:0,brown:0,blue:0,pink:0,black:0,free:0,foul:0,vs:{},seq:[],netSeq:[]}
+    };
+    return P[n];
+  }
+  h.forEach(function(rec){
+    var ps = rec.players || [];
+    var mode = rec.mode || '追分';
+    if(mode === '中八'){
+      var a = ps[0], b = ps[1];
+      if(!a || !b) return;
+      [[a,b],[b,a]].forEach(function(pair){
+        var me = pair[0], op = pair[1];
+        var z = get(me.name).z8;
+        z.games++;
+        var res;
+        if(me.score > op.score){ z.wins++; res = 'W'; }
+        else if(me.score < op.score){ z.losses++; res = 'L'; }
+        else { z.ties++; res = 'T'; }
+        z.seq.push(res);
+        z.netSeq.push(me.score - op.score);
+        ['zc','jq','ps','fg'].forEach(function(k){ z[k] += (me.stats && me.stats[k]) || 0; });
+        if(!z.vs[op.name]) z.vs[op.name] = {g:0, w:0};
+        z.vs[op.name].g++;
+        if(res === 'W') z.vs[op.name].w++;
+      });
+    }else if(mode === '追分'){
+      var max = -1e9, top = 0;
+      ps.forEach(function(p){ if(p.score > max) max = p.score; });
+      ps.forEach(function(p){ if(p.score === max) top++; });
+      ps.forEach(function(p){
+        var z = get(p.name).zf;
+        z.games++;
+        z.total += p.score;
+        if(z.max === null || p.score > z.max) z.max = p.score;
+        var res;
+        if(p.score === max && top === 1){ z.wins++; res = 'W'; }
+        else if(p.score === max){ z.ties++; res = 'T'; }
+        else res = 'L';
+        z.seq.push(res);
+        (rec.events || []).forEach(function(ev){
+          var c = (p.stats && p.stats[ev.id]) || 0;
+          if(c > 0) z.stats[ev.name] = (z.stats[ev.name] || 0) + c;
+        });
+        // 「净胜」＝这一场实际净赢多少分：
+        // 2 人局各记各的分、不是零和，净胜＝分差；3 人局是零和记分，分数本身就是净额
+        var myNet;
+        if(ps.length === 2){
+          myNet = p.score - (ps[0] === p ? ps[1] : ps[0]).score;
+        }else{
+          myNet = p.score;
+        }
+        var opps = 0;
+        ps.forEach(function(op){
+          if(op === p) return;
+          opps++;
+          if(!z.vs[op.name]) z.vs[op.name] = {g:0, net:0};
+          z.vs[op.name].g++;
+          z.vs[op.name].net += myNet;
+        });
+        if(opps){ z.net += myNet; z.netSeq.push(rnd1(myNet)); }
+      });
+    }else if(mode === '斯诺克'){
+      var useFrames = ps.length === 2 && ps[0].frames != null && ps[1].frames != null && (rec.race || 1) > 1;
+      var key = useFrames ? 'frames' : 'score';
+      var best = -1e9, topN = 0;
+      ps.forEach(function(p){ if((p[key] || 0) > best) best = (p[key] || 0); });
+      ps.forEach(function(p){ if((p[key] || 0) === best) topN++; });
+      ps.forEach(function(p){
+        var z = get(p.name).sn;
+        z.games++;
+        z.total += p.score;
+        z.frames += (p.frames || 0);
+        if(p.hb && p.hb > z.hb) z.hb = p.hb;
+        if(z.max === null || p.score > z.max) z.max = p.score;
+        var res;
+        if((p[key] || 0) === best && topN === 1){ z.wins++; res = 'W'; }
+        else if((p[key] || 0) === best){ z.ties++; res = 'T'; }
+        else { z.losses++; res = 'L'; }
+        z.seq.push(res);
+        ['red','yellow','green','brown','blue','pink','black','free','foul'].forEach(function(k){
+          z[k] += (p.stats && p.stats[k]) || 0;
+        });
+        var opps = 0, gameNet = 0;
+        ps.forEach(function(op){
+          if(op === p) return;
+          opps++;
+          gameNet += (p.score - op.score);
+          if(!z.vs[op.name]) z.vs[op.name] = {g:0, net:0, w:0};
+          z.vs[op.name].g++;
+          z.vs[op.name].net += (p.score - op.score);
+          if(res === 'W') z.vs[op.name].w++;
+        });
+        if(opps){ z.net += gameNet / opps; z.netSeq.push(rnd1(gameNet / opps)); }
+      });
+    }
+  });
+  return P;
+}
+function vsRowsWin(z){
+  var keys = Object.keys(z.vs);
+  if(!keys.length) return '<div class="plist-sum">—</div>';
+  keys.sort(function(a, b){ return z.vs[b].g - z.vs[a].g; });
+  return keys.map(function(k){
+    var v = z.vs[k], p = v.g ? Math.round(v.w / v.g * 100) : 0;
+    return '<div class="vs-row"><span class="vs-name">' + esc(k) + '</span>'
+      + '<span class="vs-bar"><span class="vs-fill" style="width:' + p + '%"></span></span>'
+      + '<span class="vs-txt">' + v.w + '胜/' + v.g + '场 · ' + p + '%</span></div>';
+  }).join('');
+}
+function vsRowsNet(z){
+  var keys = Object.keys(z.vs);
+  if(!keys.length) return '<div class="plist-sum">—</div>';
+  keys.sort(function(a, b){ return (z.vs[b].net / z.vs[b].g) - (z.vs[a].net / z.vs[a].g); });
+  return keys.map(function(k){
+    var v = z.vs[k], avg = v.g ? v.net / v.g : 0;
+    return '<div class="vs-row"><span class="vs-name">' + esc(k) + '</span>'
+      + '<span class="vs-txt" style="flex:1;text-align:right;color:' + (avg >= 0 ? 'var(--accent)' : 'var(--danger)') + '">'
+      + '场均 ' + fmt1(avg) + ' 分 · ' + v.g + '场</span></div>';
+  }).join('');
+}
+function vsRowsSN(z){
+  var keys = Object.keys(z.vs);
+  if(!keys.length) return '<div class="plist-sum">—</div>';
+  keys.sort(function(a, b){ return (z.vs[b].net / z.vs[b].g) - (z.vs[a].net / z.vs[a].g); });
+  return keys.map(function(k){
+    var v = z.vs[k], avg = v.g ? v.net / v.g : 0, p = v.g ? Math.round(v.w / v.g * 100) : 0;
+    return '<div class="vs-row"><span class="vs-name">' + esc(k) + '</span>'
+      + '<span class="vs-bar"><span class="vs-fill" style="width:' + p + '%"></span></span>'
+      + '<span class="vs-txt">' + p + '% · 场均 ' + fmt1(avg) + ' · ' + v.g + '场</span></div>';
+  }).join('');
+}
+function renderPlayers(){
+  var roster = loadFriends().slice();
+  var prof = computeProfiles();
+  Object.keys(prof).forEach(function(n){ if(roster.indexOf(n) < 0) roster.push(n); });
+  var box = $('#player-list');
+  if(!roster.length){
+    box.innerHTML = '<div class="hist-empty">暂无玩家档案<br>在上方添加玩家，或开局打一场自动建档</div>';
+    return;
+  }
+  box.innerHTML = roster.map(function(n){
+    var p = prof[n], sum = '暂无战绩';
+    if(p){
+      var parts = [];
+      if(p.z8.games) parts.push('中八 ' + p.z8.games + '场 · 胜率' + pct(p.z8.wins, p.z8.games));
+      if(p.zf.games) parts.push('追分 ' + p.zf.games + '场 · 场均净胜' + fmt1(p.zf.net / p.zf.games));
+      if(p.sn.games) parts.push('斯诺克 ' + p.sn.games + '场 · 胜率' + pct(p.sn.wins, p.sn.games));
+      if(parts.length) sum = parts.join(' ｜ ');
+    }
+    return '<div class="plist-card" data-pname="' + esc(n) + '">'
+      + '<div class="plist-info"><div class="plist-name">' + esc(n) + '</div>'
+      + '<div class="plist-sum">' + esc(sum) + '</div></div>'
+      + '<button class="pdel" data-pdel="' + esc(n) + '">删除</button></div>';
+  }).join('');
+}
+function renderPlayerDetail(name){
+  $('#player-detail-title').textContent = name;
+  var p = computeProfiles()[name];
+  var z8p = p ? p.z8 : null, zf = p ? p.zf : null, snp = p ? p.sn : null;
+
+  var html = '<div class="psec"><div class="psec-t">中 八<small>抢局制</small></div>';
+  if(z8p && z8p.games){
+    var st = streakOf(z8p.seq);
+    html += '<div class="stat-grid">'
+      + statBox(z8p.games, '场次')
+      + statBox(pct(z8p.wins, z8p.games), '胜率')
+      + statBox(st === null ? '—' : (st > 0 ? st + ' 连胜' : (-st) + ' 连败'), '当前走势')
+      + statBox(z8p.wins ? pct(z8p.zc, z8p.wins) : '—', '炸清率')
+      + '</div>'
+      + '<div class="plist-sum">炸清×' + z8p.zc + ' · 接清×' + z8p.jq + ' · 普胜×' + z8p.ps + ' · 犯规×' + z8p.fg
+      + ' ｜ 场均犯规 ' + rnd1(z8p.fg / z8p.games) + ' ｜ 最佳连胜 ' + bestStreak(z8p.seq) + '</div>'
+      + trendHtml(z8p.seq)
+      + '<div class="vs-title">对不同对手胜率</div>' + vsRowsWin(z8p);
+  }else{
+    html += '<div class="plist-sum">暂无中八战绩</div>';
+  }
+
+  html += '</div><div class="psec"><div class="psec-t">追 分<small>积分制</small></div>';
+  if(zf && zf.games){
+    var evParts = [];
+    for(var k in zf.stats) evParts.push(esc(k) + '×' + zf.stats[k]);
+    html += '<div class="stat-grid">'
+      + statBox(zf.games, '场次')
+      + statBox(pct(zf.wins, zf.games), '第一率')
+      + statBox(fmt1(zf.net / zf.games), '场均净胜')
+      + statBox(zf.max === null ? '—' : zf.max, '单场最高')
+      + '</div>'
+      + '<div class="plist-sum">' + (evParts.join(' · ') || '—') + '</div>'
+      + trendHtml(zf.seq)
+      + sparkHtml(zf.netSeq, '最近净胜分曲线')
+      + '<div class="vs-title">对不同对手净胜分期望（场均）</div>' + vsRowsNet(zf);
+  }else{
+    html += '<div class="plist-sum">暂无追分战绩</div>';
+  }
+
+  html += '</div><div class="psec"><div class="psec-t">斯诺克<small>积分制</small></div>';
+  if(snp && snp.games){
+    var ballParts = [];
+    [['red','红球'],['yellow','黄球'],['green','绿球'],['brown','咖啡'],['blue','蓝球'],
+     ['pink','粉球'],['black','黑球'],['free','自由球'],['foul','犯规']].forEach(function(b){
+      if(snp[b[0]]) ballParts.push(b[1] + '×' + snp[b[0]]);
+    });
+    html += '<div class="stat-grid">'
+      + statBox(snp.games, '场次')
+      + statBox(pct(snp.wins, snp.games), '胜率')
+      + statBox(snp.hb || '—', '单杆最高')
+      + statBox(snp.max === null ? '—' : snp.max, '单场最高分')
+      + '</div>'
+      + '<div class="plist-sum">' + (ballParts.join(' · ') || '—')
+      + ' ｜ 累计拿下 ' + snp.frames + ' 局 ｜ 最佳连胜 ' + bestStreak(snp.seq) + '</div>'
+      + trendHtml(snp.seq)
+      + sparkHtml(snp.netSeq, '最近净胜分曲线')
+      + '<div class="vs-title">对不同对手胜率 / 净胜分</div>' + vsRowsSN(snp);
+  }else{
+    html += '<div class="plist-sum">暂无斯诺克战绩</div>';
+  }
+  html += '</div>';
+  $('#player-detail-body').innerHTML = html;
+}
+$('#players-btn').addEventListener('click', function(){ nav.go('players'); });
+$('#players-back').addEventListener('click', function(){ nav.back(); });
+$('#player-detail-back').addEventListener('click', function(){ nav.back(); });
+$('#player-list').addEventListener('click', function(ev){
+  var del = ev.target.closest('[data-pdel]');
+  if(del){
+    var dn = del.dataset.pdel;
+    uiConfirm('删除玩家「' + dn + '」的档案？（历史记录仍会保留）', {ok:'删除', danger:true}).then(function(ok){
+      if(!ok) return;
+      saveFriends(loadFriends().filter(function(x){ return x !== dn; }));
+      renderFriends();
+      renderPlayers();
+    });
+    return;
+  }
+  var c = ev.target.closest('[data-pname]');
+  if(c) nav.go('player-detail', {name:c.dataset.pname});
+});
+function addPlayerFromInput(){
+  var inp = $('#add-player-input');
+  var n = inp.value.trim();
+  if(!n) return;
+  addFriends([n.slice(0, 8)]);
+  inp.value = '';
+  renderFriends();
+  renderPlayers();
+}
+$('#add-player-btn').addEventListener('click', addPlayerFromInput);
+$('#add-player-input').addEventListener('keydown', function(e){
+  if(e && e.key === 'Enter') addPlayerFromInput();
+});
+
+/* ============================================================
+   12. 启动
+   ============================================================ */
+injectThemeRows();
+var savedTheme = null;
+try{ savedTheme = localStorage.getItem(TKEY); }catch(e){}
+applyTheme(savedTheme || 'berry');
+
+config = loadConfig();
+setupCount = config.count || 2;
+$$('.count-btn').forEach(function(b){
+  b.classList.toggle('active', parseInt(b.dataset.count, 10) === setupCount);
+});
+z8Race = config.z8race || 7;
+snRace = config.snrace || 1;
+
+migrateHist();
 renderFriends();
-var savedSN = loadSN();
-if(savedSN) $('#sn-resume-btn').hidden = false;
+renderNameInputs();
+renderEventRows();
+renderZ8Names();
+renderSNNames();
+syncRaceChips();
+syncSNRaceChips();
 
+nav.replace('home');
 
-
-
-/* ---------- Service Worker（离线可用，通过 http(s) 访问时生效） ---------- */
+/* Service Worker（离线可用，通过 http(s) 访问时生效） */
 if('serviceWorker' in navigator && location.protocol.indexOf('http') === 0){
   navigator.serviceWorker.register('sw.js').catch(function(){});
 }

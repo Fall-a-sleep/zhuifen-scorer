@@ -1,15 +1,26 @@
 {
-  "name": "台球追分记分",
-  "short_name": "追分记分",
-  "description": "线下台球追分记分工具：大金+10 小金+7 普胜+4 犯规-1",
+  "id": "/zhuifen-scorer/",
+  "name": "台球计分器 · 追分 / 中八 / 斯诺克",
+  "short_name": "台球计分",
+  "description": "线下台球计分工具：追分（大金/小金/普胜/犯规）、中八抢局制、斯诺克多局制，含玩家档案、历史战绩与备份导出。",
   "start_url": "./index.html",
   "scope": "./",
   "display": "standalone",
-  "orientation": "any",
+  "display_override": ["standalone", "minimal-ui", "browser"],
+  "orientation": "portrait",
   "background_color": "#fbe9f1",
   "theme_color": "#fbe9f1",
+  "lang": "zh-CN",
+  "dir": "ltr",
+  "categories": ["sports", "utilities"],
   "icons": [
-    { "src": "icon-192.png", "sizes": "192x192", "type": "image/png" },
-    { "src": "icon-512.png", "sizes": "512x512", "type": "image/png" }
+    { "src": "icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" },
+    { "src": "icon.svg", "sizes": "any", "type": "image/svg+xml" }
+  ],
+  "screenshots": [
+    { "src": "shot-home.png", "sizes": "540x1170", "type": "image/png", "form_factor": "narrow", "label": "选择玩法" },
+    { "src": "shot-game.png", "sizes": "540x1170", "type": "image/png", "form_factor": "narrow", "label": "追分记分页" }
   ]
 }
