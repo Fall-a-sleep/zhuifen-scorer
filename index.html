@@ -297,6 +297,78 @@ button{font-family:inherit;border:none;cursor:pointer;color:inherit}
 .dlg-input:focus{border-color:var(--accent)}
 .cta.warn-cta{background:linear-gradient(180deg,var(--danger),var(--danger));color:#fff}
 
+/* ---------- 斯诺克：球面改成真正的「球」 ---------- */
+.sn-balls{display:flex;flex-direction:column;gap:10px}
+.sn-ball-row{display:grid;gap:10px}
+.sn-ball-row.r3{grid-template-columns:repeat(3,1fr)}
+.sn-ball-row.r1{grid-template-columns:1fr;max-width:none;margin:0;width:100%}
+
+.sn-ball{
+  position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;
+  gap:6px;padding:11px 8px 10px;border-radius:16px;opacity:1;
+  background:linear-gradient(180deg,var(--card2),var(--card));
+  border:1px solid var(--line);
+  transition:transform .12s ease,border-color .15s ease,opacity .2s ease,box-shadow .15s ease;
+}
+.sn-ball.wide{flex-direction:row;gap:14px;padding:12px 16px;justify-content:flex-start}
+
+/* 球体：真实球色（不跟主题走，否则黑球会被主题的银灰填成白球），
+   高光 + 明暗 + 边缘暗角三层叠出球感，深色主题下靠一圈内描边把球从背景里拎出来 */
+:root{
+  --bf-red:#c62a2a; --bf-yellow:#e0b524; --bf-green:#1a8443; --bf-brown:#74471f;
+  --bf-blue:#1b5cb0; --bf-pink:#e0709a; --bf-black:#262626;
+}
+.bdot{
+  position:relative;width:42px;height:42px;border-radius:50%;flex:none;
+  background:
+    radial-gradient(circle at 36% 30%, rgba(255,255,255,.50) 0%, rgba(255,255,255,.10) 32%, rgba(255,255,255,0) 56%),
+    radial-gradient(circle at 50% 116%, rgba(255,255,255,.22) 0%, rgba(255,255,255,0) 44%),
+    radial-gradient(circle at 50% 42%, rgba(0,0,0,0) 40%, rgba(0,0,0,.28) 78%, rgba(0,0,0,.5) 100%),
+    var(--bc,#888);
+  box-shadow:0 4px 8px -2px rgba(0,0,0,.45), inset 0 0 0 1px rgba(255,255,255,.14);
+}
+.bdot::after{
+  content:'';position:absolute;left:23%;top:16%;width:27%;height:21%;border-radius:50%;
+  background:radial-gradient(circle, rgba(255,255,255,.95), rgba(255,255,255,.38) 45%, rgba(255,255,255,0) 76%);
+}
+.sn-ball.wide .bdot{width:54px;height:54px}
+.sn-ball.red{--bc:var(--bf-red)}
+.sn-ball.yellow{--bc:var(--bf-yellow)}
+.sn-ball.green{--bc:var(--bf-green)}
+.sn-ball.brown{--bc:var(--bf-brown)}
+.sn-ball.blue{--bc:var(--bf-blue)}
+.sn-ball.pink{--bc:var(--bf-pink)}
+.sn-ball.black{--bc:var(--bf-black)}
+/* 绿台尼主题：绿球和底色撞色，提亮一档 */
+body[data-theme="green"] .sn-ball.green{--bc:#25a457}
+/* 黑球在深色底上容易糊成一个洞，单独加强描边 */
+body[data-theme="blackgold"] .sn-ball.black .bdot,
+body[data-theme="red"] .sn-ball.black .bdot,
+body[data-theme="green"] .sn-ball.black .bdot{
+  box-shadow:0 4px 8px -2px rgba(0,0,0,.5), inset 0 0 0 1px rgba(255,255,255,.30);
+}
+.sn-ball .bname{font-size:16px;font-weight:800;line-height:1.1;display:flex;align-items:baseline;gap:6px}
+.sn-ball.wide .bname{font-size:20px}
+.bwrap{display:flex;flex-direction:column;align-items:flex-start;gap:3px;flex:1;min-width:0}
+.bsub{font-size:12px;font-weight:700;color:var(--dim)}
+.sn-ball .bv{font-size:13px;font-weight:800;opacity:.8}
+.sn-ball.wide .bv{font-size:18px;margin-left:auto;opacity:1}
+.btag{position:absolute;top:7px;right:9px;font-size:10px;font-weight:800;letter-spacing:.5px;
+  color:var(--on-accent);background:var(--accent);border-radius:99px;padding:2px 7px}
+
+.sn-ball:active:not(.disabled){transform:scale(.96);border-color:var(--accent)}
+.sn-ball.disabled{opacity:.34;transform:none;cursor:default}
+.sn-ball.disabled .bdot{box-shadow:none;filter:grayscale(.6)}
+/* 清彩阶段：高亮「下一颗该打的球」 */
+.sn-ball.next{border-color:var(--accent);box-shadow:0 0 0 2px var(--accent-glow)}
+/* 犯规模式：整片球面转成警示色 */
+.sn-balls.foulmode .sn-ball{border-color:var(--danger)}
+.sn-balls.foulmode .sn-ball .bv{color:var(--danger);opacity:1}
+.miss-chip{display:inline-flex;align-items:center;gap:4px;margin-left:8px;padding:4px 12px;
+  border-radius:99px;border:1px solid var(--danger);background:transparent;
+  color:var(--danger);font-size:12px;font-weight:800}
+.miss-chip:active{background:var(--danger);color:#fff}
+
 /* ---------- 斯诺克新增 ---------- */
 .sn-card .sbrk{font-size:12px;font-weight:800;color:var(--accent);min-height:16px;letter-spacing:.5px}
 .sn-card .shb{font-size:11px;font-weight:700;color:var(--dim);min-height:14px}
@@ -347,8 +419,12 @@ button{font-family:inherit;border:none;cursor:pointer;color:inherit}
   .sn-card{padding:6px 10px}
   .sn-card .sname{font-size:13px}
   #sn-cards{grid-auto-rows:minmax(64px,auto);gap:8px;margin-bottom:6px}
-  .sn-ball{padding:7px 6px;font-size:14px}
-  .sn-ball.big{padding:9px;font-size:16px}
+  .sn-ball{padding:8px 6px;gap:5px}
+  .sn-ball .bname{font-size:14px}
+  .bdot{width:34px;height:34px}
+  .sn-ball.wide{padding:8px 14px}
+  .sn-ball.wide .bdot{width:40px;height:40px}
+  .sn-ball.wide .bname{font-size:17px}
   .sn-balls,.sn-ball-row{gap:6px}
   .sn-balls,.sn-info,.sn-foul-row{margin-bottom:6px}
   .sn-foul-btn{padding:8px;font-size:14px}
@@ -2038,14 +2114,14 @@ function snookersNeeded(){
 function snPhaseLabel(){
   if(sn.matchOver) return '比赛结束';
   if(sn.over) return '本局结束';
-  if(sn.phase === 'red') return '红球阶段 · 剩余 ' + sn.reds + ' 红';
+  if(sn.phase === 'red') return '红球阶段';
   if(sn.phase === 'color'){
-    if(sn.reds > 0) return '彩球阶段 · 选择彩球（复位）';
-    return '最后一颗彩球 · 打完进入清彩';
+    if(sn.reds > 0) return '该打彩球 · 任选';
+    return '最后一颗彩球';
   }
   if(sn.phase === 'clear'){
     if(sn.clearIndex >= SN_COLOR_ORDER.length) return '本局结束';
-    return '清彩阶段 · 待打 ' + snBallById(SN_COLOR_ORDER[sn.clearIndex]).name;
+    return '清彩 · 待打' + snBallById(SN_COLOR_ORDER[sn.clearIndex]).name;
   }
   return '局中';
 }
@@ -2082,7 +2158,7 @@ function renderSN(){
   $('#sn-frame-label').textContent = sn.race > 1
     ? ('第 ' + sn.frame + ' 局 · 抢 ' + sn.race + ' · ' + sn.players[0].frames + ':' + sn.players[1].frames)
     : '单局赛';
-  $('#sn-max-label').textContent = '台面剩余 ' + calcMaxBreak();
+  $('#sn-max-label').textContent = '剩余 ' + calcMaxBreak() + ' 分';
   $('#sn-diff-label').textContent = '分差 ' + Math.abs(sn.players[0].score - sn.players[1].score);
 
   var snk = snookersNeeded();
@@ -2094,21 +2170,36 @@ function renderSN(){
     warn.hidden = true;
   }
 
+  var nextId = (!snFoulMode && sn.phase === 'clear') ? SN_COLOR_ORDER[sn.clearIndex] : null;
   var bh = '';
   SN_DISPLAY_ROWS.forEach(function(row){
     bh += '<div class="sn-ball-row r' + row.length + '">';
     row.forEach(function(id){
       var b = snBallById(id);
       var canUse = snFoulMode ? true : snCanPot(b.id);
-      var cls = 'sn-ball ' + b.id + (canUse ? '' : ' disabled') + (row.length === 1 ? ' big' : '');
-      var label = (b.id === 'red') ? (b.name + ' <span class="bcount">×' + sn.reds + '</span>') : b.name;
       var val = snFoulMode ? Math.max(4, b.value) : b.value;
-      bh += '<button class="' + cls + '" data-ball="' + b.id + '"' + (canUse ? '' : ' disabled') + '>'
-        + '<span>' + label + '</span><span class="bv">+' + val + '</span></button>';
+      var cls = 'sn-ball ' + b.id
+        + (canUse ? '' : ' disabled')
+        + (b.id === 'red' ? ' wide' : '')
+        + (b.id === nextId ? ' next' : '');
+      var head = '<button class="' + cls + '" data-ball="' + b.id + '"' + (canUse ? '' : ' disabled') + '>'
+        + '<span class="bdot"></span>';
+      if(b.id === 'red'){
+        bh += head
+          + '<span class="bwrap"><span class="bname">' + b.name + '</span>'
+          + '<span class="bsub">台面剩 ' + sn.reds + ' 颗</span></span>'
+          + '<span class="bv">+' + val + '</span></button>';
+      }else{
+        bh += head
+          + (b.id === nextId ? '<span class="btag">待打</span>' : '')
+          + '<span class="bname">' + b.name + '<span class="bv">+' + val + '</span></span>'
+          + '</button>';
+      }
     });
     bh += '</div>';
   });
   $('#sn-balls').innerHTML = bh;
+  $('#sn-balls').classList.toggle('foulmode', snFoulMode);
 
   var picker = document.getElementById('sn-foul-picker');
   if(picker) picker.remove();
@@ -2116,7 +2207,8 @@ function renderSN(){
     $('#sn-foul-btn').textContent = '取消犯规';
     $('#sn-foul-btn').classList.add('on');
     $('#sn-balls').insertAdjacentHTML('beforebegin',
-      '<div class="sn-foul-hint" id="sn-foul-picker">点上方球面 = 犯规罚分（不足 4 分按 4 分算），或点这里选<button class="sn-ball" data-foul="miss" style="display:inline-flex;padding:2px 10px;margin-left:6px;color:var(--danger)"><span>空杆 +4</span></button></div>');
+      '<div class="sn-foul-hint" id="sn-foul-picker">点球 = 按该球罚分（不足 4 分按 4 分算）'
+      + '<button class="miss-chip" data-foul="miss">空杆 +4</button></div>');
   }else{
     $('#sn-foul-btn').textContent = '犯规罚分';
     $('#sn-foul-btn').classList.remove('on');

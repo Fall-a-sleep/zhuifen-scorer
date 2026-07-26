@@ -21,6 +21,7 @@
   ],
   "screenshots": [
     { "src": "shot-home.png", "sizes": "540x1170", "type": "image/png", "form_factor": "narrow", "label": "选择玩法" },
-    { "src": "shot-game.png", "sizes": "540x1170", "type": "image/png", "form_factor": "narrow", "label": "追分记分页" }
+    { "src": "shot-game.png", "sizes": "540x1170", "type": "image/png", "form_factor": "narrow", "label": "追分记分页" },
+    { "src": "shot-snooker.png", "sizes": "540x1170", "type": "image/png", "form_factor": "narrow", "label": "斯诺克记分页" }
   ]
 }
